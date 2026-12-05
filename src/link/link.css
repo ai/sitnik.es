@@ -16,7 +16,7 @@
   }
 
   &:focus-visible {
-    color: oklch(1 0 0);
+    color: var(--on-accent);
     transform: none;
   }
 }
