@@ -15,7 +15,7 @@
     color: var(--text);
   }
 
-  &:focus {
+  &:focus-visible {
     color: oklch(1 0 0);
     transform: none;
   }
@@ -41,7 +41,7 @@
   opacity: 0;
 }
 
-.link:focus::before {
+.link:focus-visible::before {
   background: var(--accent);
   opacity: 1;
   transform: none;
