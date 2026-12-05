@@ -7,7 +7,7 @@
   gap: 2px 24px;
 
   @media (width <= 980px) {
-    column-gap: 20px;
+    gap: 8px 20px;
   }
 }
 

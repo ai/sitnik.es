@@ -23,6 +23,8 @@ html {
   @media (width <= 980px) {
     --font-xs: 0.875rem;
     --font-xl: min(2rem, 8vw);
+
+    font-size: clamp(100%, 4.8vw, 112.5%);
   }
 
   @media (color-gamut: p3) {

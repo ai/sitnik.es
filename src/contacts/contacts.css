@@ -7,7 +7,7 @@
   white-space: nowrap;
 
   @media (width <= 980px) {
-    gap: 15px;
+    gap: 9px;
   }
 }
 
@@ -27,5 +27,6 @@
 
   @media (width <= 980px) {
     flex-basis: 100%;
+    font-size: var(--font-m);
   }
 }
