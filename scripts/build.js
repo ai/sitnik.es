@@ -19,7 +19,7 @@ import pug from 'pug'
 import { rollup } from 'rollup'
 import { minify } from 'terser'
 
-import { COUNTRIES, DIST, LOCATION, NGINX, SRC } from './lib/dirs.js'
+import { CITIES, COUNTRIES, DIST, LOCATION, NGINX, SRC } from './lib/dirs.js'
 import { htmlCompressor } from './lib/html-compressor.js'
 import { MyError } from './lib/my-error.js'
 import stripDebug from './strip-debug-plugin.js'
@@ -98,7 +98,8 @@ async function cleanDist() {
 
 async function loadVisited() {
   let countries = Object.keys(JSON.parse(await readFile(COUNTRIES)))
-  return { countries }
+  let cities = Object.keys(JSON.parse(await readFile(CITIES)))
+  return { cities, countries }
 }
 
 async function loadLocation() {

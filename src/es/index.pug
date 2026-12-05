@@ -25,15 +25,17 @@ html( lang="es" itemtype="https://schema.org/Person" itemscope )
             canvas.earth_canvas
 
           .globe_visited
-            = visited.countries.length
-            = ' '
-            = pluralize(visited.countries.length, 'país', 'países')
-            = ' visitado'
+            strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'ciudad', 'ciudades')
+            = ' y '
+            strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'país', 'países')
+            = ' visitados'
 
           button.globe_location( type="button" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" tabindex="-1" )
-            span( itemprop="addressLocality" )= location.es.city
-            = ', '
-            span( itemprop="addressCountry" )= location.es.country
+            = 'Ahora vivo en '
+            strong
+              span( itemprop="addressLocality" )= location.es.city
+              = ', '
+              span( itemprop="addressCountry" )= location.es.country
 
       .layout_links
 
