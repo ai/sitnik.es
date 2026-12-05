@@ -9,25 +9,20 @@ html {
   --accent: oklch(0.58 0.23 260);
   --hover: oklch(0.58 0.23 260 / 0.2);
   --placeholder: oklch(0.9 0 0);
+  --font-xs: max(0.64rem, 12px);
+  --font-s: max(0.8rem, 14px);
+  --font-m: 1rem;
+  --font-l: 1.25rem;
+  --font-xl: 2rem;
 
   font-family: Arial, sans-serif;
-  font-size: 20px;
+  font-size: clamp(100%, 0.5rem + 100vw / 120, 187.5%);
   line-height: 1.4;
-
-  @media (width >= 2200px) {
-    font-size: 30px;
-  }
-
-  @media (width < 1400px) {
-    font-size: 16px;
-  }
-
-  @media (width < 1120px) {
-    font-size: 14px;
-  }
+  text-size-adjust: 100%;
 
   @media (width <= 980px) {
-    font-size: 16px;
+    --font-xs: 0.875rem;
+    --font-xl: min(2rem, 8vw);
   }
 
   @media (color-gamut: p3) {
@@ -57,6 +52,10 @@ body {
   &.is-grabbing {
     cursor: grabbing;
   }
+}
+
+button {
+  font: inherit;
 }
 
 a,

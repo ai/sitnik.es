@@ -1,36 +1,31 @@
 .contacts {
-  font-size: 40px;
-
-  @media (width > 980px) {
-    display: flex;
-    justify-content: space-between;
-  }
-}
-
-.contacts_notes {
   display: flex;
-  margin-top: 2px;
-  font-size: 20px;
-
-  @media (width > 980px) {
-    justify-content: space-between;
-  }
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--font-l);
+  line-height: 1.3;
+  white-space: nowrap;
 
   @media (width <= 980px) {
-    & a {
-      margin-right: 15px;
-    }
-  }
-}
-
-.contacts_notes.is-right {
-  @media (width > 980px) {
-    justify-content: flex-end;
+    gap: 15px;
   }
 }
 
 .contacts_item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  align-items: baseline;
+}
+
+.contacts_notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  font-size: var(--font-s);
+  line-height: 1.4;
+
   @media (width <= 980px) {
-    padding-top: 30px;
+    flex-basis: 100%;
   }
 }

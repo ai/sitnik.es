@@ -1,0 +1,34 @@
+.header {
+  display: grid;
+  grid-template-areas:
+    'photo name'
+    'photo contacts';
+  grid-template-columns: auto 1fr;
+  gap: 2px 24px;
+
+  @media (width <= 980px) {
+    column-gap: 20px;
+  }
+}
+
+.header_photo {
+  grid-area: photo;
+  align-self: center;
+
+  @media (width <= 980px) {
+    align-self: start;
+  }
+}
+
+.header_name {
+  grid-area: name;
+  align-self: end;
+  font-size: var(--font-xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.header_contacts {
+  grid-area: contacts;
+  align-self: start;
+}

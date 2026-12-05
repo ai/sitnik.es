@@ -1,37 +1,19 @@
 .globe {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-s);
+
   @media (width > 980px) {
-    position: absolute;
-    top: 60px;
-    left: 0;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: calc(100% - 120px);
   }
 
   @media (width <= 980px) {
-    position: relative;
+    align-items: flex-start;
     overflow: hidden;
-    transition: padding-bottom 400ms;
-
-    &.is-open {
-      padding-bottom: calc(90vw + 20px);
-    }
-  }
-}
-
-.globe_visited {
-  font-size: 14px;
-
-  @media (width <= 980px) {
-    margin-top: 0;
   }
 }
 
 .globe_location {
-  font-size: 16px;
   color: var(--text);
   cursor: text;
   user-select: text;
@@ -55,7 +37,7 @@
 .globe_location::before {
   @media (width <= 980px) {
     position: absolute;
-    top: 7px;
+    top: calc(50% - 6px);
     left: -17px;
     display: inline-block;
     margin: 0 6px 0 3px;

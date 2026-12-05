@@ -7,18 +7,32 @@ html( lang="en" itemtype="https://schema.org/Person" itemscope )
     include ../base/head.pug
   body
     .layout
-      .layout_globe
-
-        a.photo( href="../photo/andreysitnik.jpg" target="_blank" )
+      header.header.layout_header
+        a.photo.header_photo( href="../photo/andreysitnik.jpg" target="_blank" )
           picture.photo_image
             source( srcset="../photo/photo.avif" type="image/avif" )
             img.photo_image( src="../photo/photo.jpg" alt="Andrey Sitnik photo" itemprop="image" )
 
-        h1.layout_title
+        h1.header_name
           span( itemprop="givenName" ) Andrey
           = ' '
           span( itemprop="familyName" ) Sitnik
 
+        .contacts.header_contacts
+          .contacts_item
+            a.link( href="mailto:andrey@sitnik.es" itemprop="email" )
+              | andrey@sitnik.es
+          .contacts_item
+            a.link.is-text( href="tel:+34613026399" itemprop="telephone" )
+              | +34 613 026 399
+            .contacts_notes
+              a.link( href="https://wa.me/qr/K6NQVJHY25WKG1" itemprop="sameAs" rel="me" )
+                | WhatsApp
+              = ' '
+              a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
+                | Telegram
+
+      .layout_globe
         .globe
           .earth( data-lat=location.latitude data-lng=location.longitude )
             .earth_loading
@@ -39,26 +53,7 @@ html( lang="en" itemtype="https://schema.org/Person" itemscope )
 
       .layout_links
 
-        .contacts
-          .contacts_item
-            a.link( href="mailto:andrey@sitnik.es" itemprop="email" )
-              | andrey@sitnik.es
-            .contacts_notes
-              a.link( href="https://keybase.io/iskin" itemprop="sameAs" rel="me" title="Public key for GnuPG to verify my signature or encrypt message for me" )
-                | PGP 73A1 B5BE 55B9 003D
-          .contacts_item
-            a.link.is-text( href="tel:+34613026399" itemprop="telephone" )
-              | +34 613 026 399
-            .contacts_notes
-              a.link( href="https://wa.me/qr/K6NQVJHY25WKG1" itemprop="sameAs" rel="me" )
-                | WhatsApp
-              = ' '
-              a.link( href="weixin://dl/chat?andrey_sitnik" itemprop="sameAs" rel="me" )
-                | WeChat
-              = ' '
-              a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
-                | Telegram
-
+        link( href="https://keybase.io/iskin" itemprop="sameAs" rel="me" )
         link( href="https://bsky.app/profile/sitnik.bsky.social" itemprop="sameAs" rel="me" )
         link( href="https://twitter.com/andrey_sitnik" itemprop="sameAs" rel="me" )
         link( href="https://vk.com/iskin" itemprop="sameAs" rel="me" )
@@ -115,9 +110,9 @@ html( lang="en" itemtype="https://schema.org/Person" itemscope )
 
       .layout_language
         a.link( href="/es/" hreflang="es" rel="alternate" ) Castellano
-        span.layout_separator= ' '
+        = ' '
         a.link( href="/ca/" hreflang="ca" rel="alternate" ) Català
-        span.layout_separator= ' '
+        = ' '
         a.link( href="/ru/" hreflang="ru" rel="alternate" ) Русский
 
     script( src="../index.js" )

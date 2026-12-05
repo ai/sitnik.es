@@ -1,4 +1,7 @@
 .earth {
+  position: relative;
+  width: var(--earth-size);
+  height: var(--earth-size);
   cursor: grab;
 
   :is(body.is-grabbing) & {
@@ -6,17 +9,23 @@
   }
 
   @media (width > 980px) {
-    position: relative;
-    width: calc(44vw - 250px);
-    height: calc(44vw - 250px);
+    --earth-size: clamp(200px, 100vh - 320px, 44vw - 250px);
+
+    margin-bottom: 16px;
   }
 
   @media (width <= 980px) {
-    position: absolute;
-    top: 43px;
-    left: calc(50% - 45vw);
-    width: 90vw;
-    height: 90vw;
+    --earth-size: 90vw;
+
+    order: 1;
+    align-self: center;
+    margin-top: 20px;
+    margin-bottom: calc(-90vw - 20px);
+    transition: margin-bottom 400ms;
+
+    :is(.globe.is-open) & {
+      margin-bottom: 0;
+    }
   }
 }
 

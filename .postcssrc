@@ -4,8 +4,7 @@
     "postcss-nesting": {},
     "postcss-pxtorem": {
       "selectorBlackList": [
-        "html",
-        ".photo"
+        "html"
       ],
       "rootValue": 20,
       "propList": [
