@@ -11,7 +11,7 @@ if (window.innerWidth > 980 && !saveData) {
   })
 }
 
-query('.globe_location').addEventListener('click', () => {
+query('.globe_visited').addEventListener('click', () => {
   query('.globe').classList.toggle('is-open')
   showEarth()
 })

@@ -38,14 +38,14 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
             .earth_loading
             canvas.earth_canvas
 
-          button.globe_location( type="button" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" tabindex="-1" )
+          .globe_location( itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" )
             = 'Живу: '
             strong
               span( itemprop="addressLocality" )= location.ru.city
               = ', '
               span( itemprop="addressCountry" )= location.ru.country
 
-          .globe_visited
+          button.globe_visited( type="button" tabindex="-1" )
             = 'Посетил '
             strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'город', 'городов', 'города')
             = ' и '

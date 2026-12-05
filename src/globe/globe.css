@@ -15,6 +15,15 @@
 
 .globe_location {
   font-size: var(--font-m);
+
+  @media (width <= 980px) {
+    font-size: var(--font-l);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+}
+
+.globe_visited {
   color: var(--text);
   cursor: text;
   user-select: text;
@@ -24,6 +33,7 @@
   @media (width <= 980px) {
     position: relative;
     margin-left: 17px;
+    font-size: var(--font-m);
     color: var(--accent);
     cursor: pointer;
     border-bottom: 1px dashed;
@@ -35,7 +45,7 @@
   }
 }
 
-.globe_location::before {
+.globe_visited::before {
   @media (width <= 980px) {
     position: absolute;
     top: calc(50% - 6px);
@@ -50,7 +60,7 @@
   }
 }
 
-.globe.is-open .globe_location::before {
+.globe.is-open .globe_visited::before {
   @media (width <= 980px) {
     transform: rotate(90deg);
   }
