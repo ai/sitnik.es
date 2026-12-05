@@ -236,9 +236,6 @@ importers:
       terser:
         specifier: ^5.51.4
         version: 5.51.4
-      three:
-        specifier: ~0.154.0
-        version: 0.154.0
     devDependencies:
       '@logux/oxc-configs':
         specifier: ^1.2.0
@@ -1812,9 +1809,6 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  three@0.154.0:
-    resolution: {integrity: sha512-Uzz8C/5GesJzv8i+Y2prEMYUwodwZySPcNhuJUdsVMH2Yn4Nm8qlbQe6qRN5fOhg55XB0WiLfTPBxVHxpE60ug==}
-
   tinyclip@0.1.15:
     resolution: {integrity: sha512-uo33abH+Ays0xYaDysoBt494Hb3hsEczMpcC0MwFl773pazORx4fmvKhclhR1wonUbB6vvpRsvVMwnhfqeMc+A==}
     engines: {node: ^16.14.0 || >= 17.3.0}
@@ -3250,8 +3244,6 @@ snapshots:
       acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
-
-  three@0.154.0: {}
 
   tinyclip@0.1.15: {}
 

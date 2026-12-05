@@ -30,8 +30,7 @@
     "posthtml": "^0.16.7",
     "pug": "^3.0.4",
     "rollup": "^4.69.3",
-    "terser": "^5.51.4",
-    "three": "~0.154.0"
+    "terser": "^5.51.4"
   },
   "devDependencies": {
     "@logux/oxc-configs": "^1.2.0",

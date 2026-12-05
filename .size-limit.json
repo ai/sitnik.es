@@ -15,6 +15,6 @@
       "dist/photo.*.avif"
     ],
     "brotli": false,
-    "limit": "210 KB"
+    "limit": "105 KB"
   }
 ]

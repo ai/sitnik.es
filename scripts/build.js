@@ -57,6 +57,28 @@ async function assetName(file) {
   return basename(file, ext) + '.' + hash + ext
 }
 
+// Removes comments and unnecessary spaces from shaders marked by /* glsl */
+function minifyShaders() {
+  return {
+    name: 'minify-shaders',
+    transform(code) {
+      return code.replace(/\/\* glsl \*\/\s*`[^`]*`/g, shader =>
+        shader
+          .split(/(\$\{[^}]*\})/)
+          .map((part, index) =>
+            index % 2
+              ? part
+              : part
+                  .replace(/\/\/.*|\/\*[^]*?\*\//g, '')
+                  .replace(/\s+/g, ' ')
+                  .replace(/ ?(\W) ?/g, '$1')
+          )
+          .join('')
+      )
+    }
+  }
+}
+
 async function task(text, fn) {
   let start = Date.now()
   let result = await fn()
@@ -133,7 +155,7 @@ async function compileStyles() {
 }
 
 async function compileScripts(images) {
-  let plugins = [nodeResolve(), rollupCommonJS(), terser()]
+  let plugins = [minifyShaders(), nodeResolve(), rollupCommonJS(), terser()]
   let mapFile = images[join(SRC, 'earth', 'map.webp')]
   let hereFile = images[join(SRC, 'earth', 'here.webp')]
   let workerFile = await assetName(join(SRC, 'earth', 'worker.js'))
