@@ -10,7 +10,7 @@
     "cities": "node --env-file=.env scripts/update-cities.js",
     "test": "pnpm run /^test:/",
     "clean": "rm -Rf dist/ src/globe/location.json",
-    "start": "serve dist/",
+    "start": "serve --no-clipboard dist/",
     "build": "NODE_ENV=production ./scripts/build.js"
   },
   "dependencies": {
