@@ -25,7 +25,7 @@
   position: absolute;
   inset: 0 -5px;
   z-index: -1;
-  content: "";
+  content: '';
   background: var(--hover);
   border-radius: 0.3em;
   transform: scaleY(0.06);

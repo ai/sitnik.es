@@ -59,14 +59,16 @@
     left: -17px;
     display: inline-block;
     margin: 0 6px 0 3px;
-    content: "";
+    content: '';
     border: 6px solid;
     border-color: transparent transparent transparent var(--accent);
     border-right-width: 0;
     transition: transform 400ms;
+  }
+}
 
-    .globe.is-open & {
-      transform: rotate(90deg);
-    }
+.globe.is-open .globe_location::before {
+  @media (width <= 980px) {
+    transform: rotate(90deg);
   }
 }

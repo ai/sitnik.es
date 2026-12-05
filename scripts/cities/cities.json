@@ -1,670 +1,169 @@
 {
-  "A Coruña, Spain": [
-    43.37,
-    -8.41
-  ],
-  "Abakan, Russia": [
-    53.75,
-    91.4
-  ],
-  "Al Hudaydah, Yemen": [
-    14.8,
-    42.94
-  ],
-  "Almaty, Kazakhstan": [
-    43.22,
-    76.95
-  ],
-  "Amsterdam, Netherlands": [
-    52.38,
-    4.92
-  ],
-  "Andorra la Vella, Andorra": [
-    42.51,
-    1.52
-  ],
-  "Antofagasta, Chile": [
-    -23.71,
-    -70.43
-  ],
-  "Austin, United States": [
-    30.26,
-    -97.73
-  ],
-  "Bakı, Azerbaijan": [
-    40.37,
-    49.84
-  ],
-  "Barcelona, Spain": [
-    41.4,
-    2.17
-  ],
-  "Bari, Italy": [
-    41.13,
-    16.86
-  ],
-  "Bay Lake, United States": [
-    28.38,
-    -81.57
-  ],
-  "Begur, Spain": [
-    41.96,
-    3.22
-  ],
-  "Belgorod, Russia": [
-    50.59,
-    36.6
-  ],
-  "Beograd, Serbia": [
-    44.81,
-    20.46
-  ],
-  "Berlin, Germany": [
-    52.53,
-    13.37
-  ],
-  "Big Pine, United States": [
-    37.13,
-    -118.42
-  ],
-  "Bilbao, Spain": [
-    43.26,
-    -2.94
-  ],
-  "Boston, United States": [
-    42.35,
-    -71.05
-  ],
-  "Bratislava, Slovakia": [
-    48.14,
-    17.12
-  ],
-  "Bruxelles, Belgium": [
-    50.83,
-    4.36
-  ],
-  "Budapest, Hungary": [
-    47.48,
-    19.05
-  ],
-  "Buena Vista, United States": [
-    37.77,
-    -119.81
-  ],
-  "Buenos Aires, Argentina": [
-    -34.59,
-    -58.42
-  ],
-  "Béziers, France": [
-    43.34,
-    3.21
-  ],
-  "Cambremer, France": [
-    49.15,
-    0.05
-  ],
-  "Casablanca, Morocco": [
-    33.6,
-    -7.62
-  ],
-  "Chandler, United States": [
-    33.26,
-    -111.89
-  ],
-  "Charlottesville, United States": [
-    38.05,
-    -78.49
-  ],
-  "Cherepovets, Russia": [
-    59.13,
-    37.9
-  ],
-  "Chicago, United States": [
-    41.89,
-    -87.63
-  ],
-  "Ciudad de México, Mexico": [
-    19.41,
-    -99.17
-  ],
-  "Coba, Mexico": [
-    20.49,
-    -87.77
-  ],
-  "Colombo, Sri Lanka": [
-    6.9,
-    79.86
-  ],
-  "Copacabana, Brazil": [
-    -22.97,
-    -43.18
-  ],
-  "Dipkarpaz, Cyprus": [
-    35.64,
-    34.54
-  ],
-  "Djibouti, Djibouti": [
-    11.55,
-    43.15
-  ],
-  "Dong Cheng Qu, China": [
-    39.94,
-    116.42
-  ],
-  "Dresden, Germany": [
-    51.07,
-    13.75
-  ],
-  "Dubai, United Arab Emirates": [
-    25.19,
-    55.28
-  ],
-  "Düsseldorf, Germany": [
-    51.27,
-    6.78
-  ],
-  "Faro, Portugal": [
-    37.08,
-    -8.05
-  ],
-  "Firenze, Italy": [
-    43.77,
-    11.24
-  ],
-  "Frankfurt am Main, Germany": [
-    50.13,
-    8.63
-  ],
-  "Freiburg im Breisgau, Germany": [
-    48,
-    7.85
-  ],
-  "Fremont Center, United States": [
-    41.85,
-    -75.06
-  ],
-  "Gandia, Spain": [
-    38.97,
-    -0.18
-  ],
-  "Genève, Switzerland": [
-    46.21,
-    6.15
-  ],
-  "Gibraltar, Gibraltar": [
-    36.14,
-    -5.37
-  ],
-  "Gold Bar, United States": [
-    47.81,
-    -121.57
-  ],
-  "Greater London, United Kingdom": [
-    51.52,
-    -0.08
-  ],
-  "Guang Zhou Shi, China": [
-    23.18,
-    113.33
-  ],
-  "Hang Zhou Shi, China": [
-    30.32,
-    120.17
-  ],
-  "Havana, Cuba": [
-    23.14,
-    -82.4
-  ],
-  "Helsinki, Finland": [
-    60.17,
-    24.93
-  ],
-  "Holbox, Mexico": [
-    21.53,
-    -87.38
-  ],
-  "Holmenkollen, Norway": [
-    59.96,
-    10.66
-  ],
-  "Hoosick Falls, United States": [
-    42.9,
-    -73.35
-  ],
-  "Hoàn Kiếm, Vietnam": [
-    21.03,
-    105.85
-  ],
-  "Huang Pu Qu, China": [
-    31.21,
-    121.48
-  ],
-  "Hạ Long, Vietnam": [
-    20.95,
-    107.03
-  ],
-  "Idaho Falls, United States": [
-    43.52,
-    -112.07
-  ],
-  "Kaliningrad, Russia": [
-    54.71,
-    20.51
-  ],
-  "Kandy, Sri Lanka": [
-    7.28,
-    80.63
-  ],
-  "Karmakshy District, Kazakhstan": [
-    45.92,
-    63.34
-  ],
-  "Kastrup, Denmark": [
-    55.62,
-    12.58
-  ],
-  "Kazan, Russia": [
-    55.79,
-    49.13
-  ],
-  "Keszthely, Hungary": [
-    46.76,
-    17.24
-  ],
-  "Khabarovsk, Russia": [
-    48.47,
-    135.06
-  ],
-  "Khwaeng Khlong Toei Nuea, Thailand": [
-    13.74,
-    100.56
-  ],
-  "Kraków, Poland": [
-    50.06,
-    19.94
-  ],
-  "Kuta, Indonesia": [
-    -8.72,
-    115.17
-  ],
-  "Kyiv, Ukraine": [
-    50.44,
-    30.53
-  ],
-  "Kyzylorda, Kazakhstan": [
-    44.85,
-    65.5
-  ],
-  "L'viv, Ukraine": [
-    49.84,
-    24.03
-  ],
-  "Larnaca, Cyprus": [
-    34.9,
-    33.64
-  ],
-  "Las Vegas, United States": [
-    36.1,
-    -115.18
-  ],
-  "Lee Vining, United States": [
-    37.94,
-    -119.03
-  ],
-  "Lisboa, Portugal": [
-    38.73,
-    -9.13
-  ],
-  "Livorno, Italy": [
-    43.55,
-    10.31
-  ],
-  "Losevo, Russia": [
-    60.68,
-    30
-  ],
-  "Marfino, Russia": [
-    55.7,
-    37.39
-  ],
-  "Marrakech, Morocco": [
-    31.64,
-    -8.01
-  ],
-  "Matara, Sri Lanka": [
-    5.96,
-    80.53
-  ],
-  "Miami Beach, United States": [
-    25.79,
-    -80.13
-  ],
-  "Morjim, India": [
-    15.62,
-    73.74
-  ],
-  "Moss Beach, United States": [
-    37.54,
-    -122.5
-  ],
-  "Mumbai, India": [
-    18.94,
-    72.84
-  ],
-  "Málaga, Spain": [
-    36.71,
-    -4.43
-  ],
-  "Napoli, Italy": [
-    40.85,
-    14.27
-  ],
-  "New Delhi, India": [
-    28.64,
-    77.18
-  ],
-  "New York, United States": [
-    40.76,
-    -73.99
-  ],
-  "Niagara Falls, United States": [
-    43.09,
-    -79.06
-  ],
-  "Nikolai, Sweden": [
-    59.27,
-    15.21
-  ],
-  "Nizhnij Novgorod, Russia": [
-    56.32,
-    43.99
-  ],
-  "Norrmalm, Sweden": [
-    59.33,
-    18.07
-  ],
-  "Novosibirsk, Russia": [
-    55,
-    82.75
-  ],
-  "Novosrednenskoe, Russia": [
-    44.09,
-    43.82
-  ],
-  "Nur-Sultan, Kazakhstan": [
-    51.19,
-    71.42
-  ],
-  "Odesa, Ukraine": [
-    46.47,
-    30.75
-  ],
-  "Oklahoma City, United States": [
-    35.47,
-    -97.51
-  ],
-  "Omaha, United States": [
-    41.26,
-    -95.93
-  ],
-  "Omsk, Russia": [
-    54.89,
-    73.41
-  ],
-  "Orbetello, Italy": [
-    42.48,
-    11.28
-  ],
-  "Osaka, Japan": [
-    34.67,
-    135.5
-  ],
-  "Page, United States": [
-    36.9,
-    -111.48
-  ],
-  "Panamá, Panama": [
-    8.99,
-    -79.53
-  ],
-  "Paris, France": [
-    48.84,
-    2.31
-  ],
-  "Pattaya City, Thailand": [
-    12.89,
-    100.87
-  ],
-  "Petropavlovsk-Kamchatskiy, Russia": [
-    53.01,
-    158.65
-  ],
-  "Playa del Carmen, Mexico": [
-    20.63,
-    -87.07
-  ],
-  "Porto, Portugal": [
-    41.15,
-    -8.61
-  ],
-  "Rabat, Morocco": [
-    34.02,
-    -6.82
-  ],
-  "Risovaya Pad', Russia": [
-    42.61,
-    131.14
-  ],
-  "Roma, Italy": [
-    41.9,
-    12.45
-  ],
-  "Rostov-na-Donu, Russia": [
-    47.23,
-    39.7
-  ],
-  "Rota, Spain": [
-    36.62,
-    -6.35
-  ],
-  "Rouen, France": [
-    49.44,
-    1.09
-  ],
-  "Rīga, Latvia": [
-    56.95,
-    24.1
-  ],
-  "Salt Lake City, United States": [
-    40.77,
-    -111.95
-  ],
-  "Samara, Russia": [
-    53.25,
-    50.22
-  ],
-  "San Pedro de Atacama, Chile": [
-    -22.92,
-    -68.19
-  ],
-  "Sankt-Peterburg, Russia": [
-    59.93,
-    30.32
-  ],
-  "Santander, Spain": [
-    43.47,
-    -3.79
-  ],
-  "Santiago, Chile": [
-    -33.43,
-    -70.66
-  ],
-  "Seattle, United States": [
-    47.62,
-    -122.3
-  ],
-  "Shehyni, Ukraine": [
-    49.8,
-    22.96
-  ],
-  "Sheraton Al Matar, Egypt": [
-    30.11,
-    31.4
-  ],
-  "Shevelkino, Russia": [
-    55.83,
-    38.1
-  ],
-  "Singapore, Singapore": [
-    1.29,
-    103.85
-  ],
-  "Sofia, Bulgaria": [
-    42.69,
-    23.32
-  ],
-  "Sokol, Belarus": [
-    53.88,
-    27.9
-  ],
-  "Sosnovy Bor, Russia": [
-    59.85,
-    29.05
-  ],
-  "St. George, United States": [
-    37.09,
-    -113.58
-  ],
-  "St. Petersburg, United States": [
-    27.77,
-    -82.64
-  ],
-  "Staré Město, Czechia": [
-    50.09,
-    14.42
-  ],
-  "Sumida City, Japan": [
-    35.71,
-    139.82
-  ],
-  "Sutomore, Montenegro": [
-    42.13,
-    19.06
-  ],
-  "Södermanlands län, Sweden": [
-    58.79,
-    16.91
-  ],
-  "T'bilisi, Georgia": [
-    41.71,
-    44.79
-  ],
-  "Tambon Hua Hin, Thailand": [
-    12.57,
-    99.96
-  ],
-  "Tambon Patong, Thailand": [
-    7.89,
-    98.3
-  ],
-  "Tarragona, Spain": [
-    41.11,
-    1.26
-  ],
-  "Tehran, Iran": [
-    35.7,
-    51.4
-  ],
-  "Titusville, United States": [
-    28.52,
-    -80.68
-  ],
-  "Torino, Italy": [
-    45.05,
-    7.68
-  ],
-  "Tromsø, Norway": [
-    69.65,
-    18.94
-  ],
-  "Tver, Russia": [
-    56.84,
-    35.93
-  ],
-  "Ulyanovsk, Russia": [
-    54.32,
-    48.4
-  ],
-  "Urbanizaciones Este, Spain": [
-    40.4,
-    -3.85
-  ],
-  "Uzhhorod, Ukraine": [
-    48.62,
-    22.29
-  ],
-  "Vancouver, Canada": [
-    49.28,
-    -123.12
-  ],
-  "Varadero, Cuba": [
-    23.14,
-    -81.27
-  ],
-  "Vathi, Greece": [
-    37.75,
-    26.98
-  ],
-  "Veliky Novgorod, Russia": [
-    58.52,
-    31.27
-  ],
-  "Vicuña, Chile": [
-    -30.04,
-    -70.72
-  ],
-  "Vilnius, Lithuania": [
-    54.68,
-    25.29
-  ],
-  "Vladivostok, Russia": [
-    43.13,
-    131.89
-  ],
-  "Vyazemsky, Russia": [
-    47.54,
-    134.75
-  ],
-  "Warszawa, Poland": [
-    52.18,
-    20.98
-  ],
-  "Washington, DC, United States": [
-    38.88,
-    -77.01
-  ],
-  "Wien, Austria": [
-    48.2,
-    16.36
-  ],
-  "Winslow, United States": [
-    35.03,
-    -111.02
-  ],
-  "Yekaterinburg, Russia": [
-    56.84,
-    60.6
-  ],
-  "Yeoksam-dong, South Korea": [
-    37.5,
-    127.03
-  ],
-  "Zaragoza, Spain": [
-    41.66,
-    -0.9
-  ],
-  "İstanbul, Türkiye": [
-    41.07,
-    28.99
-  ]
+  "A Coruña, Spain": [43.37, -8.41],
+  "Abakan, Russia": [53.75, 91.4],
+  "Al Hudaydah, Yemen": [14.8, 42.94],
+  "Almaty, Kazakhstan": [43.22, 76.95],
+  "Amsterdam, Netherlands": [52.38, 4.92],
+  "Andorra la Vella, Andorra": [42.51, 1.52],
+  "Antofagasta, Chile": [-23.71, -70.43],
+  "Austin, United States": [30.26, -97.73],
+  "Bakı, Azerbaijan": [40.37, 49.84],
+  "Barcelona, Spain": [41.4, 2.17],
+  "Bari, Italy": [41.13, 16.86],
+  "Bay Lake, United States": [28.38, -81.57],
+  "Begur, Spain": [41.96, 3.22],
+  "Belgorod, Russia": [50.59, 36.6],
+  "Beograd, Serbia": [44.81, 20.46],
+  "Berlin, Germany": [52.53, 13.37],
+  "Big Pine, United States": [37.13, -118.42],
+  "Bilbao, Spain": [43.26, -2.94],
+  "Boston, United States": [42.35, -71.05],
+  "Bratislava, Slovakia": [48.14, 17.12],
+  "Bruxelles, Belgium": [50.83, 4.36],
+  "Budapest, Hungary": [47.48, 19.05],
+  "Buena Vista, United States": [37.77, -119.81],
+  "Buenos Aires, Argentina": [-34.59, -58.42],
+  "Béziers, France": [43.34, 3.21],
+  "Cambremer, France": [49.15, 0.05],
+  "Casablanca, Morocco": [33.6, -7.62],
+  "Chandler, United States": [33.26, -111.89],
+  "Charlottesville, United States": [38.05, -78.49],
+  "Cherepovets, Russia": [59.13, 37.9],
+  "Chicago, United States": [41.89, -87.63],
+  "Ciudad de México, Mexico": [19.41, -99.17],
+  "Coba, Mexico": [20.49, -87.77],
+  "Colombo, Sri Lanka": [6.9, 79.86],
+  "Copacabana, Brazil": [-22.97, -43.18],
+  "Dipkarpaz, Cyprus": [35.64, 34.54],
+  "Djibouti, Djibouti": [11.55, 43.15],
+  "Dong Cheng Qu, China": [39.94, 116.42],
+  "Dresden, Germany": [51.07, 13.75],
+  "Dubai, United Arab Emirates": [25.19, 55.28],
+  "Düsseldorf, Germany": [51.27, 6.78],
+  "Faro, Portugal": [37.08, -8.05],
+  "Firenze, Italy": [43.77, 11.24],
+  "Frankfurt am Main, Germany": [50.13, 8.63],
+  "Freiburg im Breisgau, Germany": [48, 7.85],
+  "Fremont Center, United States": [41.85, -75.06],
+  "Gandia, Spain": [38.97, -0.18],
+  "Genève, Switzerland": [46.21, 6.15],
+  "Gibraltar, Gibraltar": [36.14, -5.37],
+  "Gold Bar, United States": [47.81, -121.57],
+  "Greater London, United Kingdom": [51.52, -0.08],
+  "Guang Zhou Shi, China": [23.18, 113.33],
+  "Hang Zhou Shi, China": [30.32, 120.17],
+  "Havana, Cuba": [23.14, -82.4],
+  "Helsinki, Finland": [60.17, 24.93],
+  "Holbox, Mexico": [21.53, -87.38],
+  "Holmenkollen, Norway": [59.96, 10.66],
+  "Hoosick Falls, United States": [42.9, -73.35],
+  "Hoàn Kiếm, Vietnam": [21.03, 105.85],
+  "Huang Pu Qu, China": [31.21, 121.48],
+  "Hạ Long, Vietnam": [20.95, 107.03],
+  "Idaho Falls, United States": [43.52, -112.07],
+  "Kaliningrad, Russia": [54.71, 20.51],
+  "Kandy, Sri Lanka": [7.28, 80.63],
+  "Karmakshy District, Kazakhstan": [45.92, 63.34],
+  "Kastrup, Denmark": [55.62, 12.58],
+  "Kazan, Russia": [55.79, 49.13],
+  "Keszthely, Hungary": [46.76, 17.24],
+  "Khabarovsk, Russia": [48.47, 135.06],
+  "Khwaeng Khlong Toei Nuea, Thailand": [13.74, 100.56],
+  "Kraków, Poland": [50.06, 19.94],
+  "Kuta, Indonesia": [-8.72, 115.17],
+  "Kyiv, Ukraine": [50.44, 30.53],
+  "Kyzylorda, Kazakhstan": [44.85, 65.5],
+  "L'viv, Ukraine": [49.84, 24.03],
+  "Larnaca, Cyprus": [34.9, 33.64],
+  "Las Vegas, United States": [36.1, -115.18],
+  "Lee Vining, United States": [37.94, -119.03],
+  "Lisboa, Portugal": [38.73, -9.13],
+  "Livorno, Italy": [43.55, 10.31],
+  "Losevo, Russia": [60.68, 30],
+  "Marfino, Russia": [55.7, 37.39],
+  "Marrakech, Morocco": [31.64, -8.01],
+  "Matara, Sri Lanka": [5.96, 80.53],
+  "Miami Beach, United States": [25.79, -80.13],
+  "Morjim, India": [15.62, 73.74],
+  "Moss Beach, United States": [37.54, -122.5],
+  "Mumbai, India": [18.94, 72.84],
+  "Málaga, Spain": [36.71, -4.43],
+  "Napoli, Italy": [40.85, 14.27],
+  "New Delhi, India": [28.64, 77.18],
+  "New York, United States": [40.76, -73.99],
+  "Niagara Falls, United States": [43.09, -79.06],
+  "Nikolai, Sweden": [59.27, 15.21],
+  "Nizhnij Novgorod, Russia": [56.32, 43.99],
+  "Norrmalm, Sweden": [59.33, 18.07],
+  "Novosibirsk, Russia": [55, 82.75],
+  "Novosrednenskoe, Russia": [44.09, 43.82],
+  "Nur-Sultan, Kazakhstan": [51.19, 71.42],
+  "Odesa, Ukraine": [46.47, 30.75],
+  "Oklahoma City, United States": [35.47, -97.51],
+  "Omaha, United States": [41.26, -95.93],
+  "Omsk, Russia": [54.89, 73.41],
+  "Orbetello, Italy": [42.48, 11.28],
+  "Osaka, Japan": [34.67, 135.5],
+  "Page, United States": [36.9, -111.48],
+  "Panamá, Panama": [8.99, -79.53],
+  "Paris, France": [48.84, 2.31],
+  "Pattaya City, Thailand": [12.89, 100.87],
+  "Petropavlovsk-Kamchatskiy, Russia": [53.01, 158.65],
+  "Playa del Carmen, Mexico": [20.63, -87.07],
+  "Porto, Portugal": [41.15, -8.61],
+  "Rabat, Morocco": [34.02, -6.82],
+  "Risovaya Pad', Russia": [42.61, 131.14],
+  "Roma, Italy": [41.9, 12.45],
+  "Rostov-na-Donu, Russia": [47.23, 39.7],
+  "Rota, Spain": [36.62, -6.35],
+  "Rouen, France": [49.44, 1.09],
+  "Rīga, Latvia": [56.95, 24.1],
+  "Salt Lake City, United States": [40.77, -111.95],
+  "Samara, Russia": [53.25, 50.22],
+  "San Pedro de Atacama, Chile": [-22.92, -68.19],
+  "Sankt-Peterburg, Russia": [59.93, 30.32],
+  "Santander, Spain": [43.47, -3.79],
+  "Santiago, Chile": [-33.43, -70.66],
+  "Seattle, United States": [47.62, -122.3],
+  "Shehyni, Ukraine": [49.8, 22.96],
+  "Sheraton Al Matar, Egypt": [30.11, 31.4],
+  "Shevelkino, Russia": [55.83, 38.1],
+  "Singapore, Singapore": [1.29, 103.85],
+  "Sofia, Bulgaria": [42.69, 23.32],
+  "Sokol, Belarus": [53.88, 27.9],
+  "Sosnovy Bor, Russia": [59.85, 29.05],
+  "St. George, United States": [37.09, -113.58],
+  "St. Petersburg, United States": [27.77, -82.64],
+  "Staré Město, Czechia": [50.09, 14.42],
+  "Sumida City, Japan": [35.71, 139.82],
+  "Sutomore, Montenegro": [42.13, 19.06],
+  "Södermanlands län, Sweden": [58.79, 16.91],
+  "T'bilisi, Georgia": [41.71, 44.79],
+  "Tambon Hua Hin, Thailand": [12.57, 99.96],
+  "Tambon Patong, Thailand": [7.89, 98.3],
+  "Tarragona, Spain": [41.11, 1.26],
+  "Tehran, Iran": [35.7, 51.4],
+  "Titusville, United States": [28.52, -80.68],
+  "Torino, Italy": [45.05, 7.68],
+  "Tromsø, Norway": [69.65, 18.94],
+  "Tver, Russia": [56.84, 35.93],
+  "Ulyanovsk, Russia": [54.32, 48.4],
+  "Urbanizaciones Este, Spain": [40.4, -3.85],
+  "Uzhhorod, Ukraine": [48.62, 22.29],
+  "Vancouver, Canada": [49.28, -123.12],
+  "Varadero, Cuba": [23.14, -81.27],
+  "Vathi, Greece": [37.75, 26.98],
+  "Veliky Novgorod, Russia": [58.52, 31.27],
+  "Vicuña, Chile": [-30.04, -70.72],
+  "Vilnius, Lithuania": [54.68, 25.29],
+  "Vladivostok, Russia": [43.13, 131.89],
+  "Vyazemsky, Russia": [47.54, 134.75],
+  "Warszawa, Poland": [52.18, 20.98],
+  "Washington, DC, United States": [38.88, -77.01],
+  "Wien, Austria": [48.2, 16.36],
+  "Winslow, United States": [35.03, -111.02],
+  "Yekaterinburg, Russia": [56.84, 60.6],
+  "Yeoksam-dong, South Korea": [37.5, 127.03],
+  "Zaragoza, Spain": [41.66, -0.9],
+  "İstanbul, Türkiye": [41.07, 28.99]
 }
