@@ -36,19 +36,18 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
             .earth_loading
             canvas.earth_canvas
 
-          .globe_visited
-            = 'Посещены'
-            = ' '
-            strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'город', 'городов', 'города')
-            = ' и '
-            strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'страна', 'стран', 'страны')
-
           button.globe_location( type="button" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" tabindex="-1" )
-            = 'Сейчас живу: '
+            = 'Живу: '
             strong
               span( itemprop="addressLocality" )= location.ru.city
               = ', '
               span( itemprop="addressCountry" )= location.ru.country
+
+          .globe_visited
+            = 'Посетил '
+            strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'город', 'городов', 'города')
+            = ' и '
+            strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'страну', 'стран', 'страны')
 
       .layout_links
 

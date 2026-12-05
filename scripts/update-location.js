@@ -26,6 +26,9 @@ async function loadName(latLng, lang) {
   }
   let address = geodata.results[0].address_components
   let country = address.find(i => i.types.includes('country'))
+  let region = address.find(i =>
+    i.types.includes('administrative_area_level_1')
+  )
   let city = address.find(i => i.types.includes('locality'))
 
   if (!city) {
@@ -33,6 +36,9 @@ async function loadName(latLng, lang) {
   }
   if (city.long_name === 'Barcelona' && lang === 'ru') {
     city.long_name = 'Барселона'
+  }
+  if (lang === 'ca' && region && region.short_name === 'CT') {
+    country = region
   }
   return { city: city.long_name, country: country.long_name }
 }
