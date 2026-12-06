@@ -122,6 +122,7 @@ export default [
   {
     links: [
       {
+        accent: 'oklch(0.894 0.167 95.4)',
         color: 'oklch(0 0 0)',
         cover: 'npm-release',
         note: 'Статья и скилл для ИИ-агентов о безопасном релизе npm-пакетов',

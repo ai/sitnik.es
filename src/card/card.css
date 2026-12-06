@@ -26,6 +26,19 @@
     padding: 0 6% 0 46%;
     color: oklch(1 0 0);
     background: oklch(from var(--card-color) 0.17 min(c, 0.02) h);
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: '';
+      background: oklch(1 0 0 / 0.036);
+      opacity: 0;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
   }
 
   &:hover {
@@ -48,7 +61,7 @@
     background: oklch(from var(--card-color) 0.38 min(c, 0.03) h);
 
     &:hover {
-      background: oklch(from var(--card-color) 0.44 min(c, 0.06) h);
+      background: oklch(from var(--card-color) 0.447 min(c, 0.06) h);
     }
   }
 
@@ -81,10 +94,14 @@
     grid-template-columns: 1fr;
     align-content: start;
     padding: 0;
-    color: oklch(from var(--card-color) var(--card-dark) 0 0);
+    color: var(
+      --card-accent,
+      oklch(from var(--card-color) var(--card-dark) 0 0)
+    );
     background: var(--card-color);
 
-    &::before {
+    &::before,
+    &::after {
       position: absolute;
       inset: 0;
       content: '';
@@ -95,7 +112,23 @@
       opacity: 0;
     }
 
-    &:hover::before {
+    &::before {
+      background: oklch(
+        from var(--card-color) 0 0 0 /
+          calc((1 - var(--card-dark)) * 0.052 / pow(max(l, 0.6), 1.67))
+      );
+    }
+
+    &::after {
+      background: oklch(
+        from var(--card-color) calc(l + max(0.03, 0.25 - l * 1.1)) c h /
+          var(--card-dark)
+      );
+      mix-blend-mode: lighten;
+    }
+
+    &:hover::before,
+    &:hover::after {
       opacity: 1;
     }
   }
@@ -153,10 +186,6 @@
     inset: 0;
     z-index: -1;
     height: 100%;
-  }
-
-  :is(.card.is-fill:hover) & {
-    opacity: 0.85;
   }
 }
 

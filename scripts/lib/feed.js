@@ -125,6 +125,9 @@ function check(translations) {
     if (!COLOR.test(card.color)) {
       errors.push(`Color of ${name} must be like oklch(0.6 0.2 30)`)
     }
+    if (card.accent && !COLOR.test(card.accent)) {
+      errors.push(`Accent of ${name} must be like oklch(0.6 0.2 30)`)
+    }
     colors[name] ??= card.color
     if (colors[name] !== card.color) {
       errors.push(`Different colors for src/feed/art/${name}.*`)
@@ -163,8 +166,11 @@ export async function checkFeed() {
 }
 
 export function feedStyles() {
-  return [...new Map(CARDS.filter(nameOf).map(i => [nameOf(i), i.color]))]
-    .map(([name, color]) => `.card.is-${name}{--card-color:${color}}`)
+  return [...new Map(CARDS.filter(nameOf).map(i => [nameOf(i), i]))]
+    .map(([name, card]) => {
+      let accent = card.accent ? `;--card-accent:${card.accent}` : ''
+      return `.card.is-${name}{--card-color:${card.color}${accent}}`
+    })
     .join('')
 }
 
