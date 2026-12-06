@@ -20,7 +20,9 @@ import { rollup } from 'rollup'
 import { minify } from 'terser'
 
 import { CITIES, COUNTRIES, DIST, NGINX, SRC } from './lib/dirs.js'
+import { feedStyles, loadFeed } from './lib/feed.js'
 import { htmlCompressor } from './lib/html-compressor.js'
+import { LANGS } from './lib/langs.js'
 import { MyError } from './lib/my-error.js'
 import stripDebug from './strip-debug-plugin.js'
 
@@ -113,7 +115,7 @@ async function loadVisited() {
 
 async function copyImages() {
   let images = {}
-  let from = await globby(join(SRC, '**', '*.{webp,avif,ico,png,jpg}'))
+  let from = await globby(join(SRC, '**', '*.{webp,avif,ico,png,jpg,svg}'))
   await Promise.all(
     from.map(async file => {
       let name = basename(file)
@@ -138,7 +140,7 @@ async function compileStyles() {
   let from = join(SRC, 'index.css')
   let sss = await readFile(from)
   let { options, plugins } = await postcssLoadConfig()
-  let result = await postcss(plugins).process(sss, {
+  let result = await postcss(plugins).process(sss + feedStyles(), {
     ...options,
     from,
     map: false
@@ -178,9 +180,9 @@ async function compileScripts(images) {
   return js
 }
 
-async function compileHtml(visited, location, js, css, images) {
+async function compileHtml(visited, location, feed, js, css, images) {
   await Promise.all(
-    ['ca', 'en', 'es', 'ru'].map(async lang => {
+    LANGS.map(async lang => {
       let pugFile = join(SRC, lang, 'index.pug')
       let pugSource = await readFile(pugFile)
       let pugFn = pug.compile(pugSource.toString(), { filename: pugFile })
@@ -194,7 +196,7 @@ async function compileHtml(visited, location, js, css, images) {
           return other
         }
       }
-      let html = pugFn({ location, pluralize, visited })
+      let html = pugFn({ feed: feed[lang], location, pluralize, visited })
 
       html = posthtml()
         .use(htmlCompressor(js, images, css))
@@ -221,7 +223,7 @@ async function updateCSP(js, css) {
 }
 
 async function compressAssets() {
-  let files = await globby(join(DIST, '*.{js,ico,json}'))
+  let files = await globby(join(DIST, '*.{js,ico,json,svg}'))
   await Promise.all(
     files
       .filter(i => existsSync(i))
@@ -234,8 +236,9 @@ async function compressAssets() {
 }
 
 async function build() {
-  let [visited] = await Promise.all([
+  let [visited, feed] = await Promise.all([
     task('Load visited countries', () => loadVisited()),
+    task('Load feed', () => loadFeed()),
     task('Clean dist/', () => cleanDist())
   ])
   let [[css], images] = await Promise.all([
@@ -244,7 +247,9 @@ async function build() {
   ])
   let js = await task('Bundle scripts', () => compileScripts(images))
   await Promise.all([
-    task('Compile HTML', () => compileHtml(visited, LOCATION, js, css, images)),
+    task('Compile HTML', () =>
+      compileHtml(visited, LOCATION, feed, js, css, images)
+    ),
     task('Update nginx.conf', () => updateCSP(js, css))
   ])
   if (process.env.NODE_ENV === 'production') {

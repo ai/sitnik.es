@@ -1,0 +1,199 @@
+import { existsSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
+import feed from '../../src/feed/feed.js'
+import { formatValue, loadData } from './data.js'
+import { ART, SRC } from './dirs.js'
+import { LANGS } from './langs.js'
+import { MyError } from './my-error.js'
+
+const SOURCE_LANG = 'ru'
+const SOURCE_LETTERS = /[а-яё]/i
+const ART_FORMATS = ['svg', 'avif', 'webp', 'png', 'jpg']
+const COLOR = /^oklch\(\d(\.\d+)? \d(\.\d+)? \d+(\.\d+)?\)$/
+const CARDS = feed.flatMap(i => i.links ?? [])
+const VARIABLE = /\{([a-z-]+):([^}]+)\}/g
+const SLOT = /\{([a-z-]+)\}/g
+const LINK = /\[([^\]]+)\]\(([a-z-]+)\)((?: —)?[^ <[]*)/g
+const BOLD = /\*\*(.+?)\*\*/g
+
+function escape(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+}
+
+function variablesOf(text) {
+  return [...text.matchAll(VARIABLE)].map(i => i[0].slice(1, -1))
+}
+
+function withoutArguments(text) {
+  return text.replace(VARIABLE, '{$1}')
+}
+
+function slotsOf(template) {
+  return [...template.matchAll(SLOT)]
+    .map(i => i[1])
+    .toSorted((a, b) => a.localeCompare(b))
+    .join()
+}
+
+function sorted(names) {
+  return names.toSorted((a, b) => a.localeCompare(b)).join()
+}
+
+function linksOf(text) {
+  return sorted([...text.matchAll(LINK)].map(i => i[2]))
+}
+
+function boldsOf(text) {
+  return [...text.matchAll(BOLD)].length
+}
+
+function nameOf(card) {
+  return card.art ?? card.cover
+}
+
+function findArt(name) {
+  let format = ART_FORMATS.find(i => existsSync(join(ART, `${name}.${i}`)))
+  return format && `${name}.${format}`
+}
+
+function textsOf(block) {
+  let cards = block.links ?? []
+  return [block.text, ...cards.flatMap(i => [i.title, i.note])].filter(Boolean)
+}
+
+async function loadTranslations() {
+  let translations = {}
+  await Promise.all(
+    LANGS.map(async lang => {
+      translations[lang] = {}
+      if (lang !== SOURCE_LANG) {
+        let file = await readFile(join(SRC, lang, 'feed.json'))
+        translations[lang] = JSON.parse(file)
+      }
+    })
+  )
+  return translations
+}
+
+function check(translations) {
+  let errors = []
+  let templates = new Set(feed.flatMap(textsOf).map(withoutArguments))
+  let colors = {}
+  for (let block of feed) {
+    for (let image of [block.art, ...(block.hover ?? [])].filter(Boolean)) {
+      if (!findArt(image)) errors.push(`No image src/feed/art/${image}.*`)
+    }
+    if (block.text) {
+      if (linksOf(block.text) !== sorted(Object.keys(block.urls ?? {}))) {
+        errors.push(`Links in text do not match urls in:\n  ${block.text}`)
+      }
+    }
+  }
+  for (let card of CARDS) {
+    let name = nameOf(card)
+    if (!name) errors.push(`No art or cover for ${card.url}`)
+    for (let image of [card.art, card.cover].filter(Boolean)) {
+      if (!findArt(image)) errors.push(`No image src/feed/art/${image}.*`)
+    }
+    if (!COLOR.test(card.color)) {
+      errors.push(`Color of ${name} must be like oklch(0.6 0.2 30)`)
+    }
+    colors[name] ??= card.color
+    if (colors[name] !== card.color) {
+      errors.push(`Different colors for src/feed/art/${name}.*`)
+    }
+  }
+  for (let lang of LANGS) {
+    if (lang === SOURCE_LANG) continue
+    let file = `src/${lang}/feed.json`
+    for (let template of templates) {
+      let translation = translations[lang][template]
+      if (!translation) {
+        if (SOURCE_LETTERS.test(template)) {
+          errors.push(`No translation in ${file} for:\n  ${template}`)
+        }
+      } else if (slotsOf(translation) !== slotsOf(template)) {
+        errors.push(`Different variables in ${file} for:\n  ${template}`)
+      } else if (linksOf(translation) !== linksOf(template)) {
+        errors.push(`Different links in ${file} for:\n  ${template}`)
+      } else if (boldsOf(translation) !== boldsOf(template)) {
+        errors.push(`Different bold text in ${file} for:\n  ${template}`)
+      }
+    }
+    for (let template in translations[lang]) {
+      if (!templates.has(template)) {
+        errors.push(`Unused translation in ${file} for:\n  ${template}`)
+      }
+    }
+  }
+  if (errors.length > 0) throw new MyError(errors.join('\n'))
+}
+
+export async function checkFeed() {
+  check(await loadTranslations())
+}
+
+export function feedStyles() {
+  return [...new Map(CARDS.map(i => [nameOf(i), i.color]))]
+    .map(([name, color]) => `.card.is-${name}{--card-color:${color}}`)
+    .join('')
+}
+
+export async function loadFeed() {
+  let translations = await loadTranslations()
+  check(translations)
+  let data = await loadData([
+    ...new Set(feed.flatMap(textsOf).flatMap(variablesOf))
+  ])
+
+  function localize(lang, text, short, urls) {
+    let template = withoutArguments(text)
+    let variables = variablesOf(text)
+    return escape(translations[lang][template] ?? template)
+      .replace(SLOT, (_, type) => {
+        let index = variables.findIndex(i => i.startsWith(type + ':'))
+        let [variable] = variables.splice(index, 1)
+        let value = formatValue(lang, variable, data[variable], short)
+        return `<strong>${value}</strong>`
+      })
+      .replace(BOLD, '<strong>$1</strong>')
+      .replace(LINK, (_, words, key, tail) => {
+        let href = escape(urls[key]).replaceAll('"', '&quot;')
+        let a = `<a class="link" href="${href}" target="_blank">${words}</a>`
+        return tail ? `<span class="feed_glued">${a}${tail}</span>` : a
+      })
+  }
+
+  return Object.fromEntries(
+    LANGS.map(lang => [
+      lang,
+      feed.map(block => {
+        if (block.text) {
+          return {
+            art: block.art && findArt(block.art),
+            hover: block.hover?.map(i => `../feed/art/${findArt(i)}`).join(' '),
+            text: localize(lang, block.text, false, block.urls)
+          }
+        } else if (block.links) {
+          let links = block.links.map(card => ({
+            ...card,
+            art: card.art && findArt(card.art),
+            cover: card.cover && findArt(card.cover),
+            name: nameOf(card),
+            note: card.note && localize(lang, card.note, true),
+            title: card.title && localize(lang, card.title),
+            url: card.url[lang] ?? card.url.en ?? card.url
+          }))
+          return { links, logos: links.every(i => !i.cover) }
+        } else {
+          return block
+        }
+      })
+    ])
+  )
+}

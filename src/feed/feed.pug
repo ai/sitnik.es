@@ -1,0 +1,24 @@
+.feed
+  each block in feed
+    if block.text
+      if block.art
+        .feed_row
+          img.feed_logo( src='../feed/art/' + block.art data-hover=block.hover alt="" loading="lazy" )
+          p.feed_text!= block.text
+      else
+        p.feed_text!= block.text
+    else if block.links
+      ul.feed_links( class=block.logos && 'is-logos' )
+        each card in block.links
+          li.feed_item
+            a.card( href=card.url class=['is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover')] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
+              if card.cover
+                img.card_cover( src='../feed/art/' + card.cover alt="" loading="lazy" )
+              if card.art
+                img.card_art( src='../feed/art/' + card.art alt="" loading="lazy" )
+              if card.title
+                strong.card_title!= card.title
+              if card.note
+                span.card_note!= card.note
+    else
+      .feed_space

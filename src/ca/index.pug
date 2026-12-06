@@ -7,51 +7,59 @@ html( lang="ca" itemtype="https://schema.org/Person" itemscope )
     include ../base/head.pug
   body
     .layout
-      header.header.layout_header
-        a.photo.header_photo( href="../photo/andreysitnik.jpg" target="_blank" )
-          picture.photo_image
-            source( srcset="../photo/photo.avif" type="image/avif" )
-            img.photo_image( src="../photo/photo.jpg" alt="Foto d’Andrey Sitnik" itemprop="image" )
+      .layout_side
+        header.header
+          a.photo.header_photo( href="../photo/andreysitnik.jpg" target="_blank" )
+            picture.photo_image
+              source( srcset="../photo/photo.avif" type="image/avif" )
+              img.photo_image( src="../photo/photo.jpg" alt="Foto d’Andrey Sitnik" itemprop="image" )
 
-        h1.header_name
-          span( itemprop="givenName" ) Andrey
+          h1.header_name
+            span( itemprop="givenName" ) Andrey
+            = ' '
+            span( itemprop="familyName" ) Sitnik
+
+          .contacts.header_contacts
+            .contacts_item
+              a.link( href="mailto:andrey@sitnik.es" itemprop="email" )
+                | andrey@sitnik.es
+            .contacts_item
+              a.link.is-text( href="tel:+34613026399" itemprop="telephone" )
+                | +34 613 026 399
+              .contacts_notes
+                a.link( href="https://wa.me/qr/K6NQVJHY25WKG1" itemprop="sameAs" rel="me" )
+                  | WhatsApp
+                = ' '
+                a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
+                  | Telegram
+
+        .layout_globe
+          .globe
+            .earth( data-lat=location.latitude data-lng=location.longitude )
+              .earth_loading
+              canvas.earth_canvas
+
+            .globe_location( itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" )
+              = 'Visc a '
+              strong
+                span( itemprop="addressLocality" )= location.ca.city
+                = ', '
+                span( itemprop="addressCountry" data-region=location.ca.region )= location.ca.country
+
+            button.globe_visited( type="button" tabindex="-1" )
+              strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'ciutat', 'ciutats')
+              = ' i '
+              strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'país', 'països')
+              = ' visitats'
+
+        .layout_language
+          a.link( href="/en/" hreflang="en" rel="alternate" ) English
           = ' '
-          span( itemprop="familyName" ) Sitnik
+          a.link( href="/es/" hreflang="es" rel="alternate" ) Castellano
+          = ' '
+          a.link( href="/ru/" hreflang="ru" rel="alternate" ) Русский
 
-        .contacts.header_contacts
-          .contacts_item
-            a.link( href="mailto:andrey@sitnik.es" itemprop="email" )
-              | andrey@sitnik.es
-          .contacts_item
-            a.link.is-text( href="tel:+34613026399" itemprop="telephone" )
-              | +34 613 026 399
-            .contacts_notes
-              a.link( href="https://wa.me/qr/K6NQVJHY25WKG1" itemprop="sameAs" rel="me" )
-                | WhatsApp
-              = ' '
-              a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
-                | Telegram
-
-      .layout_globe
-        .globe
-          .earth( data-lat=location.latitude data-lng=location.longitude )
-            .earth_loading
-            canvas.earth_canvas
-
-          .globe_location( itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" )
-            = 'Visc a '
-            strong
-              span( itemprop="addressLocality" )= location.ca.city
-              = ', '
-              span( itemprop="addressCountry" data-region=location.ca.region )= location.ca.country
-
-          button.globe_visited( type="button" tabindex="-1" )
-            strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'ciutat', 'ciutats')
-            = ' i '
-            strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'país', 'països')
-            = ' visitats'
-
-      .layout_links
+      .layout_feed
 
         link( href="https://keybase.io/iskin" itemprop="sameAs" rel="me" )
         link( href="https://bsky.app/profile/sitnik.bsky.social" itemprop="sameAs" rel="me" )
@@ -61,58 +69,6 @@ html( lang="ca" itemtype="https://schema.org/Person" itemscope )
         link( href="https://mastodon.social/@sitnik" itemprop="sameAs" rel="me" )
         link( href="https://bsky.app/profile/ru.sitnik.es" itemprop="sameAs" rel="me" )
 
-        ul.projects
-          li.projects_item
-            h2.projects_title
-              span.projects_name Xarxes socials
-              ul.projects_links
-                li.projects_link
-                  a.link( href="https://mastodon.social/@sitnik_en" itemprop="sameAs" rel="me" )
-                    | Mastodon
-                li.projects_link
-                  a.link( href="https://bsky.app/profile/en.sitnik.es" itemprop="sameAs" rel="me" )
-                    | Bluesky
-                li.projects_link
-                  a.link( href="https://twitter.com/andreysitnik" itemprop="sameAs" rel="me" )
-                    | Twitter
-            p
-              | Les meves notes
-
-          li.projects_item
-            h2.projects_title
-              a.link( href="https://github.com/ai" itemprop="sameAs" rel="me" )
-                | GitHub
-            p
-              | He creat Autoprefixer, PostCSS, Browserslist, Nano ID i Nano Stores
-
-          li.projects_item
-            h2.projects_title
-              a.link( href="https://slowreader.app/" )
-                | Slow Reader
-            p
-              | Un coach que t’ajuda a llegir contingut més reflexiu dels teus feeds
-
-          li.projects_item
-            h2.projects_title
-              span.projects_name Sitnikfriday
-              ul.projects_links
-                li.projects_link
-                  a.link( href="https://bsky.app/profile/friday.sitnik.es" itemprop="sameAs" rel="me" )
-                    | Bluesky
-                li.projects_link
-                  a.link( href="https://mastodon.social/@sitnikfriday" itemprop="sameAs" rel="me" )
-                    | Mastodon
-                li.projects_link
-                  a.link( href="https://t.me/sitnikfriday" itemprop="sameAs" rel="me" )
-                    | Telegram
-            p
-              | El meu projecte sexpositiu
-
-      .layout_language
-        a.link( href="/en/" hreflang="en" rel="alternate" ) English
-        = ' '
-        a.link( href="/es/" hreflang="es" rel="alternate" ) Castellano
-        = ' '
-        a.link( href="/ru/" hreflang="ru" rel="alternate" ) Русский
+        include ../feed/feed.pug
 
     script( src="../index.js" )

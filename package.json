@@ -6,6 +6,7 @@
   "scripts": {
     "test:js": "oxlint",
     "test:css": "stylelint src/**/*.css",
+    "test:feed": "./scripts/check-feed.js",
     "test:build": "pnpm build && size-limit",
     "cities": "node --env-file=.env scripts/update-cities.js",
     "test": "pnpm run /^test:/",

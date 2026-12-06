@@ -7,51 +7,59 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
     include ../base/head.pug
   body
     .layout
-      header.header.layout_header
-        a.photo.header_photo( href="../photo/andreysitnik.jpg" target="_blank" )
-          picture.photo_image
-            source( srcset="../photo/photo.avif" type="image/avif" )
-            img.photo_image( src="../photo/photo.jpg" alt="Фотография Андрея Ситника" itemprop="image" )
+      .layout_side
+        header.header
+          a.photo.header_photo( href="../photo/andreysitnik.jpg" target="_blank" )
+            picture.photo_image
+              source( srcset="../photo/photo.avif" type="image/avif" )
+              img.photo_image( src="../photo/photo.jpg" alt="Фотография Андрея Ситника" itemprop="image" )
 
-        h1.header_name
-          span( itemprop="givenName" ) Андрей
+          h1.header_name
+            span( itemprop="givenName" ) Андрей
+            = ' '
+            span( itemprop="familyName" ) Ситник
+
+          .contacts.header_contacts
+            .contacts_item
+              a.link( href="mailto:andrey@sitnik.es" itemprop="email" )
+                | andrey@sitnik.es
+            .contacts_item
+              a.link.is-text( href="tel:+34613026399" itemprop="telephone" )
+                | +34 613 026 399
+              .contacts_notes
+                a.link( href="https://wa.me/qr/K6NQVJHY25WKG1" itemprop="sameAs" rel="me" )
+                  | Ватсап
+                = ' '
+                a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
+                  | Телеграм
+
+        .layout_globe
+          .globe
+            .earth( data-lat=location.latitude data-lng=location.longitude )
+              .earth_loading
+              canvas.earth_canvas
+
+            .globe_location( itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" )
+              = 'Живу: '
+              strong
+                span( itemprop="addressLocality" )= location.ru.city
+                = ', '
+                span( itemprop="addressCountry" )= location.ru.country
+
+            button.globe_visited( type="button" tabindex="-1" )
+              = 'Посетил '
+              strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'город', 'городов', 'города')
+              = ' и '
+              strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'страну', 'стран', 'страны')
+
+        .layout_language
+          a.link( href="/en/" hreflang="en" rel="alternate" ) English
           = ' '
-          span( itemprop="familyName" ) Ситник
+          a.link( href="/es/" hreflang="es" rel="alternate" ) Castellano
+          = ' '
+          a.link( href="/ca/" hreflang="ca" rel="alternate" ) Català
 
-        .contacts.header_contacts
-          .contacts_item
-            a.link( href="mailto:andrey@sitnik.es" itemprop="email" )
-              | andrey@sitnik.es
-          .contacts_item
-            a.link.is-text( href="tel:+34613026399" itemprop="telephone" )
-              | +34 613 026 399
-            .contacts_notes
-              a.link( href="https://wa.me/qr/K6NQVJHY25WKG1" itemprop="sameAs" rel="me" )
-                | Ватсап
-              = ' '
-              a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
-                | Телеграм
-
-      .layout_globe
-        .globe
-          .earth( data-lat=location.latitude data-lng=location.longitude )
-            .earth_loading
-            canvas.earth_canvas
-
-          .globe_location( itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" )
-            = 'Живу: '
-            strong
-              span( itemprop="addressLocality" )= location.ru.city
-              = ', '
-              span( itemprop="addressCountry" )= location.ru.country
-
-          button.globe_visited( type="button" tabindex="-1" )
-            = 'Посетил '
-            strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'город', 'городов', 'города')
-            = ' и '
-            strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'страну', 'стран', 'страны')
-
-      .layout_links
+      .layout_feed
 
         link( href="https://keybase.io/iskin" itemprop="sameAs" rel="me" )
         link( href="https://bsky.app/profile/sitnik.bsky.social" itemprop="sameAs" rel="me" )
@@ -61,58 +69,6 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
         link( href="https://mastodon.social/@sitnik" itemprop="sameAs" rel="me" )
         link( href="https://bsky.app/profile/en.sitnik.es" itemprop="sameAs" rel="me" )
 
-        ul.projects
-          li.projects_item
-            h2.projects_title
-              span.projects_name Соцсети
-              ul.projects_links
-                li.projects_link
-                  a.link( href="https://mastodon.social/@sitnik_ru" itemprop="sameAs" rel="me" )
-                    | Мастодон
-                li.projects_link
-                  a.link( href="https://bsky.app/profile/ru.sitnik.es" itemprop="sameAs" rel="me" )
-                    | Блюскай
-                li.projects_link
-                  a.link( href="https://twitter.com/andrey_sitnik" itemprop="sameAs" rel="me" )
-                    | Твиттер
-            p
-              | Мои заметки
-
-          li.projects_item
-            h2.projects_title
-              a.link( href="https://github.com/ai" itemprop="sameAs" rel="me" )
-                | Гитхаб
-            p
-              | Создал Автопрефиксер, PostCSS, Браузерслист, Nano ID, и Nano Stores
-
-          li.projects_item
-            h2.projects_title
-              a.link( href="https://slowreader.app/" )
-                | Спокойная Читалка
-            p
-              | Тренер, который поможет читать больше вдумчивого контента из ваших лент
-
-          li.projects_item
-            h2.projects_title
-              span.projects_name Sitnikfriday
-              ul.projects_links
-                li.projects_link
-                  a.link( href="https://t.me/sitnikfriday" itemprop="sameAs" rel="me" )
-                    | Телеграм
-                li.projects_link
-                  a.link( href="https://mastodon.social/@sitnikfriday" itemprop="sameAs" rel="me" )
-                    | Мастодон
-                li.projects_link
-                  a.link( href="https://bsky.app/profile/friday.sitnik.es" itemprop="sameAs" rel="me" )
-                    | Блюскай
-            p
-              | Мой проект про секс-позитивизм
-
-      .layout_language
-        a.link( href="/en/" hreflang="en" rel="alternate" ) English
-        = ' '
-        a.link( href="/es/" hreflang="es" rel="alternate" ) Castellano
-        = ' '
-        a.link( href="/ca/" hreflang="ca" rel="alternate" ) Català
+        include ../feed/feed.pug
 
     script( src="../index.js" )

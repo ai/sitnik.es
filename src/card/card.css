@@ -1,0 +1,183 @@
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 10px;
+  align-items: center;
+  padding: 12px;
+  overflow: hidden;
+  font-size: var(--font-xs);
+  color: var(--text);
+  text-decoration: none;
+  background: oklch(from var(--card-color) 0.95 min(c, 0.023) h);
+  border-radius: 8px;
+  transition: box-shadow 200ms;
+
+  &.is-fill {
+    position: relative;
+    z-index: 0;
+    box-sizing: border-box;
+    container-type: inline-size;
+    gap: 0;
+    align-content: center;
+    aspect-ratio: 1200 / 630;
+    padding: 0 6% 0 46%;
+    color: oklch(1 0 0);
+    background: oklch(from var(--card-color) 0.17 min(c, 0.02) h);
+  }
+
+  &:hover {
+    background: oklch(from var(--card-color) 0.91 min(c, 0.043) h);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 4px var(--accent);
+  }
+
+  @media (width <= 980px) {
+    column-gap: 12px;
+  }
+
+  @media (width > 980px) {
+    padding: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: oklch(from var(--card-color) 0.38 min(c, 0.03) h);
+
+    &:hover {
+      background: oklch(from var(--card-color) 0.44 min(c, 0.06) h);
+    }
+  }
+
+  :is(.feed_links.is-logos) & {
+    @media (width < 670px) {
+      grid-template-columns: 1fr;
+      align-content: start;
+      padding: 10px;
+    }
+  }
+
+  &.is-cover {
+    --card-dark: clamp(0, (0.6 - l) * 1000, 1);
+
+    position: relative;
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 0;
+    color: oklch(from var(--card-color) var(--card-dark) 0 0);
+    background: var(--card-color);
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background: oklch(
+        from var(--card-color) var(--card-dark) 0 0 /
+          calc(0.08 - var(--card-dark) * min(0.055, l * 0.28))
+      );
+      opacity: 0;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+.card_art {
+  grid-row: 1 / 3;
+  width: var(--card-art-width);
+  height: var(--card-art-height);
+  object-fit: contain;
+
+  :is(.card.is-fill) & {
+    grid-row: auto;
+    width: 16.67cqi;
+    height: 16.67cqi;
+    margin-right: 4.86cqi;
+  }
+
+  :is(.feed_links.is-logos) & {
+    @media (width < 670px) {
+      grid-row: auto;
+      width: 64px;
+      height: 40px;
+      margin-bottom: 6px;
+      object-position: 0 50%;
+    }
+  }
+}
+
+.card_cover {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+
+  :is(.card.is-fill) & {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: 100%;
+  }
+
+  :is(.card.is-fill:hover) & {
+    opacity: 0.85;
+  }
+}
+
+.card_title {
+  align-self: end;
+  font-size: var(--font-s);
+
+  @media (width <= 980px) {
+    font-size: var(--font-m);
+  }
+
+  :is(.card.is-fill) & {
+    align-self: center;
+    font-size: 11.67cqi;
+    line-height: 1;
+  }
+
+  :is(.feed_links.is-logos) & {
+    @media (width < 670px) {
+      font-size: min(var(--font-m), 4.6vw);
+    }
+  }
+}
+
+.card_note {
+  align-self: start;
+  white-space: nowrap;
+
+  :is(.card.is-cover) & {
+    position: relative;
+    padding: 4px 10px 10px 10px;
+    white-space: normal;
+  }
+
+  :is(.feed_links.is-logos) & {
+    @media (width < 670px) {
+      font-size: min(var(--font-xs), 4.1vw);
+      white-space: normal;
+    }
+  }
+
+  :is(.card.is-fill) & {
+    grid-column: 1 / 3;
+    margin-top: 11.11cqi;
+    font-size: 18.06cqi;
+    font-weight: bold;
+    line-height: 0.95;
+    text-wrap: balance;
+    white-space: normal;
+  }
+}
+
+.card_note strong {
+  :is(.feed_links.is-logos) & {
+    @media (width < 670px) {
+      display: block;
+    }
+  }
+}

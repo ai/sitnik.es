@@ -2,7 +2,7 @@ import { join } from 'node:path'
 
 import { SRC } from './dirs.js'
 
-const IS_IMAGE = /\.(webp|avif|ico|png|jpg)$/
+const IS_IMAGE = /\.(webp|avif|ico|png|jpg|svg)$/
 
 export function htmlCompressor(js, images, css) {
   return tree => {
@@ -10,11 +10,14 @@ export function htmlCompressor(js, images, css) {
       if (i.attrs) {
         for (let attr in i.attrs) {
           if (IS_IMAGE.test(i.attrs[attr])) {
-            let file = join(SRC, 'en', i.attrs[attr])
-            if (!images[file]) {
-              throw new Error('Unknown image ' + i.attrs[attr])
-            }
-            i.attrs[attr] = `/${images[file]}`
+            i.attrs[attr] = i.attrs[attr]
+              .split(' ')
+              .map(path => {
+                let file = join(SRC, 'en', path)
+                if (!images[file]) throw new Error('Unknown image ' + path)
+                return `/${images[file]}`
+              })
+              .join(' ')
           }
         }
       }
