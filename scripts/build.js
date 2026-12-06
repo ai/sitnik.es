@@ -19,12 +19,21 @@ import pug from 'pug'
 import { rollup } from 'rollup'
 import { minify } from 'terser'
 
-import { CITIES, COUNTRIES, DIST, LOCATION, NGINX, SRC } from './lib/dirs.js'
+import { CITIES, COUNTRIES, DIST, NGINX, SRC } from './lib/dirs.js'
 import { htmlCompressor } from './lib/html-compressor.js'
 import { MyError } from './lib/my-error.js'
 import stripDebug from './strip-debug-plugin.js'
 
 let gzip = promisify(zlib.gzip)
+
+const LOCATION = {
+  ca: { city: 'Barcelona', country: 'Espanya', region: 'Catalunya' },
+  en: { city: 'Barcelona', country: 'Spain' },
+  es: { city: 'Barcelona', country: 'España' },
+  latitude: 41.38,
+  longitude: 2.18,
+  ru: { city: 'Барселона', country: 'Испания' }
+}
 
 // Helpers
 
@@ -100,21 +109,6 @@ async function loadVisited() {
   let countries = Object.keys(JSON.parse(await readFile(COUNTRIES)))
   let cities = Object.keys(JSON.parse(await readFile(CITIES)))
   return { cities, countries }
-}
-
-async function loadLocation() {
-  let location = {
-    ca: { city: 'Barcelona', country: 'Espanya', region: 'Catalunya' },
-    en: { city: 'Barcelona', country: 'Spain' },
-    es: { city: 'Barcelona', country: 'España' },
-    latitude: 41.38,
-    longitude: 2.18,
-    ru: { city: 'Барселона', country: 'Испания' }
-  }
-  if (existsSync(LOCATION)) {
-    location = JSON.parse(await readFile(LOCATION))
-  }
-  return location
 }
 
 async function copyImages() {
@@ -217,14 +211,6 @@ async function compileHtml(visited, location, js, css, images) {
   )
 }
 
-async function saveLocationCache(location) {
-  let simpleLocation = JSON.stringify({
-    latitude: location.latitude,
-    longitude: location.longitude
-  })
-  await writeFile(join(DIST, 'location.json'), simpleLocation)
-}
-
 async function updateCSP(js, css) {
   let nginx = await readFile(NGINX)
   nginx = nginx
@@ -248,19 +234,17 @@ async function compressAssets() {
 }
 
 async function build() {
-  let [visited, location] = await Promise.all([
+  let [visited] = await Promise.all([
     task('Load visited countries', () => loadVisited()),
-    task('Load location', () => loadLocation()),
     task('Clean dist/', () => cleanDist())
   ])
   let [[css], images] = await Promise.all([
     task('Compile styles', () => compileStyles()),
-    task('Copy images', () => copyImages()),
-    task('Save location cache', () => saveLocationCache(location))
+    task('Copy images', () => copyImages())
   ])
   let js = await task('Bundle scripts', () => compileScripts(images))
   await Promise.all([
-    task('Compile HTML', () => compileHtml(visited, location, js, css, images)),
+    task('Compile HTML', () => compileHtml(visited, LOCATION, js, css, images)),
     task('Update nginx.conf', () => updateCSP(js, css))
   ])
   if (process.env.NODE_ENV === 'production') {
