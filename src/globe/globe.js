@@ -12,14 +12,27 @@ if (country && navigator.languages.some(i => /^ca(-|$)/i.test(i))) {
 
 let visited = query('.globe_visited')
 let pinned = false
+let hovered = false
+
+function updateRoute() {
+  toggleRoute(pinned || hovered)
+}
+
 visited.addEventListener('click', () => {
   showEarth()
   pinned = !pinned
-  toggleRoute(pinned)
+  visited.setAttribute('aria-pressed', pinned)
+  updateRoute()
 })
-visited.addEventListener('mouseenter', () => {
-  toggleRoute(true)
+visited.addEventListener('pointerenter', e => {
+  if (e.pointerType === 'mouse') {
+    hovered = true
+    updateRoute()
+  }
 })
-visited.addEventListener('mouseleave', () => {
-  toggleRoute(pinned)
+visited.addEventListener('pointerleave', e => {
+  if (e.pointerType === 'mouse') {
+    hovered = false
+    updateRoute()
+  }
 })

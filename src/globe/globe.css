@@ -29,14 +29,20 @@
   padding: 2px 4px;
   margin: -2px -4px;
   color: var(--text);
-  cursor: text;
+  cursor: pointer;
   user-select: text;
   background: none;
   border: none;
   border-radius: 6px;
 
-  &:hover {
-    background: var(--block-hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--block-hover);
+    }
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--block-pressed);
   }
 
   @media (width <= 980px) {

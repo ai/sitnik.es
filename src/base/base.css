@@ -11,6 +11,7 @@ html {
   --on-accent: oklch(1 0 0);
   --placeholder: oklch(0.9 0 0);
   --block-hover: oklch(0.96 0 0);
+  --block-pressed: oklch(0.94 0 0);
   --font-xs: max(0.64rem, 12px);
   --font-s: max(0.8rem, 14px);
   --font-m: 1rem;
@@ -42,6 +43,7 @@ html {
     --on-accent: var(--background);
     --placeholder: oklch(0.66 0 0);
     --block-hover: oklch(0.4 0 0);
+    --block-pressed: oklch(0.44 0 0);
 
     @media (color-gamut: p3) {
       --accent: oklch(0.76 0.139 249);
