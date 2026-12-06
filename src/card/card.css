@@ -1,8 +1,11 @@
 .card {
+  --card-color: oklch(0 0 0);
+
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0 10px;
   align-items: center;
+  min-height: var(--card-art-height);
   padding: 12px;
   overflow: hidden;
   font-size: var(--font-xs);
@@ -61,6 +64,10 @@
     grid-template-columns: 1fr;
     align-content: start;
     padding: 10px;
+  }
+
+  :is(.feed_links.is-mixed) &:not(.is-cover) {
+    align-self: start;
   }
 
   &.is-cover {
@@ -143,6 +150,14 @@
   align-self: end;
   font-size: var(--font-s);
 
+  &:first-child {
+    grid-column: 1 / -1;
+  }
+
+  &:only-child {
+    align-self: center;
+  }
+
   @media (width <= 980px) {
     font-size: var(--font-m);
   }
@@ -163,6 +178,11 @@
 .card_note {
   align-self: start;
   white-space: nowrap;
+
+  :is(.card_title:first-child) + & {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
 
   :is(.card.is-cover) & {
     position: relative;

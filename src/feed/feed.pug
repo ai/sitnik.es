@@ -7,15 +7,19 @@
           p.feed_text!= block.text
       else if block.art
         .feed_row
-          img.feed_logo( src='../feed/art/' + block.art data-hover=block.hover alt="" loading="lazy" )
+          if block.link
+            a.feed_logo( class=block.round && ['is-round', 'is-link'] href=block.link target="_blank" rel=block.me && 'me' itemprop=block.me && 'sameAs' )
+              img.feed_image( src='../feed/art/' + block.art data-hover=block.hover alt=block.title loading="lazy" )
+          else
+            img.feed_logo( src='../feed/art/' + block.art data-hover=block.hover alt="" loading="lazy" )
           p.feed_text!= block.text
       else
         p.feed_text!= block.text
     else if block.links
-      ul.feed_links( class=[block.logos && 'is-logos', block.tiles && 'is-tiles'] )
+      ul.feed_links( class=[block.logos && 'is-logos', block.tiles && 'is-tiles', block.mixed && 'is-mixed'] )
         each card in block.links
-          li.feed_item
-            a.card( href=card.url class=['is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover')] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
+          li.feed_item( class=block.mixed && card.cover && 'is-tall' )
+            a.card( href=card.url class=[card.name && 'is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover')] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
               if card.cover
                 img.card_cover( src='../feed/art/' + card.cover alt="" loading="lazy" )
               if card.art

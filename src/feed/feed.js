@@ -3,53 +3,68 @@ export default [
     text:
       'Несколько моих инструментов для создания сайтов стали ' +
       'индустриальными стандартами. ' +
-      'Мои пакеты дают {npm-share:ai} всех загрузок npm.'
+      'Мои пакеты дают **{npm-share:ai}** всех загрузок npm.'
   },
   {
     links: [
       {
         art: 'postcss',
         color: 'oklch(0.59 0.21 34)',
-        note: '{npm:postcss} загрузок в месяц',
+        note: '**{npm:postcss}** загрузок в месяц',
         title: 'PostCSS',
         url: 'https://postcss.org/'
       },
       {
         art: 'nanoid',
         color: 'oklch(0.93 0.19 126)',
-        note: '{npm:nanoid} загрузок в месяц',
+        note: '**{npm:nanoid}** загрузок в месяц',
         title: 'Nano ID',
         url: 'https://github.com/ai/nanoid'
       },
       {
         art: 'browserslist',
         color: 'oklch(0.88 0.17 93)',
-        note: '{npm:browserslist} загрузок в месяц',
+        note: '**{npm:browserslist}** загрузок в месяц',
         title: 'Браузерслист',
         url: 'https://browsersl.ist/'
       },
       {
         art: 'autoprefixer',
         color: 'oklch(0.59 0.2 27)',
-        note: '{npm:autoprefixer} загрузок в месяц',
+        note: '**{npm:autoprefixer}** загрузок в месяц',
         title: 'Автопрефиксер',
         url: 'https://github.com/postcss/autoprefixer'
       },
       {
         art: 'nanostores',
         color: 'oklch(0 0 0)',
-        note: '{npm:nanostores} загрузок в месяц',
+        note: '**{npm:nanostores}** загрузок в месяц',
         title: 'Nano Stores',
         url: 'https://nanostores.net/'
       },
       {
         art: 'size-limit',
         color: 'oklch(0.87 0.18 94)',
-        note: '{npm:size-limit} загрузок в месяц',
+        note: '**{npm:size-limit}** загрузок в месяц',
         title: 'Size Limit',
         url: 'https://github.com/ai/size-limit'
       }
     ]
+  },
+  {
+    art: 'github',
+    link: 'https://github.com/ai/',
+    me: true,
+    round: true,
+    text:
+      'Занимаюсь **опенсорсом** уже *{years:2004-10-03}*. ' +
+      'В **Википедии** — *{years:2005-04-19}*, ' +
+      'был [администратором](wikipedia) русского раздела.',
+    title: 'Гитхаб',
+    urls: {
+      wikipedia:
+        'https://ru.wikipedia.org/wiki/%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA:A.I.'
+    }
   },
   { space: true },
   {
@@ -73,11 +88,13 @@ export default [
   {
     art: 'evilmartians',
     hover: ['evil-tbilisians', 'cat-martians', 'evil-hunters'],
+    link: 'https://evilmartians.com/',
     text:
-      '[Работаю](me) уже {years:2010-08-29} ' +
+      '[Работаю](me) уже *{years:2010-08-29}* ' +
       'в [**Злых марсианах**](company) — бутик-консалтинге разработки. ' +
       'Я principal engineer: руковожу 15 сотрудниками ' +
       'и был тимлидом множества крупных проектов.',
+    title: 'Evil Martians',
     urls: {
       company: 'https://evilmartians.com/',
       me: 'https://evilmartians.com/martians/andrey-sitnik'
@@ -96,7 +113,38 @@ export default [
   { space: true },
   {
     text:
-      'Вместе с другими продвинул OKLCH — генерацию палитр ' +
+      'Уже *{years:2024-05-23}* занимаюсь защитой от **supply chain attack** ' +
+      'и [продвижением Dev Container](thread).',
+    urls: {
+      thread: 'https://x.com/sitnikcode/status/1793662616063123721'
+    }
+  },
+  {
+    links: [
+      {
+        color: 'oklch(0 0 0)',
+        cover: 'npm-release',
+        note: 'Статья и скилл для ИИ-агентов о безопасном релизе npm-пакетов',
+        url: 'https://evilmartians.com/chronicles/the-secure-way-to-release-an-npm-package'
+      },
+      {
+        art: 'multiocular',
+        color: 'oklch(0 0 0)',
+        note: 'Ревью кода зависимостей',
+        title: 'Multiocular',
+        url: 'https://github.com/ai/multiocular'
+      },
+      {
+        note: 'Зависимости → Dev Container → CI → Docker → сервер → браузер',
+        title: 'Как я защищаю мои проекты',
+        url: 'https://github.com/hplush/slowreader/blob/main/docs/development/supply-chain.md'
+      }
+    ]
+  },
+  { space: true },
+  {
+    text:
+      'Вместе с другими продвинул **OKLCH** — генерацию палитр ' +
       'по математическим принципам — в современную разработку.'
   },
   {

@@ -17,6 +17,7 @@ const VARIABLE = /\{([a-z-]+):([^}]+)\}/g
 const SLOT = /\{([a-z-]+)\}/g
 const LINK = /\[([^\]]+)\]\(([a-z-]+)\)((?: —)?[^ <[]*)/g
 const BOLD = /\*\*(.+?)\*\*/g
+const ITALIC = /\*(.+?)\*/g
 
 function escape(text) {
   return text
@@ -52,6 +53,10 @@ function boldsOf(text) {
   return [...text.matchAll(BOLD)].length
 }
 
+function italicsOf(text) {
+  return [...text.replace(BOLD, '').matchAll(ITALIC)].length
+}
+
 function nameOf(card) {
   return card.art ?? card.cover
 }
@@ -67,7 +72,7 @@ function byLang(value, lang) {
 
 function textsOf(block) {
   let cards = block.links ?? []
-  return [block.text, ...cards.flatMap(i => [i.title, i.note])]
+  return [block.text, block.title, ...cards.flatMap(i => [i.title, i.note])]
     .filter(Boolean)
     .flatMap(i => (typeof i === 'string' ? i : Object.values(i)))
 }
@@ -99,10 +104,16 @@ function check(translations) {
         errors.push(`Links in text do not match urls in:\n  ${block.text}`)
       }
     }
+    if (block.link && !block.title) {
+      errors.push(`No title for logo link ${block.link}`)
+    }
   }
   for (let card of CARDS) {
     let name = nameOf(card)
-    if (!name) errors.push(`No art or cover for ${card.url}`)
+    if (!name) {
+      if (!card.title) errors.push(`No art, cover or title for ${card.url}`)
+      continue
+    }
     for (let image of [card.art, card.cover].filter(Boolean)) {
       if (!findArt(image)) errors.push(`No image src/feed/art/${image}.*`)
     }
@@ -129,6 +140,8 @@ function check(translations) {
         errors.push(`Different links in ${file} for:\n  ${template}`)
       } else if (boldsOf(translation) !== boldsOf(template)) {
         errors.push(`Different bold text in ${file} for:\n  ${template}`)
+      } else if (italicsOf(translation) !== italicsOf(template)) {
+        errors.push(`Different italic text in ${file} for:\n  ${template}`)
       }
     }
     for (let template in translations[lang]) {
@@ -145,7 +158,7 @@ export async function checkFeed() {
 }
 
 export function feedStyles() {
-  return [...new Map(CARDS.map(i => [nameOf(i), i.color]))]
+  return [...new Map(CARDS.filter(nameOf).map(i => [nameOf(i), i.color]))]
     .map(([name, color]) => `.card.is-${name}{--card-color:${color}}`)
     .join('')
 }
@@ -161,13 +174,15 @@ export async function loadFeed() {
     let template = withoutArguments(text)
     let variables = variablesOf(text)
     return escape(translations[lang][template] ?? template)
+      .replaceAll(' →', '\u00A0→')
       .replace(SLOT, (_, type) => {
         let index = variables.findIndex(i => i.startsWith(type + ':'))
         let [variable] = variables.splice(index, 1)
         let value = formatValue(lang, variable, data[variable], short)
-        return `<strong>${value}</strong>`
+        return value.replaceAll(' ', '\u00A0')
       })
       .replace(BOLD, '<strong>$1</strong>')
+      .replace(ITALIC, '<em>$1</em>')
       .replace(LINK, (_, words, key, tail) => {
         let href = escape(urls[key]).replaceAll('"', '&quot;')
         let a = `<a class="link" href="${href}" target="_blank">${words}</a>`
@@ -183,8 +198,12 @@ export async function loadFeed() {
           return {
             art: block.art && findArt(block.art),
             hover: block.hover?.map(i => `../feed/art/${findArt(i)}`).join(' '),
+            link: block.link,
+            me: block.me,
             photo: block.photo,
-            text: localize(lang, block.text, false, block.urls)
+            round: block.round,
+            text: localize(lang, block.text, false, block.urls),
+            title: block.title && localize(lang, block.title)
           }
         } else if (block.links) {
           let links = block.links.map(card => ({
@@ -199,6 +218,7 @@ export async function loadFeed() {
           return {
             links,
             logos: links.every(i => !i.cover),
+            mixed: links.some(i => i.cover) && links.some(i => !i.cover),
             tiles: block.tiles
           }
         } else {
