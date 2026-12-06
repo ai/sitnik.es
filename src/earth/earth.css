@@ -20,12 +20,6 @@
     order: 1;
     align-self: center;
     margin-top: 20px;
-    margin-bottom: calc(-90vw - 20px);
-    transition: margin-bottom 400ms;
-
-    :is(.globe.is-open) & {
-      margin-bottom: 0;
-    }
   }
 }
 

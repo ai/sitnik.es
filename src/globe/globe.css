@@ -31,37 +31,6 @@
   border: none;
 
   @media (width <= 980px) {
-    position: relative;
-    margin-left: 17px;
     font-size: var(--font-m);
-    color: var(--accent);
-    cursor: pointer;
-    border-bottom: 1px dashed;
-    -webkit-tap-highlight-color: var(--hover);
-
-    &:active {
-      background: var(--hover);
-    }
-  }
-}
-
-.globe_visited::before {
-  @media (width <= 980px) {
-    position: absolute;
-    top: calc(50% - 6px);
-    left: -17px;
-    display: inline-block;
-    margin: 0 6px 0 3px;
-    content: '';
-    border: 6px solid;
-    border-color: transparent transparent transparent var(--accent);
-    border-right-width: 0;
-    transition: transform 400ms;
-  }
-}
-
-.globe.is-open .globe_visited::before {
-  @media (width <= 980px) {
-    transform: rotate(90deg);
   }
 }
