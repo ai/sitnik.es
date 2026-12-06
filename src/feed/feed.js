@@ -83,7 +83,7 @@ export default [
         art: 'slowreader',
         color: 'oklch(0.61 0.18 44)',
         cover: 'slowreader-photo',
-        note: 'Вылечи ленту',
+        note: 'Освободи ленту',
         title: 'Спокойная Читалка',
         url: 'https://slowreader.app/'
       }
@@ -235,5 +235,53 @@ export default [
       }
     ],
     tiles: true
+  },
+  { langs: ['ru', 'es', 'ca'], space: true },
+  {
+    langs: ['ru', 'es', 'ca'],
+    text:
+      'Поддерживаю [**секс-позитивизм**](wiki) и **кинки-культуру**. ' +
+      'Веду **#sitnikfriday** — эстетичную эротику про мужчин и женщин — ' +
+      'в [Телеграме](telegram), [Мастодоне](mastodon) и [Блюскае](bluesky).',
+    icons: {
+      bluesky: 'bluesky',
+      mastodon: 'mastodon',
+      telegram: 'telegram'
+    },
+    urls: {
+      bluesky: 'https://bsky.app/profile/friday.sitnik.es',
+      mastodon: 'https://mastodon.social/@sitnikfriday',
+      telegram: 'https://t.me/sitnikfriday',
+      wiki: {
+        ca: 'https://en.wikipedia.org/wiki/Sex-positive_movement',
+        es: 'https://es.wikipedia.org/wiki/Movimiento_prosexo',
+        ru: 'https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BA%D1%81-%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5'
+      }
+    }
+  },
+  {
+    langs: ['ru', 'es', 'ca'],
+    links: [
+      {
+        art: 'sitnikfriday',
+        color: 'oklch(0.22 0.07 318)',
+        picture: true,
+        title: 'Интервью про идеи, стоящие за #sitnikfriday',
+        url: {
+          ca: 'https://skillbox-ru.translate.goog/media/code/andrey-sitnik-o-sekspozitivizme-bdsm-i-pyatnichnykh-nyudsakh/?_x_tr_sl=ru&_x_tr_tl=ca&_x_tr_hl=ca',
+          es: 'https://skillbox-ru.translate.goog/media/code/andrey-sitnik-o-sekspozitivizme-bdsm-i-pyatnichnykh-nyudsakh/?_x_tr_sl=ru&_x_tr_tl=es&_x_tr_hl=es',
+          ru: 'https://skillbox.ru/media/code/andrey-sitnik-o-sekspozitivizme-bdsm-i-pyatnichnykh-nyudsakh/'
+        }
+      },
+      {
+        art: 'nude-thread',
+        color: 'oklch(0.58 0.09 64)',
+        langs: ['ru'],
+        note: 'Моя попытка снизить межгендерный конфликт',
+        picture: true,
+        title: 'Тред про мужское ню',
+        url: 'https://x.com/jsunderhood/status/1162273172290334724'
+      }
+    ]
   }
 ]

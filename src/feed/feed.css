@@ -17,6 +17,13 @@
   white-space: nowrap;
 }
 
+.feed_icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  vertical-align: -0.15em;
+}
+
 .feed_row {
   position: relative;
   display: flex;
