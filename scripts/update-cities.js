@@ -4,13 +4,27 @@ import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import pico from 'picocolors'
 
-import { ADDRESSES, CITIES, COUNTRIES, DOTS, PLACES } from './lib/dirs.js'
+import {
+  ADDRESSES,
+  CITIES,
+  COUNTRIES,
+  DOTS,
+  PLACES,
+  ROUTE
+} from './lib/dirs.js'
 import { get } from './lib/get.js'
 import { MyError } from './lib/my-error.js'
 import { read } from './lib/read.js'
 
 const MIN_DISTANCE = 0.7
 const URL_WITH_DOT = /\?q=(-?\d+\.\d+),(-?\d+\.\d+)($|&)/
+
+const VISITS_OVERRIDE = [
+  ['1999', 'Vladivostok, Russia'],
+  ['2000', 'Al Hudaydah, Yemen'],
+  ['2001', 'Djibouti, Djibouti'],
+  ['2002', 'Sankt-Peterburg, Russia']
+]
 
 // Helpers
 
@@ -26,6 +40,19 @@ function prettyDots(dots) {
     dots.map(i => `  [${i[0]}, ${i[1]}]`).join(',\n') +
     '\n]\n'
   )
+}
+
+function prettyRoute(route) {
+  let lines = ['']
+  for (let index of route) {
+    let next = lines.at(-1) ? `${lines.at(-1)} ${index},` : `  ${index},`
+    if (next.length > 80) {
+      lines.push(`  ${index},`)
+    } else {
+      lines[lines.length - 1] = next
+    }
+  }
+  return 'export default [\n' + lines.join('\n').slice(0, -1) + '\n]\n'
 }
 
 function distance(a, b) {
@@ -189,6 +216,7 @@ async function init() {
 
 async function getDots(data) {
   data.dots = []
+  data.dated = []
   let sent = false
   await Promise.all(
     data.places.map(async place => {
@@ -213,6 +241,7 @@ async function getDots(data) {
         }
       }
       data.dots.push(latlng)
+      data.dated.push([place.properties.date, latlng])
     })
   )
   if (sent) print('')
@@ -293,8 +322,30 @@ async function foundCountries(data) {
   return data
 }
 
+function buildRoute(data, dots) {
+  let route = []
+  let overrides = VISITS_OVERRIDE.map(([date, city]) => {
+    if (!data.cities[city]) throw new MyError(`Unknown city ${city}`)
+    return [date, data.cities[city]]
+  })
+  let sorted = [...data.dated, ...overrides].toSorted((a, b) => {
+    return a[0].localeCompare(b[0])
+  })
+  for (let [, latlng] of sorted) {
+    let closest = 0
+    for (let i = 1; i < dots.length; i++) {
+      if (distance(dots[i], latlng) < distance(dots[closest], latlng)) {
+        closest = i
+      }
+    }
+    if (route.at(-1) !== closest) route.push(closest)
+  }
+  return route
+}
+
 async function saveFile(data) {
-  let output = prettyDots(data.distant.map(i => [round1(i[0]), round1(i[1])]))
+  let dots = data.distant.map(i => [round1(i[0]), round1(i[1])])
+  let output = prettyDots(dots)
   let prevDots = await readFile(DOTS)
   if (prevDots.toString() === output) {
     print(pico.yellow('\nNo new cities'))
@@ -303,6 +354,7 @@ async function saveFile(data) {
   await Promise.all([
     writeFile(COUNTRIES, prettyJson(data.countries)),
     writeFile(DOTS, output),
+    writeFile(ROUTE, prettyRoute(buildRoute(data, dots))),
     writeFile(CITIES, prettyJson(data.cities)),
     writeFile(ADDRESSES, prettyJson(data.addresses))
   ])

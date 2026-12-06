@@ -1,4 +1,6 @@
 {
+  "**{github-followers}** подписчиков": "**{github-followers}** seguidores",
+  "**{npm-stars}** звёзд": "**{npm-stars}** estrellas",
   "**{npm}** загрузок в месяц": "**{npm}** descargas al mes",
   "[Работаю](me) уже *{years}* в [**Злых марсианах**](company) — бутик-консалтинге разработки. Я principal engineer: руковожу 15 сотрудниками и был тимлидом множества крупных проектов.": "[Trabajo](me) desde hace *{years}* en [**Evil Martians**](company), una consultora boutique de desarrollo. Soy ingeniero principal: dirijo a 15 personas y he sido líder técnico de muchos proyectos grandes.",
   "Автопрефиксер": "Autoprefixer",
@@ -17,7 +19,7 @@
   "Первый массовый инструмент для дизайнеров и разработчиков": "La primera herramienta popular para diseñadores y desarrolladores",
   "Пример: совместный редактор схем безопасности AWS для Akeero": "Ejemplo: editor colaborativo de seguridad de AWS para Akeero",
   "Ревью кода зависимостей": "Revisión de dependencias",
-  "Сейчас стараюсь с помощью принципов урбанизма исправить соцсети и вернуть контроль над ними обществу.": "Ahora intento arreglar las redes sociales con los principios del urbanismo y devolver su control a la sociedad.",
+  "Сейчас стараюсь с помощью принципов **урбанизма** **исправить соцсети** и вернуть контроль над ними обществу.": "Ahora intento **arreglar las redes sociales** con los principios del **urbanismo** y devolver su control a la sociedad.",
   "Спокойная Читалка": "Slow Reader",
   "Статья и скилл для ИИ-агентов о безопасном релизе npm-пакетов": "Artículo y skill para agentes de IA sobre la publicación segura en npm",
   "Твиттер": "Twitter",

@@ -12,7 +12,7 @@
     "test": "pnpm run /^test:/",
     "clean": "rm -Rf dist/",
     "start": "serve --no-clipboard dist/",
-    "build": "NODE_ENV=production ./scripts/build.js"
+    "build": "NODE_ENV=production node --env-file-if-exists=.env scripts/build.js"
   },
   "dependencies": {
     "@babel/core": "^8.1.5",

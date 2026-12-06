@@ -4,6 +4,8 @@
 @import url('./header/header.css');
 @import url('./photo/photo.css');
 @import url('./contacts/contacts.css');
+@import url('./ring/ring.css');
+@import url('./martians/martians.css');
 @import url('./feed/feed.css');
 @import url('./card/card.css');
 @import url('./globe/globe.css');

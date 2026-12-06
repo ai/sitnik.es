@@ -10,6 +10,8 @@ import { MyError } from './my-error.js'
 const DOWNLOADS = 'https://api.npmjs.org/downloads/point/last-month'
 const SEARCH = 'https://registry.npmjs.org/-/v1/search'
 const PAGE = 250
+const GITHUB = 'https://api.github.com'
+const GITHUB_REPO = /github\.com[/:]([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/#?]|$)/
 
 let requests = {}
 
@@ -28,9 +30,9 @@ function npmDownloads(name = '') {
   })
 }
 
-function npmUser(user) {
+function npmPackages(user) {
   return once('~' + user, async () => {
-    let sum = 0
+    let packages = []
     let from = 0
     let total = 1
     while (from < total) {
@@ -41,12 +43,69 @@ function npmUser(user) {
       if (!Array.isArray(page.objects) || page.objects.length === 0) {
         throw new MyError(`No npm packages for maintainer ${user}`)
       }
-      for (let i of page.objects) sum += i.downloads?.monthly ?? 0
+      packages.push(...page.objects)
       total = page.total
       from += page.objects.length
     }
-    return sum
+    return packages
   })
+}
+
+async function npmUser(user) {
+  let packages = await npmPackages(user)
+  return packages.reduce((sum, i) => sum + (i.downloads?.monthly ?? 0), 0)
+}
+
+function githubHeaders() {
+  let headers = { 'User-Agent': 'node' }
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  }
+  return headers
+}
+
+async function githubFollowers(user) {
+  let response = await fetch(`${GITHUB}/users/${user}`, {
+    headers: githubHeaders()
+  })
+  let data = await response.json()
+  if (typeof data.followers !== 'number') {
+    throw new Error(`No GitHub followers for ${user}: ${data.message}`)
+  }
+  return data.followers
+}
+
+async function npmStars(user) {
+  if (!process.env.GITHUB_TOKEN) {
+    throw new Error('Set GITHUB_TOKEN to load GitHub stars')
+  }
+  let repos = new Map()
+  for (let i of await npmPackages(user)) {
+    let match = i.package.links?.repository?.match(GITHUB_REPO)
+    if (match) repos.set(`${match[1]}/${match[2]}`.toLowerCase(), match)
+  }
+  let query = [...repos.values()]
+    .map(
+      ([, owner, name], index) =>
+        `r${index}: repository(owner: ${JSON.stringify(owner)}, ` +
+        `name: ${JSON.stringify(name)}) { nameWithOwner stargazerCount }`
+    )
+    .join('\n')
+  let response = await fetch(`${GITHUB}/graphql`, {
+    body: JSON.stringify({ query: `{${query}}` }),
+    headers: githubHeaders(),
+    method: 'POST'
+  })
+  let result = await response.json()
+  let error = result.errors?.find(i => i.type !== 'NOT_FOUND')
+  if (!result.data || error) {
+    throw new Error(`No GitHub stars: ${error?.message ?? result.message}`)
+  }
+  let stars = new Map()
+  for (let repo of Object.values(result.data).filter(Boolean)) {
+    stars.set(repo.nameWithOwner, repo.stargazerCount)
+  }
+  return [...stars.values()].reduce((sum, i) => sum + i, 0)
 }
 
 function yearsSince(date) {
@@ -64,8 +123,10 @@ function yearsSince(date) {
 }
 
 const SOURCES = {
+  'github-followers': user => githubFollowers(user),
   'npm': name => npmDownloads(name),
   'npm-share': async user => (await npmUser(user)) / (await npmDownloads()),
+  'npm-stars': user => npmStars(user),
   'npm-user': user => npmUser(user),
   'years': date => yearsSince(date)
 }

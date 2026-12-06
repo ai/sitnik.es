@@ -1,2 +1,3 @@
 import './globe/globe.js'
-import './feed/hover.js'
+import './martians/martians.js'
+import './ring/ring.js'

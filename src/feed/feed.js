@@ -55,7 +55,10 @@ export default [
     art: 'github',
     link: 'https://github.com/ai/',
     me: true,
-    round: true,
+    stats: [
+      '**{npm-stars:ai}** звёзд',
+      '**{github-followers:ai}** подписчиков'
+    ],
     text:
       'Занимаюсь **опенсорсом** уже *{years:2004-10-03}*. ' +
       'В **Википедии** — *{years:2005-04-19}*, ' +
@@ -69,8 +72,8 @@ export default [
   { space: true },
   {
     text:
-      'Сейчас стараюсь с помощью принципов урбанизма исправить соцсети ' +
-      'и вернуть контроль над ними обществу.'
+      'Сейчас стараюсь с помощью принципов **урбанизма** ' +
+      '**исправить соцсети** и вернуть контроль над ними обществу.'
   },
   {
     links: [
@@ -86,15 +89,12 @@ export default [
   },
   { space: true },
   {
-    art: 'evilmartians',
-    hover: ['evil-tbilisians', 'cat-martians', 'evil-hunters'],
-    link: 'https://evilmartians.com/',
+    martians: true,
     text:
       '[Работаю](me) уже *{years:2010-08-29}* ' +
       'в [**Злых марсианах**](company) — бутик-консалтинге разработки. ' +
       'Я principal engineer: руковожу 15 сотрудниками ' +
       'и был тимлидом множества крупных проектов.',
-    title: 'Evil Martians',
     urls: {
       company: 'https://evilmartians.com/',
       me: 'https://evilmartians.com/martians/andrey-sitnik'

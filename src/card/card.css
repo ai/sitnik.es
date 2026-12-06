@@ -61,9 +61,13 @@
   }
 
   :is(.feed_links.is-tiles) & {
-    grid-template-columns: 1fr;
-    align-content: start;
-    padding: 10px;
+    min-height: 0;
+
+    @media (width < 670px) {
+      grid-template-columns: 1fr;
+      align-content: start;
+      padding: 10px;
+    }
   }
 
   :is(.feed_links.is-mixed) &:not(.is-cover) {
@@ -121,11 +125,21 @@
   }
 
   :is(.feed_links.is-tiles) & {
-    grid-row: auto;
-    width: 64px;
-    height: 40px;
-    margin-bottom: 6px;
-    object-position: 0 50%;
+    width: 32px;
+    height: 32px;
+
+    @media (width <= 980px) {
+      width: 40px;
+      height: 40px;
+    }
+
+    @media (width < 670px) {
+      grid-row: auto;
+      width: 64px;
+      height: 40px;
+      margin-bottom: 6px;
+      object-position: 0 50%;
+    }
   }
 }
 

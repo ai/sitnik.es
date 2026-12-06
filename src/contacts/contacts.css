@@ -30,3 +30,33 @@
     font-size: var(--font-m);
   }
 }
+
+.contacts_key {
+  padding: 2px 4px;
+  margin: -2px -4px;
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-xs);
+  border-radius: 6px;
+
+  &,
+  &:visited {
+    color: oklch(from var(--text) l c h / 0.5);
+  }
+
+  &::before {
+    content: none;
+  }
+
+  &:hover {
+    background: oklch(from var(--text) l c h / 0.06);
+  }
+
+  &:focus-visible {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+
+  @media (width <= 980px) {
+    display: none;
+  }
+}

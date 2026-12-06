@@ -72,7 +72,12 @@ function byLang(value, lang) {
 
 function textsOf(block) {
   let cards = block.links ?? []
-  return [block.text, block.title, ...cards.flatMap(i => [i.title, i.note])]
+  return [
+    block.text,
+    block.title,
+    ...(block.stats ?? []),
+    ...cards.flatMap(i => [i.title, i.note])
+  ]
     .filter(Boolean)
     .flatMap(i => (typeof i === 'string' ? i : Object.values(i)))
 }
@@ -96,8 +101,8 @@ function check(translations) {
   let templates = new Set(feed.flatMap(textsOf).map(withoutArguments))
   let colors = {}
   for (let block of feed) {
-    for (let image of [block.art, ...(block.hover ?? [])].filter(Boolean)) {
-      if (!findArt(image)) errors.push(`No image src/feed/art/${image}.*`)
+    if (block.art && !findArt(block.art)) {
+      errors.push(`No image src/feed/art/${block.art}.*`)
     }
     if (block.text) {
       if (linksOf(block.text) !== sorted(Object.keys(block.urls ?? {}))) {
@@ -197,11 +202,15 @@ export async function loadFeed() {
         if (block.text) {
           return {
             art: block.art && findArt(block.art),
-            hover: block.hover?.map(i => `../feed/art/${findArt(i)}`).join(' '),
             link: block.link,
+            martians: block.martians,
             me: block.me,
             photo: block.photo,
-            round: block.round,
+            ring: block.stats?.map(i =>
+              localize(lang, i, true)
+                .replaceAll('<strong>', '<tspan font-weight="bold">')
+                .replaceAll('</strong>', '</tspan>')
+            ),
             text: localize(lang, block.text, false, block.urls),
             title: block.title && localize(lang, block.title)
           }

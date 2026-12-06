@@ -1,4 +1,4 @@
-import { showEarth } from '../earth/earth.js'
+import { showEarth, toggleRoute } from '../earth/earth.js'
 import { query } from '../query.js'
 
 let saveData = navigator.connection && navigator.connection.saveData
@@ -10,6 +10,13 @@ if (country && navigator.languages.some(i => /^ca(-|$)/i.test(i))) {
   country.textContent = country.dataset.region
 }
 
-query('.globe_visited').addEventListener('click', () => {
+let visited = query('.globe_visited')
+visited.addEventListener('click', () => {
   showEarth()
+})
+visited.addEventListener('mouseenter', () => {
+  toggleRoute(true)
+})
+visited.addEventListener('mouseleave', () => {
+  toggleRoute(false)
 })

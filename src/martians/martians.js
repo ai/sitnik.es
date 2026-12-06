@@ -1,4 +1,4 @@
-for (let image of document.querySelectorAll('[data-hover]')) {
+for (let image of document.querySelectorAll('.martians_image')) {
   let original = image.src
   let variants = image.dataset.hover.split(' ')
   let last

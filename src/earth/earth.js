@@ -110,6 +110,10 @@ function stopLoading() {
   query('.earth_loading').remove()
 }
 
+export function toggleRoute(show) {
+  if (postMessage) postMessage(['route', show])
+}
+
 export function showEarth() {
   if (initializing) return
   initializing = true

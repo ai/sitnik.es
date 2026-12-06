@@ -54,28 +54,22 @@
       margin: auto 0;
     }
   }
-
-  &.is-link {
-    box-shadow: 0 0 0 0 var(--hover);
-    transition: box-shadow 200ms;
-
-    &:hover {
-      box-shadow: 0 0 0 5px var(--hover);
-    }
-
-    &:focus-visible {
-      box-shadow: 0 0 0 5px var(--accent);
-    }
-  }
 }
 
-.feed_image {
-  display: block;
-  width: 100%;
-  height: 100%;
+.feed_badge {
+  flex-shrink: 0;
 
-  :is(.feed_logo:not(.is-round)) & {
-    width: auto;
+  @media (width > 980px) {
+    position: absolute;
+    top: 0;
+    right: calc(100% + 8px);
+    bottom: 0;
+    height: max-content;
+    margin: auto 0;
+  }
+
+  @media (width <= 980px) {
+    margin: 0 -8px;
   }
 }
 

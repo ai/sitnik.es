@@ -9,6 +9,8 @@
 
   @media (width <= 980px) {
     align-items: flex-start;
+    padding-left: 4px;
+    margin-left: -4px;
     overflow: hidden;
   }
 }
@@ -24,11 +26,18 @@
 }
 
 .globe_visited {
+  padding: 2px 4px;
+  margin: -2px -4px;
   color: var(--text);
   cursor: text;
   user-select: text;
   background: none;
   border: none;
+  border-radius: 6px;
+
+  &:hover {
+    background: oklch(from var(--text) l c h / 0.06);
+  }
 
   @media (width <= 980px) {
     font-size: var(--font-m);

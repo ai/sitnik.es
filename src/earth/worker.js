@@ -1,8 +1,11 @@
 import visited from './dots.js'
+import route from './route.js'
 
 const IS_WORKER = typeof window !== 'object'
 const RADIUS = 0.765 * 0.88
 const DEGREE = Math.PI / 180
+const ARC_STEP = 2 * DEGREE
+const ROUTE_RADIUS = RADIUS * 1.001
 
 // Shaders
 
@@ -10,7 +13,8 @@ const SHARED = /* glsl */ `
   precision highp float;
   // Right, up, and back axes of the camera
   uniform mat3 cam;
-  // 0 is the Earth, 1 is dots of visited cities, 2 is the marker
+  // 0 is the Earth, 1 is dots of visited cities, 2 is the marker,
+  // 3 is the route between cities
   uniform lowp int part;
   varying vec3 vPos;
   varying vec2 vUv;
@@ -64,6 +68,8 @@ const FRAGMENT = /* glsl */ `
       );
     } else if (part == 1) {
       gl_FragColor = vec4(1.);
+    } else if (part == 3) {
+      gl_FragColor = vec4(1., 1., 1., .6);
     } else {
       gl_FragColor = texture2D(here, vUv);
     }
@@ -77,6 +83,7 @@ let prevRotate, sun, uniforms
 
 let ready = false
 let rotating = true
+let showRoute = false
 
 // Helpers
 
@@ -134,10 +141,10 @@ function render() {
     ...position(cameraLat + 90, cameraLng, 1),
     ...position(cameraLat, cameraLng, 1)
   ])
-  for (let part = 0; part < 3; part++) {
+  for (let part of showRoute ? [0, 1, 3, 2] : [0, 1, 2]) {
     gl.uniform1i(uniforms.part, part)
     gl.drawElements(
-      gl.TRIANGLES,
+      part === 3 ? gl.LINES : gl.TRIANGLES,
       parts[part + 1] - parts[part],
       gl.UNSIGNED_SHORT,
       2 * parts[part]
@@ -196,6 +203,28 @@ function createScene(here) {
   let corner = vertices.length / 5
   vertices.push(...here, 0, 0, ...here, 1, 0, ...here, 1, 1, ...here, 0, 1)
   indices.push(corner, corner + 1, corner + 2, corner, corner + 2, corner + 3)
+  parts.push(indices.length)
+
+  for (let i = 1; i < route.length; i++) {
+    let from = position(...visited[route[i - 1]], 1)
+    let to = position(...visited[route[i]], 1)
+    let angle = Math.acos(
+      Math.min(1, from[0] * to[0] + from[1] * to[1] + from[2] * to[2])
+    )
+    let steps = Math.max(1, Math.ceil(angle / ARC_STEP))
+    for (let step = i === 1 ? 0 : 1; step <= steps; step++) {
+      let t = step / steps
+      let a = angle ? Math.sin((1 - t) * angle) / Math.sin(angle) : 1 - t
+      let b = angle ? Math.sin(t * angle) / Math.sin(angle) : t
+      let index = vertices.length / 5
+      vertices.push(
+        ...from.map((coord, axis) => ROUTE_RADIUS * (a * coord + b * to[axis])),
+        0,
+        0
+      )
+      if (step > 0) indices.push(index - 1, index)
+    }
+  }
   parts.push(indices.length)
 
   return [new Float32Array(vertices), new Uint16Array(indices)]
@@ -320,6 +349,11 @@ let commands = {
   move(start, end) {
     rotating = false
     move(start, end)
+  },
+
+  route(show) {
+    showRoute = show
+    render()
   },
 
   resize(width, height) {

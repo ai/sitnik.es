@@ -1,0 +1,12 @@
+mixin ring(item)
+  - let id = 'ring-' + item.art.split('.')[0]
+  .ring&attributes(attributes)
+    a.ring_link( href=item.link target="_blank" rel=item.me && 'me' itemprop=item.me && 'sameAs' )
+      img.ring_image( src='../feed/art/' + item.art alt=item.title loading="lazy" )
+    svg.ring_text( viewBox="0 0 64 64" )
+      path( id=id + '-top' d="M5 32a27 27 0 0 1 54 0" fill="none" )
+      path( id=id + '-bottom' d="M.3 32a31.7 31.7 0 0 0 63.4 0" fill="none" )
+      text( text-anchor="middle" )
+        textPath( href='#' + id + '-top' startOffset="50%" )!= item.ring[0]
+      text( text-anchor="middle" )
+        textPath( href='#' + id + '-bottom' startOffset="50%" )!= item.ring[1]

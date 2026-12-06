@@ -42,6 +42,8 @@ jobs:
         run: pnpm install --prod --ignore-scripts
       - name: Build static files
         run: pnpm build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Pack build artifacts
         run: tar -cf dist.tar dist
       - name: Upload build artifacts
