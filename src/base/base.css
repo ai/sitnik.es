@@ -36,14 +36,14 @@ html {
   @media (prefers-color-scheme: dark) {
     --text: oklch(1 0 0);
     --background: oklch(0.32 0 0);
-    --accent: oklch(0.88 0.061 249);
-    --hover: oklch(0.88 0.061 249 / 0.2);
+    --accent: oklch(0.76 0.128 249);
+    --hover: oklch(0.76 0.128 249 / 0.2);
     --on-accent: var(--background);
     --placeholder: oklch(0.66 0 0);
 
     @media (color-gamut: p3) {
-      --accent: oklch(0.88 0.067 249);
-      --hover: oklch(0.88 0.067 249 / 0.2);
+      --accent: oklch(0.76 0.139 249);
+      --hover: oklch(0.76 0.139 249 / 0.2);
     }
   }
 }
