@@ -11,6 +11,11 @@ if (window.innerWidth > 980 && !saveData) {
   })
 }
 
+let country = document.querySelector('[data-region]')
+if (country && navigator.languages.some(i => /^ca(-|$)/i.test(i))) {
+  country.textContent = country.dataset.region
+}
+
 query('.globe_visited').addEventListener('click', () => {
   query('.globe').classList.toggle('is-open')
   showEarth()

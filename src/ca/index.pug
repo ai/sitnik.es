@@ -43,7 +43,7 @@ html( lang="ca" itemtype="https://schema.org/Person" itemscope )
             strong
               span( itemprop="addressLocality" )= location.ca.city
               = ', '
-              span( itemprop="addressCountry" )= location.ca.country
+              span( itemprop="addressCountry" data-region=location.ca.region )= location.ca.country
 
           button.globe_visited( type="button" tabindex="-1" )
             strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'ciutat', 'ciutats')
