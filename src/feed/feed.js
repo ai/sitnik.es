@@ -12,7 +12,7 @@ export default [
         color: 'oklch(0.59 0.21 34)',
         note: '{npm:postcss} загрузок в месяц',
         title: 'PostCSS',
-        url: 'https://github.com/postcss/postcss'
+        url: 'https://postcss.org/'
       },
       {
         art: 'nanoid',
@@ -26,7 +26,7 @@ export default [
         color: 'oklch(0.88 0.17 93)',
         note: '{npm:browserslist} загрузок в месяц',
         title: 'Браузерслист',
-        url: 'https://github.com/browserslist/browserslist'
+        url: 'https://browsersl.ist/'
       },
       {
         art: 'autoprefixer',
@@ -40,7 +40,7 @@ export default [
         color: 'oklch(0 0 0)',
         note: '{npm:nanostores} загрузок в месяц',
         title: 'Nano Stores',
-        url: 'https://github.com/nanostores/nanostores'
+        url: 'https://nanostores.net/'
       },
       {
         art: 'size-limit',
