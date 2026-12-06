@@ -11,12 +11,15 @@ if (country && navigator.languages.some(i => /^ca(-|$)/i.test(i))) {
 }
 
 let visited = query('.globe_visited')
+let pinned = false
 visited.addEventListener('click', () => {
   showEarth()
+  pinned = !pinned
+  toggleRoute(pinned)
 })
 visited.addEventListener('mouseenter', () => {
   toggleRoute(true)
 })
 visited.addEventListener('mouseleave', () => {
-  toggleRoute(false)
+  toggleRoute(pinned)
 })
