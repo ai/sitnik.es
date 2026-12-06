@@ -39,5 +39,7 @@ include ../nanostores/nanostores.pug
                 span.card_note!= card.note
               if card.description
                 span.card_description!= card.description
+            if card.extra
+              a.card_extra( href=card.extra.url target="_blank" )!= card.extra.title
     else
       .feed_space

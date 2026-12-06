@@ -283,5 +283,46 @@ export default [
         url: 'https://x.com/jsunderhood/status/1162273172290334724'
       }
     ]
+  },
+  { space: true },
+  {
+    text:
+      'Выступал на [**90+ конференциях**](events) и в **интервью**, где рассказывал ' +
+      'про приватность, цифровое разнообразие и свои проекты.',
+    urls: {
+      events: 'https://evilmartians.com/martians/andrey-sitnik#events'
+    }
+  },
+  {
+    links: [
+      {
+        color: 'oklch(0 0 0)',
+        cover: 'talk-privacy',
+        extra: {
+          title: 'Слайды',
+          url: 'https://slides.com/ai/privacy'
+        },
+        note: 'Почему приватность — задача разработчиков и как сделать сайт без GDPR-попапа',
+        url: 'https://www.youtube.com/watch?v=jruS1S_63qc'
+      },
+      {
+        color: 'oklch(0.96 0 0)',
+        cover: 'talk-globalization',
+        note: 'Интервью для Google о цифровом разнообразии в вебе',
+        url: 'https://www.youtube.com/watch?v=F2N-evGOcxc'
+      },
+      {
+        color: 'oklch(0.22 0 0)',
+        cover: 'talk-devtools',
+        note: 'Подкаст об истории PostCSS, будущем CSS, OKLCH и распределённых приложениях',
+        url: 'https://www.youtube.com/watch?v=R9f3qOpJYXg'
+      },
+      {
+        color: 'oklch(0.2 0 0)',
+        cover: 'talk-opensource',
+        note: 'Как сделать опенсорс-проект популярным: что сработало и что провалилось за 15 лет',
+        url: 'https://www.youtube.com/watch?v=rT-6vXpMrd0'
+      }
+    ]
   }
 ]

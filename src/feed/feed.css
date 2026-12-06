@@ -113,6 +113,7 @@
 }
 
 .feed_item {
+  position: relative;
   display: grid;
   list-style: none;
 

@@ -308,6 +308,7 @@
     grid-row: auto;
     aspect-ratio: 2 / 1;
     margin: 0 -10px 8px -10px;
+    object-position: 50% 20%;
   }
 }
 
@@ -351,5 +352,26 @@
 
   @media (width < 670px) {
     padding-bottom: 0;
+  }
+}
+
+.card_extra {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  font-size: var(--font-xs);
+  color: var(--text);
+  text-decoration: none;
+  background: var(--background);
+  border-radius: 6px;
+  transition: background 200ms;
+
+  &:hover {
+    background: var(--block-hover);
+  }
+
+  &:focus-visible {
+    outline: 4px solid var(--accent);
   }
 }

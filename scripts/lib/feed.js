@@ -81,7 +81,7 @@ function textsOf(block, lang) {
     block.text,
     block.title,
     ...(block.stats ?? []),
-    ...cards.flatMap(i => [i.title, i.note, i.description])
+    ...cards.flatMap(i => [i.title, i.note, i.description, i.extra?.title])
   ]
     .filter(Boolean)
     .flatMap(i => (typeof i === 'string' ? i : Object.values(i)))
@@ -247,6 +247,10 @@ export async function loadFeed() {
                 cover: card.cover && findArt(card.cover),
                 description:
                   card.description && localize(lang, card.description, true),
+                extra: card.extra && {
+                  title: localize(lang, card.extra.title),
+                  url: card.extra.url
+                },
                 name: nameOf(card),
                 note:
                   card.note && localize(lang, byLang(card.note, lang), true),
