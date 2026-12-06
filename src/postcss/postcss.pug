@@ -1,0 +1,16 @@
+mixin postcss(art)
+  -
+    let seals = [
+      'amdusias',
+      'andras',
+      'andrealphus',
+      'andromalius',
+      'decarabia',
+      'gremory',
+      'haures',
+      'murmur',
+      'orobas',
+      'ose',
+      'seere'
+    ]
+  img.postcss( src='../feed/art/' + art data-seals=seals.map(i => '../postcss/' + i + '.svg').join(' ') alt="" loading="lazy" )&attributes(attributes)

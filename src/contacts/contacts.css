@@ -49,7 +49,7 @@
   }
 
   &:hover {
-    background: oklch(from var(--text) l c h / 0.06);
+    background: var(--block-hover);
   }
 
   &:focus-visible {

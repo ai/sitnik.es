@@ -1,5 +1,7 @@
 include ../ring/ring.pug
 include ../martians/martians.pug
+include ../postcss/postcss.pug
+include ../nanostores/nanostores.pug
 
 .feed
   each block in feed
@@ -25,7 +27,11 @@ include ../martians/martians.pug
             a.card( href=card.url class=[card.name && 'is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover')] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
               if card.cover
                 img.card_cover( src='../feed/art/' + card.cover alt="" loading="lazy" )
-              if card.art
+              if card.postcss
+                +postcss(card.art)( class="card_art" )
+              else if card.nanostores
+                +nanostores(card.art)( class="card_art" )
+              else if card.art
                 img.card_art( src='../feed/art/' + card.art alt="" loading="lazy" )
               if card.title
                 strong.card_title!= card.title

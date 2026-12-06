@@ -105,10 +105,6 @@
       position: absolute;
       inset: 0;
       content: '';
-      background: oklch(
-        from var(--card-color) var(--card-dark) 0 0 /
-          calc(0.08 - var(--card-dark) * min(0.055, l * 0.28))
-      );
       opacity: 0;
     }
 
@@ -230,6 +226,7 @@
   :is(.card.is-cover) & {
     position: relative;
     padding: 4px 10px 10px 10px;
+    font-size: calc(var(--font-xs) * 1.08);
     white-space: normal;
   }
 

@@ -11,6 +11,7 @@ export default [
         art: 'postcss',
         color: 'oklch(0.59 0.21 34)',
         note: '**{npm:postcss}** загрузок в месяц',
+        postcss: true,
         title: 'PostCSS',
         url: 'https://postcss.org/'
       },
@@ -38,6 +39,7 @@ export default [
       {
         art: 'nanostores',
         color: 'oklch(0 0 0)',
+        nanostores: true,
         note: '**{npm:nanostores}** загрузок в месяц',
         title: 'Nano Stores',
         url: 'https://nanostores.net/'
@@ -103,6 +105,7 @@ export default [
   {
     links: [
       {
+        accent: 'oklch(0.859 0.116 214.3)',
         color: 'oklch(0.196 0.015 267)',
         cover: 'akeero',
         note: 'Пример: совместный редактор схем безопасности AWS для Akeero',
