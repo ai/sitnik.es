@@ -57,6 +57,12 @@
     }
   }
 
+  :is(.feed_links.is-tiles) & {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 10px;
+  }
+
   &.is-cover {
     --card-dark: clamp(0, (0.6 - l) * 1000, 1);
 
@@ -105,6 +111,14 @@
       margin-bottom: 6px;
       object-position: 0 50%;
     }
+  }
+
+  :is(.feed_links.is-tiles) & {
+    grid-row: auto;
+    width: 64px;
+    height: 40px;
+    margin-bottom: 6px;
+    object-position: 0 50%;
   }
 }
 
@@ -160,6 +174,12 @@
     @media (width < 670px) {
       font-size: min(var(--font-xs), 4.1vw);
       white-space: normal;
+    }
+  }
+
+  :is(.feed_links.is-tiles) & {
+    @media (width < 670px) {
+      font-size: min(var(--font-xs), 3.1vw);
     }
   }
 

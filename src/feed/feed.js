@@ -117,5 +117,45 @@ export default [
         }
       }
     ]
+  },
+  { space: true },
+  { photo: true, text: 'Мои соцсети:' },
+  {
+    links: [
+      {
+        art: 'mastodon',
+        color: 'oklch(0.59 0.22 277)',
+        me: true,
+        note: { en: '@sitnik_en', ru: '@sitnik_ru' },
+        title: 'Мастодон',
+        url: {
+          en: 'https://mastodon.social/@sitnik_en',
+          ru: 'https://mastodon.social/@sitnik_ru'
+        }
+      },
+      {
+        art: 'bluesky',
+        color: 'oklch(0.63 0.2 255)',
+        me: true,
+        note: { en: '@en.sitnik.es', ru: '@ru.sitnik.es' },
+        title: 'Блюскай',
+        url: {
+          en: 'https://bsky.app/profile/en.sitnik.es',
+          ru: 'https://bsky.app/profile/ru.sitnik.es'
+        }
+      },
+      {
+        art: 'twitter',
+        color: 'oklch(0.67 0.16 246)',
+        me: true,
+        note: { en: '@andreysitnik', ru: '@andrey_sitnik' },
+        title: 'Твиттер',
+        url: {
+          en: 'https://twitter.com/andreysitnik',
+          ru: 'https://twitter.com/andrey_sitnik'
+        }
+      }
+    ],
+    tiles: true
   }
 ]

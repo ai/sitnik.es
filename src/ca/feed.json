@@ -2,13 +2,17 @@
   "[Работаю](me) уже {years} в [**Злых марсианах**](company) — бутик-консалтинге разработки. Я principal engineer: руковожу 15 сотрудниками и был тимлидом множества крупных проектов.": "[Treballo](me) des de fa {years} a [**Evil Martians**](company), una consultora boutique de desenvolupament. Soc enginyer principal: dirigeixo 15 persones i he estat líder tècnic de molts projectes grans.",
   "{npm} загрузок в месяц": "{npm} baixades al mes",
   "Автопрефиксер": "Autoprefixer",
+  "Блюскай": "Bluesky",
   "Браузерслист": "Browserslist",
   "Вместе с другими продвинул OKLCH — генерацию палитр по математическим принципам — в современную разработку.": "Juntament amb altres, vaig impulsar OKLCH, la generació de paletes segons principis matemàtics, en el desenvolupament modern.",
   "Вылечи ленту": "Saneja el teu feed",
+  "Мастодон": "Mastodon",
+  "Мои соцсети:": "Les meves xarxes socials:",
   "Несколько моих инструментов для создания сайтов стали индустриальными стандартами. Мои пакеты дают {npm-share} всех загрузок npm.": "Diverses de les meves eines per crear llocs web s’han convertit en estàndards de la indústria. Els meus paquets sumen el {npm-share} de totes les baixades d’npm.",
   "Первое подробное руководство для создателей сайтов": "La primera guia detallada per a creadors de llocs web",
   "Первый массовый инструмент для дизайнеров и разработчиков": "La primera eina popular per a dissenyadors i desenvolupadors",
   "Пример: совместный редактор схем безопасности AWS для Akeero": "Exemple: editor col·laboratiu de seguretat d’AWS per a Akeero",
   "Сейчас стараюсь с помощью принципов урбанизма исправить соцсети и вернуть контроль над ними обществу.": "Ara intento arreglar les xarxes socials amb els principis de l’urbanisme i tornar-ne el control a la societat.",
-  "Спокойная Читалка": "Slow Reader"
+  "Спокойная Читалка": "Slow Reader",
+  "Твиттер": "Twitter"
 }

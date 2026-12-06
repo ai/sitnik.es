@@ -61,9 +61,15 @@ function findArt(name) {
   return format && `${name}.${format}`
 }
 
+function byLang(value, lang) {
+  return value[lang] ?? value.en ?? value
+}
+
 function textsOf(block) {
   let cards = block.links ?? []
-  return [block.text, ...cards.flatMap(i => [i.title, i.note])].filter(Boolean)
+  return [block.text, ...cards.flatMap(i => [i.title, i.note])]
+    .filter(Boolean)
+    .flatMap(i => (typeof i === 'string' ? i : Object.values(i)))
 }
 
 async function loadTranslations() {
@@ -177,6 +183,7 @@ export async function loadFeed() {
           return {
             art: block.art && findArt(block.art),
             hover: block.hover?.map(i => `../feed/art/${findArt(i)}`).join(' '),
+            photo: block.photo,
             text: localize(lang, block.text, false, block.urls)
           }
         } else if (block.links) {
@@ -185,11 +192,15 @@ export async function loadFeed() {
             art: card.art && findArt(card.art),
             cover: card.cover && findArt(card.cover),
             name: nameOf(card),
-            note: card.note && localize(lang, card.note, true),
+            note: card.note && localize(lang, byLang(card.note, lang), true),
             title: card.title && localize(lang, card.title),
-            url: card.url[lang] ?? card.url.en ?? card.url
+            url: byLang(card.url, lang)
           }))
-          return { links, logos: links.every(i => !i.cover) }
+          return {
+            links,
+            logos: links.every(i => !i.cover),
+            tiles: block.tiles
+          }
         } else {
           return block
         }

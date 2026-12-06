@@ -2,13 +2,17 @@
   "[Работаю](me) уже {years} в [**Злых марсианах**](company) — бутик-консалтинге разработки. Я principal engineer: руковожу 15 сотрудниками и был тимлидом множества крупных проектов.": "[Trabajo](me) desde hace {years} en [**Evil Martians**](company), una consultora boutique de desarrollo. Soy ingeniero principal: dirijo a 15 personas y he sido líder técnico de muchos proyectos grandes.",
   "{npm} загрузок в месяц": "{npm} descargas al mes",
   "Автопрефиксер": "Autoprefixer",
+  "Блюскай": "Bluesky",
   "Браузерслист": "Browserslist",
   "Вместе с другими продвинул OKLCH — генерацию палитр по математическим принципам — в современную разработку.": "Junto con otros, impulsé OKLCH, la generación de paletas según principios matemáticos, en el desarrollo moderno.",
   "Вылечи ленту": "Sanea tu feed",
+  "Мастодон": "Mastodon",
+  "Мои соцсети:": "Mis redes sociales:",
   "Несколько моих инструментов для создания сайтов стали индустриальными стандартами. Мои пакеты дают {npm-share} всех загрузок npm.": "Varias de mis herramientas para crear sitios web se han convertido en estándares de la industria. Mis paquetes suman el {npm-share} de todas las descargas de npm.",
   "Первое подробное руководство для создателей сайтов": "La primera guía detallada para creadores de sitios web",
   "Первый массовый инструмент для дизайнеров и разработчиков": "La primera herramienta popular para diseñadores y desarrolladores",
   "Пример: совместный редактор схем безопасности AWS для Akeero": "Ejemplo: editor colaborativo de seguridad de AWS para Akeero",
   "Сейчас стараюсь с помощью принципов урбанизма исправить соцсети и вернуть контроль над ними обществу.": "Ahora intento arreglar las redes sociales con los principios del urbanismo y devolver su control a la sociedad.",
-  "Спокойная Читалка": "Slow Reader"
+  "Спокойная Читалка": "Slow Reader",
+  "Твиттер": "Twitter"
 }

@@ -1,14 +1,18 @@
 .feed
   each block in feed
     if block.text
-      if block.art
+      if block.photo
+        .feed_row
+          img.feed_logo.is-round( src='../photo/photo.avif' alt="" loading="lazy" )
+          p.feed_text!= block.text
+      else if block.art
         .feed_row
           img.feed_logo( src='../feed/art/' + block.art data-hover=block.hover alt="" loading="lazy" )
           p.feed_text!= block.text
       else
         p.feed_text!= block.text
     else if block.links
-      ul.feed_links( class=block.logos && 'is-logos' )
+      ul.feed_links( class=[block.logos && 'is-logos', block.tiles && 'is-tiles'] )
         each card in block.links
           li.feed_item
             a.card( href=card.url class=['is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover')] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )

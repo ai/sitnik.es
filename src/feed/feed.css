@@ -42,6 +42,19 @@
     bottom: 22px;
     margin: auto 0;
   }
+
+  &.is-round {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 50%;
+
+    @media (width >= 1200px) {
+      right: calc(100% + 12px);
+      bottom: 0;
+      margin: auto 0;
+    }
+  }
 }
 
 .feed_links {
@@ -64,6 +77,11 @@
     @media (width < 670px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  &.is-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: calc(2 * var(--card-width) + 8px);
   }
 }
 
