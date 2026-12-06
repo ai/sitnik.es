@@ -37,5 +37,7 @@ include ../nanostores/nanostores.pug
                 strong.card_title!= card.title
               if card.note
                 span.card_note!= card.note
+              if card.description
+                span.card_description!= card.description
     else
       .feed_space

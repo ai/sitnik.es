@@ -14,6 +14,7 @@
   "Как я защищаю мои проекты": "Com protegeixo els meus projectes",
   "Мастодон": "Mastodon",
   "Мои соцсети:": "Les meves xarxes socials:",
+  "Мой гибкий фреймворк для sync engine, использую во многих проектах": "El meu framework flexible per a sync engines, amb què funcionen molts dels meus projectes en producció",
   "Несколько моих инструментов для создания сайтов стали индустриальными стандартами. Мои пакеты дают **{npm-share}** всех загрузок npm.": "Diverses de les meves eines per crear llocs web s’han convertit en estàndards de la indústria. Els meus paquets sumen el **{npm-share}** de totes les baixades d’npm.",
   "Первое подробное руководство для создателей сайтов": "La primera guia detallada per a creadors de llocs web",
   "Первый массовый инструмент для дизайнеров и разработчиков": "La primera eina popular per a dissenyadors i desenvolupadors",
@@ -23,5 +24,6 @@
   "Спокойная Читалка": "Slow Reader",
   "Статья и скилл для ИИ-агентов о безопасном релизе npm-пакетов": "Article i skill per a agents d’IA sobre la publicació segura a npm",
   "Твиттер": "Twitter",
+  "Уже *{years}* занимаюсь **CRDT, sync engine и local-first**.": "Fa *{years}* que treballo en **CRDT, sync engines i local-first**.",
   "Уже *{years}* занимаюсь защитой от **supply chain attack** и [продвижением Dev Container](thread).": "Fa *{years}* que treballo en la protecció contra **atacs a la cadena de subministrament** i [promovent Dev Containers](thread)."
 }

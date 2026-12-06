@@ -70,13 +70,17 @@ function byLang(value, lang) {
   return value[lang] ?? value.en ?? value
 }
 
-function textsOf(block) {
-  let cards = block.links ?? []
+function visible(card, lang) {
+  return !lang || !card.langs || card.langs.includes(lang)
+}
+
+function textsOf(block, lang) {
+  let cards = (block.links ?? []).filter(i => visible(i, lang))
   return [
     block.text,
     block.title,
     ...(block.stats ?? []),
-    ...cards.flatMap(i => [i.title, i.note])
+    ...cards.flatMap(i => [i.title, i.note, i.description])
   ]
     .filter(Boolean)
     .flatMap(i => (typeof i === 'string' ? i : Object.values(i)))
@@ -98,7 +102,6 @@ async function loadTranslations() {
 
 function check(translations) {
   let errors = []
-  let templates = new Set(feed.flatMap(textsOf).map(withoutArguments))
   let colors = {}
   for (let block of feed) {
     if (block.art && !findArt(block.art)) {
@@ -136,6 +139,9 @@ function check(translations) {
   for (let lang of LANGS) {
     if (lang === SOURCE_LANG) continue
     let file = `src/${lang}/feed.json`
+    let templates = new Set(
+      feed.flatMap(i => textsOf(i, lang)).map(withoutArguments)
+    )
     for (let template of templates) {
       let translation = translations[lang][template]
       if (!translation) {
@@ -178,7 +184,7 @@ export async function loadFeed() {
   let translations = await loadTranslations()
   check(translations)
   let data = await loadData([
-    ...new Set(feed.flatMap(textsOf).flatMap(variablesOf))
+    ...new Set(feed.flatMap(i => textsOf(i)).flatMap(variablesOf))
   ])
 
   function localize(lang, text, short, urls) {
@@ -221,15 +227,19 @@ export async function loadFeed() {
             title: block.title && localize(lang, block.title)
           }
         } else if (block.links) {
-          let links = block.links.map(card => ({
-            ...card,
-            art: card.art && findArt(card.art),
-            cover: card.cover && findArt(card.cover),
-            name: nameOf(card),
-            note: card.note && localize(lang, byLang(card.note, lang), true),
-            title: card.title && localize(lang, card.title),
-            url: byLang(card.url, lang)
-          }))
+          let links = block.links
+            .filter(card => visible(card, lang))
+            .map(card => ({
+              ...card,
+              art: card.art && findArt(card.art),
+              cover: card.cover && findArt(card.cover),
+              description:
+                card.description && localize(lang, card.description, true),
+              name: nameOf(card),
+              note: card.note && localize(lang, byLang(card.note, lang), true),
+              title: card.title && localize(lang, card.title),
+              url: byLang(card.url, lang)
+            }))
           return {
             links,
             logos: links.every(i => !i.cover),

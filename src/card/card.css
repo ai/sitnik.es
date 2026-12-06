@@ -254,6 +254,12 @@
   }
 }
 
+.card_description {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+
 .card_note strong {
   :is(.feed_links.is-logos) & {
     @media (width < 670px) {

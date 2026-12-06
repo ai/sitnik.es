@@ -148,6 +148,32 @@ export default [
   { space: true },
   {
     text:
+      'Уже *{years:2018-06-22}* занимаюсь ' +
+      '**CRDT, sync engine и local-first**.'
+  },
+  {
+    links: [
+      {
+        art: 'logux',
+        color: 'oklch(0.78 0.16 73)',
+        description:
+          'Мой гибкий фреймворк для sync engine, использую во многих проектах',
+        note: '**{npm:@logux/core}** загрузок в месяц',
+        title: 'Logux',
+        url: 'https://logux.org/'
+      },
+      {
+        color: 'oklch(0 0 0)',
+        cover: 'crdt-podcast',
+        langs: ['ru'],
+        note: 'Подкаст о будущем фронтенда: от запросов к движкам синхронизации',
+        url: 'https://www.youtube.com/watch?v=-57r5AARRgY'
+      }
+    ]
+  },
+  { space: true },
+  {
+    text:
       'Вместе с другими продвинул **OKLCH** — генерацию палитр ' +
       'по математическим принципам — в современную разработку.'
   },
