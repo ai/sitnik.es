@@ -13,7 +13,8 @@
   "Занимаюсь **опенсорсом** уже *{years}*. В **Википедии** — *{years}*, был [администратором](wikipedia) русского раздела.": "Llevo *{years}* dedicado al **código abierto** y *{years}* en **Wikipedia**, donde fui [administrador](wikipedia) de la edición en ruso.",
   "Интервью для Google о цифровом разнообразии в вебе": "Entrevista para Google sobre la diversidad digital en la web",
   "Интервью про идеи, стоящие за #sitnikfriday": "Entrevista sobre las ideas detrás de #sitnikfriday",
-  "Как сделать опенсорс-проект популярным: что сработало и что провалилось за 15 лет": "Cómo hacer popular un proyecto open source: qué funcionó y qué fracasó en 15 años",
+  "Как месяц без компьютеров изменил меня": "Cómo un mes sin ordenadores me cambió",
+  "Как сделать опенсорс-проект популярным": "Cómo hacer popular un proyecto open source",
   "Как я защищаю мои проекты": "Cómo protejo mis proyectos",
   "Мастодон": "Mastodon",
   "Мои соцсети:": "Mis redes sociales:",
@@ -22,6 +23,7 @@
   "Освободи ленту": "Libera tu feed",
   "Первое подробное руководство для создателей сайтов": "La primera guía detallada para creadores de sitios web",
   "Первый массовый инструмент для дизайнеров и разработчиков": "La primera herramienta popular para diseñadores y desarrolladores",
+  "Пишу **статьи** и треды о разработке, опенсорсе и своих экспериментах.": "Escribo **artículos** e hilos sobre desarrollo, open source y mis experimentos.",
   "Поддерживаю [**секс-позитивизм**](wiki) и **кинки-культуру**. Веду **#sitnikfriday** — эстетичную эротику про мужчин и женщин — в [Телеграме](telegram), [Мастодоне](mastodon) и [Блюскае](bluesky).": "Apoyo el [**movimiento prosexo**](wiki) y la **cultura kink**. Mantengo **#sitnikfriday**, erótica estética sobre hombres y mujeres, en [Telegram](telegram), [Mastodon](mastodon) y [Bluesky](bluesky).",
   "Подкаст об истории PostCSS, будущем CSS, OKLCH и распределённых приложениях": "Pódcast sobre la historia de PostCSS, el futuro de CSS, OKLCH y las aplicaciones distribuidas",
   "Почему приватность — задача разработчиков и как сделать сайт без GDPR-попапа": "Por qué la privacidad es tarea de los desarrolladores y cómo hacer un sitio sin pop-up de GDPR",
@@ -33,5 +35,8 @@
   "Статья и скилл для ИИ-агентов о безопасном релизе npm-пакетов": "Artículo y skill para agentes de IA sobre la publicación segura en npm",
   "Твиттер": "Twitter",
   "Уже *{years}* занимаюсь **CRDT, sync engine и local-first**.": "Llevo *{years}* trabajando en **CRDT, sync engines y local-first**.",
-  "Уже *{years}* занимаюсь защитой от **supply chain attack** и [продвижением Dev Container](thread).": "Llevo *{years}* trabajando en la protección contra **ataques a la cadena de suministro** y [promoviendo Dev Containers](thread)."
+  "Уже *{years}* занимаюсь защитой от **supply chain attack** и [продвижением Dev Container](thread).": "Llevo *{years}* trabajando en la protección contra **ataques a la cadena de suministro** y [promoviendo Dev Containers](thread).",
+  "Фавиконки в 2026 году: три файла для большинства задач": "Favicons en 2026: tres archivos para la mayoría de los casos",
+  "Чему мы научились, создавая PostCSS": "Lo que aprendimos creando PostCSS",
+  "Чему я научился как разработчик у аварий в космосе": "Lo que aprendí como desarrollador de los accidentes en el espacio"
 }

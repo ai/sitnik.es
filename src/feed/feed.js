@@ -320,8 +320,65 @@ export default [
       {
         color: 'oklch(0.2 0 0)',
         cover: 'talk-opensource',
-        note: 'Как сделать опенсорс-проект популярным: что сработало и что провалилось за 15 лет',
+        extra: {
+          title: 'Слайды',
+          url: 'https://slides.com/ai/promote-open-source'
+        },
+        note: 'Как сделать опенсорс-проект популярным',
         url: 'https://www.youtube.com/watch?v=rT-6vXpMrd0'
+      }
+    ]
+  },
+  { space: true },
+  {
+    text: 'Пишу **статьи** и треды о разработке, опенсорсе и своих экспериментах.'
+  },
+  {
+    links: [
+      {
+        accent: 'oklch(0 0 0)',
+        color: 'oklch(0.652 0.184 37.1)',
+        cover: 'article-favicon',
+        note: 'Фавиконки в 2026 году: три файла для большинства задач',
+        url: 'https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs'
+      },
+      {
+        accent: 'oklch(1 0 0)',
+        color: 'oklch(0.506 0.167 37.6)',
+        cover: 'article-postcss',
+        note: 'Чему мы научились, создавая PostCSS',
+        url: 'https://evilmartians.com/chronicles/what-we-learned-from-creating-postcss'
+      },
+      {
+        accent: 'oklch(0.96 0.032 201.4)',
+        color: 'oklch(0.069 0.008 284.1)',
+        cover: 'article-space',
+        note: 'Чему я научился как разработчик у аварий в космосе',
+        url: 'https://evilmartians.com/chronicles/what-i-learned-as-a-developer-from-accidents-in-space'
+      },
+      {
+        accent: 'oklch(0.821 0.132 98.1)',
+        color: 'oklch(0.253 0.021 76.4)',
+        cover: 'article-sabbath',
+        note: 'Как месяц без компьютеров изменил меня',
+        url: {
+          en: 'https://evilmartians.com/chronicles/how-a-month-without-computers-changed-me',
+          ru: 'https://habr.com/ru/articles/232789/'
+        }
+      },
+      {
+        color: 'oklch(0.22 0.08 23)',
+        cover: 'thread-usa',
+        langs: ['ru'],
+        note: 'Почему мы уехали из США и какие о ней есть заблуждения',
+        url: 'https://x.com/andrey_sitnik/status/1406938083975647233'
+      },
+      {
+        color: 'oklch(0.22 0.02 66)',
+        cover: 'article-sailing',
+        langs: ['ru'],
+        note: 'Как я 9 дней был матросом на копии парусника 18 века',
+        url: 'https://vas3k.club/post/27713/'
       }
     ]
   }

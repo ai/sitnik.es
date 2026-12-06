@@ -12,7 +12,8 @@
   "Зависимости → Dev Container → CI → Docker → сервер → браузер": "Dependencies → Dev Container → CI → Docker → server → browser",
   "Занимаюсь **опенсорсом** уже *{years}*. В **Википедии** — *{years}*, был [администратором](wikipedia) русского раздела.": "I have been doing **open source** for *{years}* and editing **Wikipedia** for *{years}*, where I was an [administrator](wikipedia) of the Russian edition.",
   "Интервью для Google о цифровом разнообразии в вебе": "Interview for Google about digital diversity on the web",
-  "Как сделать опенсорс-проект популярным: что сработало и что провалилось за 15 лет": "How to make an open source project popular: what worked and what flopped in 15 years",
+  "Как месяц без компьютеров изменил меня": "How a month without computers changed me",
+  "Как сделать опенсорс-проект популярным": "How to make an open source project popular",
   "Как я защищаю мои проекты": "How I protect my projects",
   "Мастодон": "Mastodon",
   "Мои соцсети:": "My social networks:",
@@ -21,6 +22,7 @@
   "Освободи ленту": "Free your feed",
   "Первое подробное руководство для создателей сайтов": "The first in-depth guide for website creators",
   "Первый массовый инструмент для дизайнеров и разработчиков": "The first mainstream tool for designers and developers",
+  "Пишу **статьи** и треды о разработке, опенсорсе и своих экспериментах.": "I write **articles** and threads about development, open source, and my experiments.",
   "Подкаст об истории PostCSS, будущем CSS, OKLCH и распределённых приложениях": "Podcast about the history of PostCSS, the future of CSS, OKLCH, and distributed apps",
   "Почему приватность — задача разработчиков и как сделать сайт без GDPR-попапа": "Why privacy is a developer’s job and how to build a website without a GDPR popup",
   "Пример: совместный редактор схем безопасности AWS для Akeero": "Example: a collaborative AWS security diagram editor for Akeero",
@@ -31,5 +33,8 @@
   "Статья и скилл для ИИ-агентов о безопасном релизе npm-пакетов": "Article and AI agent skill on releasing npm packages securely",
   "Твиттер": "Twitter",
   "Уже *{years}* занимаюсь **CRDT, sync engine и local-first**.": "For *{years}*, I have been working on **CRDT, sync engines, and local-first**.",
-  "Уже *{years}* занимаюсь защитой от **supply chain attack** и [продвижением Dev Container](thread).": "For *{years}*, I have been working on protection from **supply chain attacks** and [advocating for Dev Containers](thread)."
+  "Уже *{years}* занимаюсь защитой от **supply chain attack** и [продвижением Dev Container](thread).": "For *{years}*, I have been working on protection from **supply chain attacks** and [advocating for Dev Containers](thread).",
+  "Фавиконки в 2026 году: три файла для большинства задач": "How to Favicon in 2026: Three files that fit most needs",
+  "Чему мы научились, создавая PostCSS": "What we learned from creating PostCSS",
+  "Чему я научился как разработчик у аварий в космосе": "What I learned as a developer from accidents in space"
 }
