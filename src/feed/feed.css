@@ -108,6 +108,12 @@
     --card-width: min(100%, calc(13.5em + var(--card-art-width) + 12px + 24px));
   }
 
+  &:not(.is-logos) {
+    @media (width < 670px) {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    }
+  }
+
   &.is-logos {
     @media (width < 670px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -139,6 +145,12 @@
   display: grid;
   list-style: none;
 
+  :is(.feed_links:not(.is-logos)) > &:only-child {
+    @media (width < 670px) {
+      grid-column: 1 / -1;
+    }
+  }
+
   &.is-tall {
     grid-row: span 2;
   }
@@ -164,6 +176,12 @@
 
     @media (width < 670px) {
       grid-row: auto;
+      grid-column: 1 / -1;
+    }
+  }
+
+  :is(.feed_links.is-logos:not(.is-tiles)) > &:nth-child(odd):is(:last-child, :has(+ .is-gallery)) {
+    @media (width < 670px) {
       grid-column: 1 / -1;
     }
   }
