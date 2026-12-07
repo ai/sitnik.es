@@ -1,5 +1,5 @@
 mixin ring(item)
-  - let id = 'ring-' + item.art.split('.')[0]
+  - let id = 'ring-' + item.art.split('.')[0].replace('/', '-')
   .ring&attributes(attributes)
     a.ring_link( href=item.link target="_blank" rel=item.me && 'me' itemprop=item.me && 'sameAs' )
       img.ring_image( src='../feed/art/' + item.art alt=item.title loading="lazy" )

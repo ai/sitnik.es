@@ -23,17 +23,22 @@ include ../nanostores/nanostores.pug
     else if block.links
       ul.feed_links( class=[block.logos && 'is-logos', block.tiles && 'is-tiles', block.mixed && 'is-mixed'] )
         each card in block.links
-          li.feed_item( class=block.mixed && card.cover && 'is-tall' )
-            a.card( href=card.url class=[card.name && 'is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover'), card.picture && 'is-picture'] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
+          li.feed_item( class=[block.mixed && card.cover && 'is-tall', card.gallery && 'is-gallery'] )
+            a.card( href=card.url class=[card.name && 'is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover'), card.picture && 'is-picture', card.gallery && 'is-gallery'] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
               if card.cover
                 img.card_cover( src='../feed/art/' + card.cover alt="" loading="lazy" )
+              if card.gallery
+                span.card_gallery
+                  each photo in card.gallery
+                    img.card_photo( src='../feed/art/' + photo alt="" loading="lazy" )
+                img.card_icon( src='../feed/art/' + card.icon alt=card.title )
               if card.postcss
                 +postcss(card.art)( class="card_art" )
               else if card.nanostores
                 +nanostores(card.art)( class="card_art" )
               else if card.art
                 img.card_art( src='../feed/art/' + card.art alt="" loading="lazy" )
-              if card.title
+              if card.title && !card.gallery
                 strong.card_title!= card.title
               if card.note
                 span.card_note!= card.note

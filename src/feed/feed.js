@@ -8,7 +8,7 @@ export default [
   {
     links: [
       {
-        art: 'postcss',
+        art: 'projects/postcss',
         color: 'oklch(0.59 0.21 34)',
         note: '**{npm:postcss}** загрузок в месяц',
         postcss: true,
@@ -16,28 +16,28 @@ export default [
         url: 'https://postcss.org/'
       },
       {
-        art: 'nanoid',
+        art: 'projects/nanoid',
         color: 'oklch(0.93 0.19 126)',
         note: '**{npm:nanoid}** загрузок в месяц',
         title: 'Nano ID',
         url: 'https://github.com/ai/nanoid'
       },
       {
-        art: 'browserslist',
+        art: 'projects/browserslist',
         color: 'oklch(0.88 0.17 93)',
         note: '**{npm:browserslist}** загрузок в месяц',
         title: 'Браузерслист',
         url: 'https://browsersl.ist/'
       },
       {
-        art: 'autoprefixer',
+        art: 'projects/autoprefixer',
         color: 'oklch(0.59 0.2 27)',
         note: '**{npm:autoprefixer}** загрузок в месяц',
         title: 'Автопрефиксер',
         url: 'https://github.com/postcss/autoprefixer'
       },
       {
-        art: 'nanostores',
+        art: 'projects/nanostores',
         color: 'oklch(0 0 0)',
         nanostores: true,
         note: '**{npm:nanostores}** загрузок в месяц',
@@ -45,7 +45,7 @@ export default [
         url: 'https://nanostores.net/'
       },
       {
-        art: 'size-limit',
+        art: 'projects/size-limit',
         color: 'oklch(0.87 0.18 94)',
         note: '**{npm:size-limit}** загрузок в месяц',
         title: 'Size Limit',
@@ -54,7 +54,7 @@ export default [
     ]
   },
   {
-    art: 'github',
+    art: 'social/github',
     link: 'https://github.com/ai/',
     me: true,
     stats: [
@@ -80,9 +80,9 @@ export default [
   {
     links: [
       {
-        art: 'slowreader',
+        art: 'projects/slowreader',
         color: 'oklch(0.61 0.18 44)',
-        cover: 'slowreader-photo',
+        cover: 'projects/slowreader-photo',
         note: 'Освободи ленту',
         title: 'Спокойная Читалка',
         url: 'https://slowreader.app/'
@@ -107,7 +107,7 @@ export default [
       {
         accent: 'oklch(0.859 0.116 214.3)',
         color: 'oklch(0.196 0.015 267)',
-        cover: 'akeero',
+        cover: 'posts/akeero',
         note: 'Пример: совместный редактор схем безопасности AWS для Akeero',
         url: 'https://evilmartians.com/chronicles/collaborative-real-time-security-logux-for-akeero'
       }
@@ -119,7 +119,8 @@ export default [
       'Уже *{years:2024-05-23}* занимаюсь защитой от **supply chain attack** ' +
       'и [продвижением Dev Container](thread).',
     urls: {
-      thread: 'https://x.com/sitnikcode/status/1793662616063123721'
+      thread:
+        'https://x.com/search?q=from%3Asitnikcode%20dev%20container&src=typed_query&f=top'
     }
   },
   {
@@ -127,12 +128,12 @@ export default [
       {
         accent: 'oklch(0.894 0.167 95.4)',
         color: 'oklch(0 0 0)',
-        cover: 'npm-release',
+        cover: 'posts/npm-release',
         note: 'Статья и скилл для ИИ-агентов о безопасном релизе npm-пакетов',
         url: 'https://evilmartians.com/chronicles/the-secure-way-to-release-an-npm-package'
       },
       {
-        art: 'multiocular',
+        art: 'projects/multiocular',
         color: 'oklch(0 0 0)',
         note: 'Ревью кода зависимостей',
         title: 'Multiocular',
@@ -154,7 +155,7 @@ export default [
   {
     links: [
       {
-        art: 'logux',
+        art: 'projects/logux',
         color: 'oklch(0.78 0.16 73)',
         description:
           'Мой гибкий фреймворк для sync engine, использую во многих проектах',
@@ -164,14 +165,14 @@ export default [
       },
       {
         color: 'oklch(0 0 0)',
-        cover: 'crdt-podcast',
+        cover: 'talks/crdt-podcast',
         langs: ['ru'],
         note: 'Подкаст о будущем фронтенда: от запросов к движкам синхронизации',
         url: 'https://www.youtube.com/watch?v=-57r5AARRgY'
       },
       {
         color: 'oklch(0 0 0)',
-        cover: 'talk-crdt',
+        cover: 'talks/crdt',
         extra: {
           title: 'Слайды',
           url: 'https://slides.com/ai/crdt'
@@ -192,13 +193,13 @@ export default [
     links: [
       {
         color: 'oklch(0.962 0.003 286)',
-        cover: 'oklch',
+        cover: 'projects/oklch',
         note: 'Первый массовый инструмент для дизайнеров и разработчиков',
         url: 'https://oklch.com/'
       },
       {
         color: 'oklch(0 0 0)',
-        cover: 'oklch-in-css',
+        cover: 'posts/oklch-in-css',
         note: 'Первое подробное руководство для создателей сайтов',
         url: {
           en: 'https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl',
@@ -212,7 +213,7 @@ export default [
   {
     links: [
       {
-        art: 'mastodon',
+        art: 'social/mastodon',
         color: 'oklch(0.59 0.22 277)',
         me: true,
         note: { en: '@sitnik_en', ru: '@sitnik_ru' },
@@ -223,7 +224,7 @@ export default [
         }
       },
       {
-        art: 'bluesky',
+        art: 'social/bluesky',
         color: 'oklch(0.63 0.2 255)',
         me: true,
         note: { en: '@en.sitnik.es', ru: '@ru.sitnik.es' },
@@ -234,7 +235,7 @@ export default [
         }
       },
       {
-        art: 'twitter',
+        art: 'social/twitter',
         color: 'oklch(0.67 0.16 246)',
         me: true,
         note: { en: '@andreysitnik', ru: '@andrey_sitnik' },
@@ -255,9 +256,9 @@ export default [
       'Веду **#sitnikfriday** — эстетичную эротику про мужчин и женщин — ' +
       'в [Телеграме](telegram), [Мастодоне](mastodon) и [Блюскае](bluesky).',
     icons: {
-      bluesky: 'bluesky',
-      mastodon: 'mastodon',
-      telegram: 'telegram'
+      bluesky: 'social/bluesky',
+      mastodon: 'social/mastodon',
+      telegram: 'social/telegram'
     },
     urls: {
       bluesky: 'https://bsky.app/profile/friday.sitnik.es',
@@ -274,7 +275,7 @@ export default [
     langs: ['ru', 'es', 'ca'],
     links: [
       {
-        art: 'sitnikfriday',
+        art: 'projects/sitnikfriday',
         color: 'oklch(0.22 0.07 318)',
         picture: true,
         title: 'Интервью про идеи, стоящие за #sitnikfriday',
@@ -285,13 +286,49 @@ export default [
         }
       },
       {
-        art: 'nude-thread',
+        art: 'posts/nude',
         color: 'oklch(0.58 0.09 64)',
         langs: ['ru'],
         note: 'Моя попытка снизить межгендерный конфликт',
         picture: true,
         title: 'Тред про мужское ню',
         url: 'https://x.com/jsunderhood/status/1162273172290334724'
+      }
+    ]
+  },
+  { space: true },
+  {
+    text:
+      'Интересуюсь **редкими языками и письменностями** ' +
+      'и\u00A0пишу\u00A0ими\u00A0хной\u00A0на\u00A0коже.'
+  },
+  {
+    links: [
+      {
+        art: 'projects/linguopunk',
+        artPosition: '50% 50%',
+        color: 'oklch(0.83 0.16 94)',
+        note: 'Необычные письменности и факты о языках',
+        picture: true,
+        title: 'Лингвопанк',
+        url: {
+          en: 'https://x.com/linguopunk',
+          ru: 'https://x.com/linguopunk_ru'
+        }
+      },
+      {
+        gallery: [
+          'henna/master',
+          'henna/letters',
+          'henna/georgian',
+          'henna/kufic',
+          'henna/shelter',
+          'henna/newyear'
+        ],
+        icon: 'social/instagram',
+        me: true,
+        title: 'Инстаграм',
+        url: 'https://www.instagram.com/sitnikandrey/'
       }
     ]
   },
@@ -308,7 +345,7 @@ export default [
     links: [
       {
         color: 'oklch(0 0 0)',
-        cover: 'talk-privacy',
+        cover: 'talks/privacy',
         extra: {
           title: 'Слайды',
           url: 'https://slides.com/ai/privacy'
@@ -318,19 +355,19 @@ export default [
       },
       {
         color: 'oklch(0.96 0 0)',
-        cover: 'talk-globalization',
+        cover: 'talks/globalization',
         note: 'Интервью для Google о цифровом разнообразии в вебе',
         url: 'https://www.youtube.com/watch?v=F2N-evGOcxc'
       },
       {
         color: 'oklch(0.22 0 0)',
-        cover: 'talk-devtools',
+        cover: 'talks/devtools',
         note: 'Подкаст об истории PostCSS, будущем CSS, OKLCH и распределённых приложениях',
         url: 'https://www.youtube.com/watch?v=R9f3qOpJYXg'
       },
       {
         color: 'oklch(0.2 0 0)',
-        cover: 'talk-opensource',
+        cover: 'talks/opensource',
         extra: {
           bottom: true,
           title: 'Слайды',
@@ -350,28 +387,28 @@ export default [
       {
         accent: 'oklch(0 0 0)',
         color: 'oklch(0.652 0.184 37.1)',
-        cover: 'article-favicon',
+        cover: 'posts/favicon',
         note: 'Фавиконки в 2026 году: три файла для большинства задач',
         url: 'https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs'
       },
       {
         accent: 'oklch(1 0 0)',
         color: 'oklch(0.506 0.167 37.6)',
-        cover: 'article-postcss',
+        cover: 'posts/postcss',
         note: 'Чему мы научились, создавая PostCSS',
         url: 'https://evilmartians.com/chronicles/what-we-learned-from-creating-postcss'
       },
       {
         accent: 'oklch(0.96 0.032 201.4)',
         color: 'oklch(0.069 0.008 284.1)',
-        cover: 'article-space',
+        cover: 'posts/space',
         note: 'Чему я научился как разработчик у аварий в космосе',
         url: 'https://evilmartians.com/chronicles/what-i-learned-as-a-developer-from-accidents-in-space'
       },
       {
         accent: 'oklch(0.821 0.132 98.1)',
         color: 'oklch(0.253 0.021 76.4)',
-        cover: 'article-sabbath',
+        cover: 'posts/sabbath',
         note: 'Как месяц без компьютеров изменил меня',
         url: {
           en: 'https://evilmartians.com/chronicles/how-a-month-without-computers-changed-me',
@@ -380,14 +417,14 @@ export default [
       },
       {
         color: 'oklch(0.22 0.08 23)',
-        cover: 'thread-usa',
+        cover: 'posts/usa',
         langs: ['ru'],
         note: 'Почему мы уехали из США и какие о ней есть заблуждения',
         url: 'https://x.com/andrey_sitnik/status/1406938083975647233'
       },
       {
         color: 'oklch(0.22 0.02 66)',
-        cover: 'article-sailing',
+        cover: 'posts/sailing',
         langs: ['ru'],
         note: 'Как я 9 дней был матросом на копии парусника 18 века',
         url: 'https://vas3k.club/post/27713/'

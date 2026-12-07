@@ -13,6 +13,12 @@
   }
 }
 
+.feed_text strong {
+  @media (width >= 670px) {
+    white-space: nowrap;
+  }
+}
+
 .feed_glued {
   white-space: nowrap;
 }
@@ -119,6 +125,15 @@
 
   &.is-tall {
     grid-row: span 2;
+  }
+
+  &.is-gallery {
+    grid-row: span 2;
+
+    @media (width < 670px) {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
   }
 }
 

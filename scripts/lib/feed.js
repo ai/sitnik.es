@@ -58,7 +58,7 @@ function italicsOf(text) {
 }
 
 function nameOf(card) {
-  return card.art ?? card.cover
+  return (card.art ?? card.cover)?.replace('/', '-')
 }
 
 function findArt(name) {
@@ -122,6 +122,9 @@ function check(translations) {
     }
   }
   for (let card of CARDS) {
+    for (let image of [...(card.gallery ?? []), card.icon].filter(Boolean)) {
+      if (!findArt(image)) errors.push(`No image src/feed/art/${image}.*`)
+    }
     let name = nameOf(card)
     if (!name) {
       if (!card.title) errors.push(`No art, cover or title for ${card.url}`)
@@ -138,7 +141,7 @@ function check(translations) {
     }
     colors[name] ??= card.color
     if (colors[name] !== card.color) {
-      errors.push(`Different colors for src/feed/art/${name}.*`)
+      errors.push(`Different colors for src/feed/art/${card.art ?? card.cover}.*`)
     }
   }
   for (let lang of LANGS) {
@@ -179,8 +182,14 @@ export async function checkFeed() {
 export function feedStyles() {
   return [...new Map(CARDS.filter(nameOf).map(i => [nameOf(i), i]))]
     .map(([name, card]) => {
-      let accent = card.accent ? `;--card-accent:${card.accent}` : ''
-      return `.card.is-${name}{--card-color:${card.color}${accent}}`
+      let styles = Object.entries({
+        '--card-accent': card.accent,
+        '--card-art-position': card.artPosition,
+        '--card-color': card.color
+      })
+        .filter(([, value]) => value)
+        .map(([key, value]) => `${key}:${value}`)
+      return `.card.is-${name}{${styles.join(';')}}`
     })
     .join('')
 }
@@ -247,6 +256,8 @@ export async function loadFeed() {
                 cover: card.cover && findArt(card.cover),
                 description:
                   card.description && localize(lang, card.description, true),
+                gallery: card.gallery?.map(findArt),
+                icon: card.icon && findArt(card.icon),
                 extra: card.extra && {
                   bottom: card.extra.bottom,
                   title: localize(lang, card.extra.title),

@@ -308,7 +308,7 @@
     grid-row: auto;
     aspect-ratio: 2 / 1;
     margin: 0 -10px 8px -10px;
-    object-position: 50% 20%;
+    object-position: var(--card-art-position, 50% 20%);
   }
 }
 
@@ -379,5 +379,60 @@
     top: 0;
     margin-top: calc(100% * 630 / 1200 - 8px);
     transform: translateY(-100%);
+  }
+}
+
+.card.is-gallery,
+.feed_links .card.is-gallery {
+  position: relative;
+  display: block;
+  padding: 0;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: oklch(0 0 0 / 0.1);
+    opacity: 0;
+
+    @media (prefers-color-scheme: dark) {
+      background: oklch(1 0 0 / 0.08);
+    }
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+.card_gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 2px;
+  height: 100%;
+}
+
+.card_photo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.card_icon {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 4px;
+  background: var(--background);
+  border-radius: 6px;
+  transition: background 200ms;
+
+  :is(.card:hover) & {
+    background: var(--block-hover);
   }
 }
