@@ -158,6 +158,14 @@ export default [
         note: 'Зависимости → Dev Container → CI → Docker → сервер → браузер',
         title: 'Как я защищаю мои проекты',
         url: 'https://github.com/hplush/slowreader/blob/main/docs/development/supply-chain.md'
+      },
+      {
+        note: 'Минимизация → изоляция → контроль обновлений → ревью',
+        title: 'Тред о системной защите',
+        url: {
+          en: 'https://x.com/sitnikcode/status/2057116944092819572',
+          ru: 'https://mastodon.social/@sitnik_ru/116607188633079426'
+        }
       }
     ]
   },
@@ -350,7 +358,7 @@ export default [
   { space: true },
   {
     text:
-      'Выступал на [**90+ конференциях**](events) и в **интервью**, где рассказывал ' +
+      'Выступал на [**90+ конференциях**](events) и в **интервью**, где рассказывал на английском и русском ' +
       'про приватность, цифровое разнообразие и свои проекты.',
     urls: {
       events: 'https://evilmartians.com/martians/andrey-sitnik#events'
@@ -365,31 +373,54 @@ export default [
           title: 'Слайды',
           url: 'https://slides.com/ai/privacy'
         },
-        note: 'Почему приватность — задача разработчиков и как сделать сайт без GDPR-попапа',
+        note: 'Почему приватность — задача разработчиков и как сделать сайт без\u00A0GDPR-попапа',
         url: 'https://www.youtube.com/watch?v=jruS1S_63qc'
       },
       {
         color: 'oklch(0.96 0 0)',
         cover: 'talks/globalization',
+        langs: ['ca', 'en', 'es'],
         note: 'Интервью для Google о цифровом разнообразии в вебе',
         url: 'https://www.youtube.com/watch?v=F2N-evGOcxc'
       },
       {
+        color: 'oklch(0.25 0.03 190)',
+        cover: 'talks/myobrecheny',
+        langs: ['ru'],
+        note: 'Подкаст о цензуре и IT-монополиях',
+        url: 'https://www.youtube.com/watch?v=Oqt3OwZlhNg'
+      },
+      {
         color: 'oklch(0.22 0 0)',
         cover: 'talks/devtools',
+        langs: ['ca', 'en', 'es'],
         note: 'Подкаст об истории PostCSS, будущем CSS, OKLCH и распределённых приложениях',
         url: 'https://www.youtube.com/watch?v=R9f3qOpJYXg'
       },
       {
-        color: 'oklch(0.2 0 0)',
+        color: 'oklch(0.22 0 0)',
+        cover: 'talks/razrabs',
+        langs: ['ru'],
+        note: 'Как научиться влиять на фронтенд',
+        url: 'https://www.youtube.com/watch?v=ADMb__u7roQ'
+      },
+      {
+        color: 'oklch(0.25 0.07 297)',
         cover: 'talks/opensource',
         extra: {
-          bottom: true,
           title: 'Слайды',
-          url: 'https://slides.com/ai/promote-open-source'
+          url: 'https://slides.com/ai/frontend-is-dying'
         },
-        note: 'Как сделать опенсорс-проект популярным',
-        url: 'https://www.youtube.com/watch?v=rT-6vXpMrd0'
+        langs: ['ru'],
+        note: 'Продвижение опенсорс-проектов',
+        url: 'https://www.youtube.com/watch?v=SbgqR79nPd0'
+      },
+      {
+        color: 'oklch(0.42 0.15 268)',
+        cover: 'talks/senor-developer',
+        langs: ['ca', 'en', 'es'],
+        note: 'Подкаст про PostCSS и опенсорс',
+        url: 'https://www.youtube.com/watch?v=5cIWDIJdJnI'
       }
     ]
   },
@@ -453,8 +484,8 @@ export default [
       'на [ноутбуке Framework](framework).',
     urls: {
       framework: {
-        en: 'https://x.com/sitnikcode/status/1750257300000981022',
-        ru: 'https://x.com/andrey_sitnik/status/1750090358514475098'
+        en: 'https://mastodon.social/@sitnik_en/111812867325889952',
+        ru: 'https://mastodon.social/@sitnik_ru/111810250962943603'
       }
     }
   },
@@ -465,8 +496,8 @@ export default [
         cover: 'posts/framework',
         note: 'Почему я выбрал Framework 13',
         url: {
-          en: 'https://x.com/sitnikcode/status/1750257300000981022',
-          ru: 'https://x.com/andrey_sitnik/status/1750090358514475098'
+          en: 'https://mastodon.social/@sitnik_en/111812867325889952',
+          ru: 'https://mastodon.social/@sitnik_ru/111810250962943603'
         }
       },
       {

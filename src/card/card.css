@@ -89,7 +89,8 @@
     }
   }
 
-  :is(.feed_links.is-mixed) & {
+  :is(.feed_links.is-mixed) &,
+  :is(.feed_links:not(.is-logos, .is-tiles):has(> :nth-child(4):last-child)) & {
     align-self: start;
   }
 

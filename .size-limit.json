@@ -16,6 +16,6 @@
       "dist/*.webp"
     ],
     "brotli": false,
-    "limit": "1000 KB"
+    "limit": "1100 KB"
   }
 ]

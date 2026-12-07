@@ -120,6 +120,12 @@
   &.is-mixed:has(> :nth-child(4)) {
     grid-template-rows: none;
   }
+
+  &:not(.is-logos, .is-tiles, .is-mixed):has(> :nth-child(4):last-child) {
+    grid-template-rows: auto auto 1fr;
+    row-gap: 0;
+    margin-bottom: -8px;
+  }
 }
 
 .feed_item {
@@ -131,7 +137,19 @@
     grid-row: span 2;
   }
 
-  :is(.is-tall:first-child + *) + &:not(:last-child) {
+  &.is-tall:first-child:nth-last-child(4):not(:has(+ * .card_cover)) {
+    grid-row: span 3;
+  }
+
+  :is(.is-tall:first-child + :has(.card_cover)) + &:not(:last-child) {
+    grid-row: span 2;
+  }
+
+  :is(.feed_links:not(.is-logos, .is-tiles, .is-mixed):has(> :nth-child(4):last-child)) > & {
+    margin-bottom: 8px;
+  }
+
+  :is(.feed_links:not(.is-logos, .is-tiles, .is-mixed):has(> :nth-child(4):last-child)) > &:nth-child(odd) {
     grid-row: span 2;
   }
 
