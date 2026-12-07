@@ -32,6 +32,7 @@ function startEarth(offscreen) {
       query('[as=image][href*=map]').href,
       query('[as=image][href*=here]').href,
       window.matchMedia('(prefers-color-scheme: dark)').matches,
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       parseFloat(earth.dataset.lat),
       parseFloat(earth.dataset.lng)
     ],
@@ -41,6 +42,10 @@ function startEarth(offscreen) {
   window.addEventListener('resize', () => {
     postMessage(['resize', earth.clientWidth, earth.clientHeight])
   })
+
+  new IntersectionObserver(([entry]) => {
+    postMessage(['visible', entry.isIntersecting])
+  }).observe(earth)
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
@@ -94,9 +99,13 @@ function startEarth(offscreen) {
   }
 }
 
-function stopLoading() {
-  canvas.style.opacity = 1
-  query('.earth_loading').remove()
+function finishLoading(loaded) {
+  if (loaded) {
+    canvas.style.opacity = 1
+    query('.earth_loading').remove()
+  } else {
+    earth.classList.add('is-disabled')
+  }
 }
 
 export function toggleRoute(show) {
@@ -107,16 +116,10 @@ export function showEarth() {
   if (initializing) return
   initializing = true
 
-  let test = document.createElement('canvas')
-  if (!test.getContext('webgl')) {
-    earth.classList.add('is-disabled')
-    return
-  }
-
   if (canvas.transferControlToOffscreen) {
     let worker = new Worker(workerUrl)
     postMessage = (data, transfer) => worker.postMessage(data, transfer)
-    worker.onmessage = stopLoading
+    worker.onmessage = e => finishLoading(e.data)
     startEarth(canvas.transferControlToOffscreen())
   } else {
     let script = document.createElement('script')
@@ -126,7 +129,7 @@ export function showEarth() {
       postMessage = window.wS
       startEarth(canvas)
     }
-    window.wM = stopLoading
+    window.wM = finishLoading
     document.head.appendChild(script)
   }
 }

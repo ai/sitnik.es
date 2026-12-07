@@ -4,8 +4,8 @@
   color: var(--accent);
   text-decoration: none;
   border-radius: 0.3em;
+  isolation: isolate;
   transition: color 200ms;
-  will-change: transform;
 
   &:visited {
     color: var(--accent);

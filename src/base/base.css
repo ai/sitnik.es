@@ -78,7 +78,7 @@ button {
 }
 
 a:active {
-  transition: nonel;
+  transition: none;
 
   &::before {
     transition: none;

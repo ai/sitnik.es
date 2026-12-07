@@ -35,6 +35,9 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
                 a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
                   | Телеграм
 
+        include ../sponsor/sponsor.pug
+        +sponsor('Нравится, что я делаю для свободного интернета?', 'Поддержать на Гитхабе')( class="layout_sponsor" )
+
         .layout_globe
           .globe
             .earth( data-lat=location.latitude data-lng=location.longitude )
@@ -61,7 +64,7 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
           = ' '
           a.link( href="/ca/" hreflang="ca" rel="alternate" ) Català
 
-      .layout_feed
+      main.layout_feed
 
         link( href="https://keybase.io/iskin" itemprop="sameAs" rel="me" )
         link( href="https://bsky.app/profile/sitnik.bsky.social" itemprop="sameAs" rel="me" )

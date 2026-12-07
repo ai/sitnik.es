@@ -1,4 +1,4 @@
-mixin postcss(art)
+mixin postcss(art, eager)
   -
     let seals = [
       'amdusias',
@@ -13,4 +13,4 @@ mixin postcss(art)
       'ose',
       'seere'
     ]
-  img.postcss( src='../feed/' + art data-seals=seals.map(i => '../postcss/' + i + '.svg').join(' ') alt="" loading="lazy" )&attributes(attributes)
+  img.postcss( src='../feed/' + art data-seals=seals.map(i => '../postcss/' + i + '.svg').join(' ') alt="" loading=eager ? undefined : 'lazy' )&attributes(attributes)

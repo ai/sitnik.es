@@ -6,11 +6,9 @@ import { nodeResolve } from '@rollup/plugin-node-resolve'
 import terser from '@rollup/plugin-terser'
 import { globby } from 'globby'
 import { createHash } from 'node:crypto'
-import { existsSync, ReadStream } from 'node:fs'
+import { ReadStream } from 'node:fs'
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { basename, extname, join } from 'node:path'
-import { promisify } from 'node:util'
-import zlib from 'node:zlib'
 import pico from 'picocolors'
 import postcss from 'postcss'
 import postcssLoadConfig from 'postcss-load-config'
@@ -25,8 +23,6 @@ import { htmlCompressor } from './lib/html-compressor.js'
 import { LANGS } from './lib/langs.js'
 import { MyError } from './lib/my-error.js'
 import stripDebug from './strip-debug-plugin.js'
-
-let gzip = promisify(zlib.gzip)
 
 const LOCATION = {
   ca: { city: 'Barcelona', country: 'Espanya', region: 'Catalunya' },
@@ -200,10 +196,6 @@ async function compileHtml(visited, location, feed, js, css, images) {
       await mkdir(join(DIST, lang))
       let file = join(DIST, lang, 'index.html')
       await writeFile(file, html)
-      if (process.env.NODE_ENV === 'production') {
-        let compressed = await gzip(html, { level: 9 })
-        await writeFile(file + '.gz', compressed)
-      }
     })
   )
 }
@@ -215,19 +207,6 @@ async function updateCSP(js, css) {
     .replace(/(style-src 'sha256-)[^']+'/g, `$1${sha256(css)}'`)
     .replace(/(script-src 'sha256-)[^']+'/g, `$1${sha256(js)}'`)
   await writeFile(NGINX, nginx)
-}
-
-async function compressAssets() {
-  let files = await globby(join(DIST, '*.{js,ico,json,svg}'))
-  await Promise.all(
-    files
-      .filter(i => existsSync(i))
-      .map(async file => {
-        let content = await readFile(file)
-        let compressed = await gzip(content, { level: 9 })
-        await writeFile(file + '.gz', compressed)
-      })
-  )
 }
 
 async function build() {
@@ -247,9 +226,6 @@ async function build() {
     ),
     task('Update nginx.conf', () => updateCSP(js, css))
   ])
-  if (process.env.NODE_ENV === 'production') {
-    await task('Precompess assets', () => compressAssets())
-  }
 }
 
 build().catch(MyError.print)

@@ -1,2 +1,2 @@
-mixin nanostores(art)
-  img.nanostores( src='../feed/' + art data-hover='../nanostores/lion.avif' alt="" loading="lazy" )&attributes(attributes)
+mixin nanostores(art, eager)
+  img.nanostores( src='../feed/' + art data-hover='../nanostores/lion.avif' alt="" loading=eager ? undefined : 'lazy' )&attributes(attributes)

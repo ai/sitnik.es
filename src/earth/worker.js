@@ -83,6 +83,8 @@ let prevRotate, sun, uniforms
 
 let ready = false
 let rotating = true
+let visible = true
+let looping = false
 let showRoute = false
 
 // Helpers
@@ -95,20 +97,22 @@ function position(lat, lng, radius) {
   ]
 }
 
-async function loadTexture(unit, url) {
-  let image
+async function loadImage(url) {
   if (IS_WORKER) {
     let response = await fetch(url)
-    image = await createImageBitmap(await response.blob(), {
+    return createImageBitmap(await response.blob(), {
       colorSpaceConversion: 'none',
       premultiplyAlpha: 'none'
     })
   } else {
-    image = new Image()
+    let image = new Image()
     image.src = url
     await image.decode()
+    return image
   }
+}
 
+function loadTexture(unit, image) {
   gl.activeTexture(gl.TEXTURE0 + unit)
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
@@ -232,6 +236,7 @@ function createScene(here) {
 
 async function setup(mapUrl, hereUrl, background, here) {
   ready = false
+  let images = Promise.all([loadImage(mapUrl), loadImage(hereUrl)])
 
   gl.enable(gl.BLEND)
   gl.enable(gl.CULL_FACE)
@@ -271,7 +276,9 @@ async function setup(mapUrl, hereUrl, background, here) {
   gl.enableVertexAttribArray(1)
   gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12)
 
-  await Promise.all([loadTexture(0, mapUrl), loadTexture(1, hereUrl)])
+  let [mapImage, hereImage] = await images
+  loadTexture(0, mapImage)
+  loadTexture(1, hereImage)
   ready = true
   render()
 }
@@ -293,10 +300,20 @@ setInterval(moveSun, 30 * 60 * 1000)
 // Auto-rotate on the start
 
 function rotate() {
-  if (!rotating) return
+  if (!rotating || !visible) {
+    looping = false
+    return
+  }
   let now = Date.now()
   move([0, 0], [(prevRotate - now) / 100, 0])
   prevRotate = now
+  requestAnimationFrame(rotate)
+}
+
+function startRotation() {
+  if (looping || !rotating || !visible || !ready) return
+  looping = true
+  prevRotate = Date.now()
   requestAnimationFrame(rotate)
 }
 
@@ -311,10 +328,16 @@ let commands = {
     mapUrl,
     hereUrl,
     isDark,
+    reduceMotion,
     latitude,
     longitude
   ) {
+    rotating = !reduceMotion
     gl = canvas.getContext('webgl', { alpha: false, antialias: true })
+    if (!gl) {
+      finishLoading(0)
+      return
+    }
     pixelRatio = ratio
     cameraLat = latitude > 0 ? 20 : -20
     cameraLng = longitude
@@ -336,8 +359,7 @@ let commands = {
 
     await start()
     finishLoading(1)
-    prevRotate = Date.now()
-    requestAnimationFrame(rotate)
+    startRotation()
   },
 
   move(start, end) {
@@ -348,6 +370,11 @@ let commands = {
   route(show) {
     showRoute = show
     render()
+  },
+
+  visible(isVisible) {
+    visible = isVisible
+    startRotation()
   },
 
   resize(width, height) {
@@ -361,6 +388,7 @@ let commands = {
 // Main
 
 function onMessage(e) {
+  if (!gl && e.data[0] !== 'init') return
   commands[e.data[0]].apply(null, e.data.slice(1))
 }
 

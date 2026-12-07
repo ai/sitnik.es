@@ -35,6 +35,9 @@ html( lang="es" itemtype="https://schema.org/Person" itemscope )
                 a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
                   | Telegram
 
+        include ../sponsor/sponsor.pug
+        +sponsor('¿Te gusta lo que hago por un internet libre?', 'Donar en GitHub')( class="layout_sponsor" )
+
         .layout_globe
           .globe
             .earth( data-lat=location.latitude data-lng=location.longitude )
@@ -61,7 +64,7 @@ html( lang="es" itemtype="https://schema.org/Person" itemscope )
           = ' '
           a.link( href="/ru/" hreflang="ru" rel="alternate" ) Русский
 
-      .layout_feed
+      main.layout_feed
 
         link( href="https://keybase.io/iskin" itemprop="sameAs" rel="me" )
         link( href="https://bsky.app/profile/sitnik.bsky.social" itemprop="sameAs" rel="me" )

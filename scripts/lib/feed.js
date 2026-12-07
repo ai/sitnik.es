@@ -201,6 +201,14 @@ export function feedStyles() {
     .join('')
 }
 
+function prioritize(blocks) {
+  let first = blocks.filter(i => i.links).slice(0, 2)
+  for (let block of first) block.eager = true
+  let cover = first.flatMap(i => i.links).find(i => i.cover)
+  if (cover) cover.priority = true
+  return blocks
+}
+
 export async function loadFeed() {
   let translations = await loadTranslations()
   check(translations)
@@ -236,56 +244,58 @@ export async function loadFeed() {
   return Object.fromEntries(
     LANGS.map(lang => [
       lang,
-      feed
-        .filter(block => visible(block, lang))
-        .map(block => {
-          if (block.text) {
-            return {
-              art: block.art && findArt(block.art),
-              link: block.link,
-              martians: block.martians,
-              me: block.me,
-              photo: block.photo,
-              ring: block.stats?.map(i =>
-                localize(lang, i, true)
-                  .replaceAll('<strong>', '<tspan font-weight="bold">')
-                  .replaceAll('</strong>', '</tspan>')
-              ),
-              text: localize(lang, block.text, false, block.urls, block.icons),
-              title: block.title && localize(lang, block.title)
+      prioritize(
+        feed
+          .filter(block => visible(block, lang))
+          .map(block => {
+            if (block.text) {
+              return {
+                art: block.art && findArt(block.art),
+                link: block.link,
+                martians: block.martians,
+                me: block.me,
+                photo: block.photo,
+                ring: block.stats?.map(i =>
+                  localize(lang, i, true)
+                    .replaceAll('<strong>', '<tspan font-weight="bold">')
+                    .replaceAll('</strong>', '</tspan>')
+                ),
+                text: localize(lang, block.text, false, block.urls, block.icons),
+                title: block.title && localize(lang, block.title)
+              }
+            } else if (block.links) {
+              let links = block.links
+                .filter(card => visible(card, lang))
+                .map(card => ({
+                  ...card,
+                  art: card.art && findArt(card.art),
+                  cover: card.cover && findArt(card.cover),
+                  description:
+                    card.description && localize(lang, card.description, true),
+                  gallery: card.gallery?.map(findArt),
+                  icon: card.icon && findArt(card.icon),
+                  extra: card.extra && {
+                    bottom: card.extra.bottom,
+                    title: localize(lang, card.extra.title),
+                    url: card.extra.url
+                  },
+                  name: nameOf(card),
+                  note:
+                    card.note && localize(lang, byLang(card.note, lang), true),
+                  title: card.title && localize(lang, card.title),
+                  url: byLang(card.url, lang)
+                }))
+              return {
+                links,
+                logos: links.every(i => !i.cover),
+                mixed: links.some(i => i.cover) && links.some(i => !i.cover),
+                tiles: block.tiles
+              }
+            } else {
+              return block
             }
-          } else if (block.links) {
-            let links = block.links
-              .filter(card => visible(card, lang))
-              .map(card => ({
-                ...card,
-                art: card.art && findArt(card.art),
-                cover: card.cover && findArt(card.cover),
-                description:
-                  card.description && localize(lang, card.description, true),
-                gallery: card.gallery?.map(findArt),
-                icon: card.icon && findArt(card.icon),
-                extra: card.extra && {
-                  bottom: card.extra.bottom,
-                  title: localize(lang, card.extra.title),
-                  url: card.extra.url
-                },
-                name: nameOf(card),
-                note:
-                  card.note && localize(lang, byLang(card.note, lang), true),
-                title: card.title && localize(lang, card.title),
-                url: byLang(card.url, lang)
-              }))
-            return {
-              links,
-              logos: links.every(i => !i.cover),
-              mixed: links.some(i => i.cover) && links.some(i => !i.cover),
-              tiles: block.tiles
-            }
-          } else {
-            return block
-          }
-        })
+          })
+      )
     ])
   )
 }

@@ -16,7 +16,7 @@
   @media (width > 980px) {
     box-sizing: border-box;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
     gap: 24px;
     align-items: center;
     min-height: 100%;
@@ -34,6 +34,12 @@
 .layout_feed {
   @media (width > 980px) {
     padding: 24px;
+  }
+}
+
+.layout_sponsor {
+  @media (width <= 980px) {
+    order: 1;
   }
 }
 

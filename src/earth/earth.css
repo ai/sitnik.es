@@ -9,7 +9,7 @@
   }
 
   @media (width > 980px) {
-    --earth-size: clamp(200px, 100vh - 320px, 44vw - 250px);
+    --earth-size: clamp(200px, 100vh - 405px, 44vw - 250px);
 
     margin-bottom: 16px;
   }
