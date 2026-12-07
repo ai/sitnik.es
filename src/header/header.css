@@ -6,6 +6,13 @@
   grid-template-columns: auto 1fr;
   gap: 2px 24px;
 
+  @media (width > 1200px) {
+    grid-template-areas:
+      'photo name donate'
+      'photo contacts contacts';
+    grid-template-columns: auto 1fr auto;
+  }
+
   @media (width <= 980px) {
     gap: 8px 20px;
   }
@@ -26,6 +33,24 @@
   font-size: var(--font-xl);
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+.header_donate {
+  grid-area: 3 / 1;
+  justify-self: center;
+  margin-top: 12px;
+
+  @media (width > 1200px) {
+    grid-area: donate;
+    place-self: center end;
+    margin: 0 76px 0 0;
+  }
+
+  @media (width <= 980px) {
+    grid-area: photo;
+    place-self: end center;
+    margin-top: 0;
+  }
 }
 
 .header_contacts {

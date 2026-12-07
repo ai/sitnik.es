@@ -5,6 +5,7 @@ html( lang="en" itemtype="https://schema.org/Person" itemscope )
     title Andrey Sitnik
     meta( name="description" content="Contacts and projects of Andrey Sitnik" )
     include ../base/head.pug
+    include ../donate/donate.pug
   body
     .layout
       .layout_side
@@ -18,6 +19,8 @@ html( lang="en" itemtype="https://schema.org/Person" itemscope )
             span( itemprop="givenName" ) Andrey
             = ' '
             span( itemprop="familyName" ) Sitnik
+
+          +donate('Donate')( class="header_donate" )
 
           .contacts.header_contacts
             .contacts_item
@@ -34,9 +37,6 @@ html( lang="en" itemtype="https://schema.org/Person" itemscope )
                 = ' '
                 a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
                   | Telegram
-
-        include ../sponsor/sponsor.pug
-        +sponsor('Like what I do for the open web?', 'Donate on GitHub')( class="layout_sponsor" )
 
         .layout_globe
           .globe

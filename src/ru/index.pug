@@ -5,6 +5,7 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
     title Андрей Ситник
     meta( name="description" content="Контакты и проекты Андрея Ситника" )
     include ../base/head.pug
+    include ../donate/donate.pug
   body
     .layout
       .layout_side
@@ -18,6 +19,8 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
             span( itemprop="givenName" ) Андрей
             = ' '
             span( itemprop="familyName" ) Ситник
+
+          +donate('Донат')( class="header_donate" )
 
           .contacts.header_contacts
             .contacts_item
@@ -34,9 +37,6 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
                 = ' '
                 a.link( href="https://t.me/sitnik" itemprop="sameAs" rel="me" )
                   | Телеграм
-
-        include ../sponsor/sponsor.pug
-        +sponsor('Нравится, что я делаю для свободного интернета?', 'Поддержать на Гитхабе')( class="layout_sponsor" )
 
         .layout_globe
           .globe

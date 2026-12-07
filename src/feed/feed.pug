@@ -2,6 +2,7 @@ include ../ring/ring.pug
 include ../martians/martians.pug
 include ../postcss/postcss.pug
 include ../nanostores/nanostores.pug
+include ../donate/donate.pug
 
 .feed
   each block in feed
@@ -14,6 +15,9 @@ include ../nanostores/nanostores.pug
         .feed_row
           +martians()( class="feed_logo" )
           p.feed_text!= block.text
+      else if block.donate
+        p.feed_text!= block.text
+        +donate(block.donate)( class="feed_donate" )
       else if block.ring
         .feed_row
           +ring(block)( class="feed_badge" )

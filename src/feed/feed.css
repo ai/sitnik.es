@@ -163,6 +163,10 @@
   }
 }
 
+.feed_donate {
+  align-self: flex-start;
+}
+
 .feed_space {
   height: 12px;
 }

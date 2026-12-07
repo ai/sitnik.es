@@ -80,6 +80,7 @@ function textsOf(block, lang) {
   return [
     block.text,
     block.title,
+    block.donate,
     ...(block.stats ?? []),
     ...cards.flatMap(i => [i.title, i.note, i.description, i.extra?.title])
   ]
@@ -260,6 +261,7 @@ export async function loadFeed() {
                     .replaceAll('<strong>', '<tspan font-weight="bold">')
                     .replaceAll('</strong>', '</tspan>')
                 ),
+                donate: block.donate && localize(lang, block.donate),
                 text: localize(lang, block.text, false, block.urls, block.icons),
                 title: block.title && localize(lang, block.title)
               }

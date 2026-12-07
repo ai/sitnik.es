@@ -525,5 +525,10 @@ export default [
         url: 'https://extensions.gnome.org/accounts/profile/iskin'
       }
     ]
+  },
+  { space: true },
+  {
+    donate: 'Поддержать на Гитхабе',
+    text: 'Нравится, что я делаю для свободного интернета?'
   }
 ]

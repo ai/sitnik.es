@@ -1,20 +1,4 @@
-.sponsor {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-
-  @media (width <= 980px) {
-    gap: 10px;
-  }
-}
-
-.sponsor_text {
-  font-size: var(--font-xs);
-  text-wrap: balance;
-}
-
-.sponsor_button {
+.donate {
   box-sizing: border-box;
   display: flex;
   gap: 8px;
@@ -69,7 +53,7 @@
   }
 }
 
-.sponsor_icon {
+.donate_icon {
   flex-shrink: 0;
   width: 16px;
   height: 16px;
