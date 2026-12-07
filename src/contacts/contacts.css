@@ -41,7 +41,7 @@
 
   &,
   &:visited {
-    color: oklch(from var(--text) l c h / 0.5);
+    color: oklch(from var(--text) l c h / 0.62);
   }
 
   &::before {

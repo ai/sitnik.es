@@ -372,27 +372,38 @@
 
 .card_extra {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 2px 8px;
+  top: 0;
+  right: 0;
+  isolation: isolate;
+  padding: 10px 16px;
   font-size: var(--font-xs);
   color: var(--text);
   text-decoration: none;
-  background: var(--background);
-  border-radius: 6px;
-  transition: background 200ms;
 
-  &:hover {
+  &::before {
+    position: absolute;
+    inset: 8px;
+    z-index: -1;
+    content: '';
+    background: var(--background);
+    border-radius: 6px;
+    transition: background 200ms;
+  }
+
+  &:hover::before {
     background: var(--block-hover);
   }
 
   &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::before {
     outline: 4px solid var(--accent);
   }
 
   &.is-bottom {
-    top: 0;
-    margin-top: calc(100% * 630 / 1200 - 8px);
+    margin-top: calc(100% * 630 / 1200);
     transform: translateY(-100%);
   }
 }
