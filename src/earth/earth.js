@@ -1,6 +1,5 @@
 import { query } from '../query.js'
-
-const TOUCH_RADIUS = 0.3
+import { SCREEN_RADIUS } from './geometry.js'
 
 let initializing, postMessage, rotateStart
 
@@ -94,7 +93,7 @@ function startEarth(offscreen) {
       let rect = canvas.getBoundingClientRect()
       let x = touch.clientX - rect.left - rect.width / 2
       let y = touch.clientY - rect.top - rect.height / 2
-      if (Math.hypot(x, y) > rect.width * TOUCH_RADIUS) return
+      if (Math.hypot(x, y) > rect.width * SCREEN_RADIUS) return
       dragging = true
       e.preventDefault()
       rotateStart = [touch.pageX, touch.pageY]

@@ -1,8 +1,8 @@
 import visited from './dots.js'
+import { CAMERA_DISTANCE, FIELD_OF_VIEW, RADIUS } from './geometry.js'
 import route from './route.js'
 
 const IS_WORKER = typeof window !== 'object'
-const RADIUS = 0.765 * 0.88
 const DEGREE = Math.PI / 180
 const ARC_STEP = 2 * DEGREE
 const ROUTE_RADIUS = RADIUS * 1.001
@@ -33,9 +33,9 @@ const VERTEX = /* glsl */ `
     // The camera is 2 units away from the Earth center, looks at it
     // with 45° field of view, and sees everything between 1 and 3 units
     gl_Position = vec4(
-      point.xy / tan(radians(22.5)),
+      point.xy / tan(radians(${(FIELD_OF_VIEW / 2).toFixed(1)})),
       1. - 2. * point.z,
-      2. - point.z
+      ${CAMERA_DISTANCE.toFixed(1)} - point.z
     );
     // The marker is above everything until it goes behind the horizon
     if (part == 2 && point.z > ${RADIUS ** 2 / 2}) {
