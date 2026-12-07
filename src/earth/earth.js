@@ -43,8 +43,8 @@ function startEarth(offscreen) {
     postMessage(['resize', earth.clientWidth, earth.clientHeight])
   })
 
-  new IntersectionObserver(([entry]) => {
-    postMessage(['visible', entry.isIntersecting])
+  new IntersectionObserver(entries => {
+    postMessage(['visible', entries.at(-1).isIntersecting])
   }).observe(earth)
 
   document.addEventListener('visibilitychange', () => {

@@ -203,10 +203,12 @@ export function feedStyles() {
 }
 
 function prioritize(blocks) {
-  let first = blocks.filter(i => i.links).slice(0, 2)
-  for (let block of first) block.eager = true
-  let cover = first.flatMap(i => i.links).find(i => i.cover)
-  if (cover) cover.priority = true
+  let first = blocks.filter(i => i.links).slice(0, 3)
+  for (let block of first) {
+    block.eager = true
+    let cover = block.links.find(i => i.cover)
+    if (cover) cover.priority = true
+  }
   return blocks
 }
 
