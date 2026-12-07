@@ -168,6 +168,17 @@ export default [
         langs: ['ru'],
         note: 'Подкаст о будущем фронтенда: от запросов к движкам синхронизации',
         url: 'https://www.youtube.com/watch?v=-57r5AARRgY'
+      },
+      {
+        color: 'oklch(0 0 0)',
+        cover: 'talk-crdt',
+        extra: {
+          title: 'Слайды',
+          url: 'https://slides.com/ai/crdt'
+        },
+        langs: ['ca', 'en', 'es'],
+        note: 'Что такое CRDT, зачем они веб-приложениям и где их пределы',
+        url: 'https://www.youtube.com/watch?v=JqsAw_3JDII'
       }
     ]
   },
@@ -321,6 +332,7 @@ export default [
         color: 'oklch(0.2 0 0)',
         cover: 'talk-opensource',
         extra: {
+          bottom: true,
           title: 'Слайды',
           url: 'https://slides.com/ai/promote-open-source'
         },

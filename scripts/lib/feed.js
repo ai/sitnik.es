@@ -248,6 +248,7 @@ export async function loadFeed() {
                 description:
                   card.description && localize(lang, card.description, true),
                 extra: card.extra && {
+                  bottom: card.extra.bottom,
                   title: localize(lang, card.extra.title),
                   url: card.extra.url
                 },

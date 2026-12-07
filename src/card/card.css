@@ -374,4 +374,10 @@
   &:focus-visible {
     outline: 4px solid var(--accent);
   }
+
+  &.is-bottom {
+    top: 0;
+    margin-top: calc(100% * 630 / 1200 - 8px);
+    transform: translateY(-100%);
+  }
 }
