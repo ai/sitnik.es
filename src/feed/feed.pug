@@ -2,57 +2,56 @@ include ../ring/ring.pug
 include ../martians/martians.pug
 include ../postcss/postcss.pug
 include ../nanostores/nanostores.pug
-include ../donate/donate.pug
 
 .feed
-  each block in feed
-    if block.text
-      if block.photo
-        .feed_row
-          img.feed_logo.is-round( src='../photo/photo.avif' alt="" loading="lazy" )
-          p.feed_text!= block.text
-      else if block.martians
-        .feed_row
-          +martians()( class="feed_logo" )
-          p.feed_text!= block.text
-      else if block.donate
-        p.feed_text!= block.text
-        +donate(block.donate)( class="feed_donate" )
-      else if block.ring
-        .feed_row
-          +ring(block)( class="feed_badge" )
-          p.feed_text!= block.text
-      else
-        p.feed_text!= block.text
-    else if block.links
-      ul.feed_links( class=[block.logos && 'is-logos', block.tiles && 'is-tiles', block.mixed && 'is-mixed'] )
-        each card in block.links
-          li.feed_item( class=[block.mixed && card.cover && !card.coverRatio && 'is-tall', card.gallery && 'is-gallery'] )
-            a.card( href=card.url class=[card.name && 'is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover'), card.picture && 'is-picture', card.gallery && 'is-gallery'] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
-              if card.cover
-                img.card_cover( src='../feed/' + card.cover alt="" loading=block.eager ? undefined : 'lazy' fetchpriority=card.priority && 'high' )
-              if card.gallery
-                span.card_gallery
-                  each photo in card.gallery
-                    img.card_photo( src='../feed/' + photo alt="" loading=block.eager ? undefined : 'lazy' )
-                img.card_icon( src='../feed/' + card.icon alt=card.title )
-              if card.postcss
-                +postcss(card.art, block.eager)( class="card_art" )
-              else if card.nanostores
-                +nanostores(card.art, block.eager)( class="card_art" )
-              else if card.art
-                img.card_art( src='../feed/' + card.art alt="" loading=block.eager ? undefined : 'lazy' )
-              if card.title && !card.gallery
-                strong.card_title!= card.title
-              if card.note
-                span.card_note!= card.note
-              if card.description
-                span.card_description!= card.description
-            if card.extra
-              a.card_extra(
-                class=card.extra.bottom && 'is-bottom'
-                href=card.extra.url
-                target="_blank"
-              )!= card.extra.title
-    else
-      .feed_space
+  each section in feed
+    section.feed_section
+      each block in section
+        if block.text
+          if block.photo
+            .feed_row
+              img.feed_logo.is-round( src='../photo/photo.avif' alt="" loading="lazy" )
+              p.feed_text!= block.text
+          else if block.martians
+            .feed_row
+              +martians()( class="feed_logo" )
+              p.feed_text!= block.text
+          else if block.donate
+            p.feed_text!= block.text
+            +donate(block.donate)( class="feed_donate" )
+          else if block.ring
+            .feed_row
+              +ring(block)( class="feed_badge" )
+              p.feed_text!= block.text
+          else
+            p.feed_text!= block.text
+        else if block.links
+          ul.feed_links( class=[block.logos && 'is-logos', block.tiles && 'is-tiles', block.mixed && 'is-mixed'] )
+            each card in block.links
+              li.feed_item( class=[block.mixed && card.cover && !card.coverRatio && 'is-tall', card.gallery && 'is-gallery'] )
+                a.card( href=card.url class=[card.name && 'is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover'), card.picture && 'is-picture', card.gallery && 'is-gallery'] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
+                  if card.cover
+                    img.card_cover( src='../feed/' + card.cover alt="" loading=block.eager ? undefined : 'lazy' fetchpriority=card.priority && 'high' )
+                  if card.gallery
+                    span.card_gallery
+                      each photo in card.gallery
+                        img.card_photo( src='../feed/' + photo alt="" loading=block.eager ? undefined : 'lazy' )
+                    img.card_icon( src='../feed/' + card.icon alt=card.title )
+                  if card.postcss
+                    +postcss(card.art, block.eager)( class="card_art" )
+                  else if card.nanostores
+                    +nanostores(card.art, block.eager)( class="card_art" )
+                  else if card.art
+                    img.card_art( src='../feed/' + card.art alt="" loading=block.eager ? undefined : 'lazy' )
+                  if card.title && !card.gallery
+                    strong.card_title!= card.title
+                  if card.note
+                    span.card_note!= card.note
+                  if card.description
+                    span.card_description!= card.description
+                if card.extra
+                  a.card_extra(
+                    class=card.extra.bottom && 'is-bottom'
+                    href=card.extra.url
+                    target="_blank"
+                  )!= card.extra.title

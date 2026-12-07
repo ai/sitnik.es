@@ -1,3 +1,5 @@
+include ../donate/donate.pug
+
 doctype html
 html( lang="ru" itemtype="https://schema.org/Person" itemscope )
   head
@@ -5,17 +7,16 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
     title Андрей Ситник
     meta( name="description" content="Контакты и проекты Андрея Ситника" )
     include ../base/head.pug
-    include ../donate/donate.pug
   body
     .layout
       .layout_side
         header.header
           a.photo.header_photo( href="../photo/andreysitnik.jpg" target="_blank" )
-            picture.photo_image
+            picture
               source( srcset="../photo/photo.avif" type="image/avif" )
               img.photo_image( src="../photo/photo.jpg" alt="Фотография Андрея Ситника" itemprop="image" )
 
-          h1.header_name
+          h1.header_name( itemprop="name" )
             span( itemprop="givenName" ) Андрей
             = ' '
             span( itemprop="familyName" ) Ситник
@@ -24,13 +25,13 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
 
           .contacts.header_contacts
             .contacts_item
-              a.link( href="mailto:andrey@sitnik.es" itemprop="email" )
-                | andrey@sitnik.es
+              a.link( href="mailto:andrey@sitnik.es" )
+                span( itemprop="email" ) andrey@sitnik.es
               a.link.contacts_key( href="https://keybase.io/iskin" itemprop="sameAs" rel="me" title="Публичный ключ GnuPG, чтобы проверить мою подпись или отправить мне шифрованное сообщение" )
                 | PGP 73A1 B5BE 55B9 003D
             .contacts_item
-              a.link.is-text( href="tel:+34613026399" itemprop="telephone" )
-                | +34 613 026 399
+              a.link.is-text( href="tel:+34613026399" )
+                span( itemprop="telephone" ) +34 613 026 399
               .contacts_notes
                 a.link( href="https://wa.me/qr/K6NQVJHY25WKG1" itemprop="sameAs" rel="me" )
                   | Ватсап
@@ -40,7 +41,7 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
 
         .layout_globe
           .globe
-            .earth( data-lat=location.latitude data-lng=location.longitude )
+            .earth( aria-hidden="true" data-lat=location.latitude data-lng=location.longitude )
               .earth_loading
               canvas.earth_canvas
 
@@ -51,18 +52,18 @@ html( lang="ru" itemtype="https://schema.org/Person" itemscope )
                 = ', '
                 span( itemprop="addressCountry" )= location.ru.country
 
-            button.globe_visited( type="button" tabindex="-1" )
+            span.globe_visited( role="button" tabindex="0" aria-pressed="false" )
               = 'Посетил '
               strong= visited.cities.length + ' ' + pluralize(visited.cities.length, 'город', 'городов', 'города')
               = ' и '
               strong= visited.countries.length + ' ' + pluralize(visited.countries.length, 'страну', 'стран', 'страны')
 
-        .layout_language
-          a.link( href="/en/" hreflang="en" rel="alternate" ) English
+        nav.layout_language( aria-label="Языки" )
+          a.link( href="/en/" hreflang="en" lang="en" rel="alternate" ) English
           = ' '
-          a.link( href="/es/" hreflang="es" rel="alternate" ) Castellano
+          a.link( href="/es/" hreflang="es" lang="es" rel="alternate" ) Castellano
           = ' '
-          a.link( href="/ca/" hreflang="ca" rel="alternate" ) Català
+          a.link( href="/ca/" hreflang="ca" lang="ca" rel="alternate" ) Català
 
       main.layout_feed
 

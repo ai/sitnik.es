@@ -18,11 +18,21 @@ function updateRoute() {
   toggleRoute(pinned || hovered)
 }
 
-visited.addEventListener('click', () => {
+function togglePinned() {
   showEarth()
   pinned = !pinned
   visited.setAttribute('aria-pressed', pinned)
   updateRoute()
+}
+
+visited.addEventListener('click', e => {
+  if (e.detail < 2 && getSelection().isCollapsed) togglePinned()
+})
+visited.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault()
+    if (!e.repeat) togglePinned()
+  }
 })
 visited.addEventListener('pointerenter', e => {
   if (e.pointerType === 'mouse') {

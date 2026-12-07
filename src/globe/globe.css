@@ -31,8 +31,6 @@
   color: var(--text);
   cursor: pointer;
   user-select: text;
-  background: none;
-  border: none;
   border-radius: 6px;
 
   @media (hover: hover) {
@@ -43,6 +41,11 @@
 
   &[aria-pressed='true'] {
     background: var(--block-pressed);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--accent);
   }
 
   @media (width <= 980px) {

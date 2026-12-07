@@ -1,6 +1,12 @@
 .feed {
   display: flex;
   flex-direction: column;
+  gap: 36px;
+}
+
+.feed_section {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
@@ -167,6 +173,3 @@
   align-self: flex-start;
 }
 
-.feed_space {
-  height: 12px;
-}
