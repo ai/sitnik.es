@@ -172,11 +172,24 @@ async function compileScripts(images) {
 }
 
 async function compileHtml(visited, location, feed, js, css, images) {
+  let pugFile = join(SRC, 'index.pug')
+  let pugFn = pug.compile((await readFile(pugFile)).toString(), {
+    filename: pugFile
+  })
+  let pages = Object.fromEntries(
+    await Promise.all(
+      LANGS.map(async lang => {
+        let file = await readFile(join(SRC, lang, 'page.json'))
+        return [lang, JSON.parse(file.toString())]
+      })
+    )
+  )
+  let languages = ['en', 'es', 'ca', 'ru'].map(lang => ({
+    lang,
+    name: pages[lang].name
+  }))
   await Promise.all(
     LANGS.map(async lang => {
-      let pugFile = join(SRC, lang, 'index.pug')
-      let pugSource = await readFile(pugFile)
-      let pugFn = pug.compile(pugSource.toString(), { filename: pugFile })
       function pluralize(count, one, other, few) {
         let form = new Intl.PluralRules(lang).select(count)
         if (form === 'one') {
@@ -187,7 +200,15 @@ async function compileHtml(visited, location, feed, js, css, images) {
           return other
         }
       }
-      let html = pugFn({ feed: feed[lang], location, pluralize, visited })
+      let html = pugFn({
+        feed: feed[lang],
+        lang,
+        languages,
+        location,
+        pluralize,
+        t: pages[lang],
+        visited
+      })
 
       html = posthtml()
         .use(htmlCompressor(js, images, css))

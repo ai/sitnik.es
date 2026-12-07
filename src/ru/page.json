@@ -1,0 +1,36 @@
+{
+  "name": "Русский",
+  "title": "Андрей Ситник",
+  "description": "Контакты и проекты Андрея Ситника",
+  "photo": "Фотография Андрея Ситника",
+  "givenName": "Андрей",
+  "familyName": "Ситник",
+  "donate": "Донат",
+  "pgp": "Публичный ключ GnuPG, чтобы проверить мою подпись или отправить мне шифрованное сообщение",
+  "whatsapp": "Ватсап",
+  "telegram": "Телеграм",
+  "living": "Живу: ",
+  "visitedBefore": "Посетил ",
+  "visitedAnd": " и ",
+  "visitedAfter": "",
+  "cities": [
+    "город",
+    "городов",
+    "города"
+  ],
+  "countries": [
+    "страну",
+    "стран",
+    "страны"
+  ],
+  "languages": "Языки",
+  "sameAs": [
+    "https://keybase.io/iskin",
+    "https://bsky.app/profile/sitnik.bsky.social",
+    "https://twitter.com/andreysitnik",
+    "https://twitter.com/sitnikcode",
+    "https://mastodon.social/@sitnik_en",
+    "https://mastodon.social/@sitnik",
+    "https://bsky.app/profile/en.sitnik.es"
+  ]
+}

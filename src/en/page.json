@@ -1,0 +1,34 @@
+{
+  "name": "English",
+  "title": "Andrey Sitnik",
+  "description": "Contacts and projects of Andrey Sitnik",
+  "photo": "Andrey Sitnik photo",
+  "givenName": "Andrey",
+  "familyName": "Sitnik",
+  "donate": "Donate",
+  "pgp": "Public key for GnuPG to verify my signature or encrypt message for me",
+  "whatsapp": "WhatsApp",
+  "telegram": "Telegram",
+  "living": "Living in ",
+  "visitedBefore": "Visited ",
+  "visitedAnd": " and ",
+  "visitedAfter": "",
+  "cities": [
+    "city",
+    "cities"
+  ],
+  "countries": [
+    "country",
+    "countries"
+  ],
+  "languages": "Languages",
+  "sameAs": [
+    "https://keybase.io/iskin",
+    "https://bsky.app/profile/sitnik.bsky.social",
+    "https://twitter.com/andrey_sitnik",
+    "https://vk.com/iskin",
+    "https://mastodon.social/@sitnik_ru",
+    "https://mastodon.social/@sitnik",
+    "https://bsky.app/profile/ru.sitnik.es"
+  ]
+}

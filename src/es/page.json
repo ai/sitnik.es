@@ -1,0 +1,34 @@
+{
+  "name": "Castellano",
+  "title": "Andrey Sitnik",
+  "description": "Contactos y proyectos de Andrey Sitnik",
+  "photo": "Foto de Andrey Sitnik",
+  "givenName": "Andrey",
+  "familyName": "Sitnik",
+  "donate": "Donar",
+  "pgp": "Clave pública GnuPG para verificar mi firma o cifrar el mensaje por mí",
+  "whatsapp": "WhatsApp",
+  "telegram": "Telegram",
+  "living": "Vivo en ",
+  "visitedBefore": "",
+  "visitedAnd": " y ",
+  "visitedAfter": " visitados",
+  "cities": [
+    "ciudad",
+    "ciudades"
+  ],
+  "countries": [
+    "país",
+    "países"
+  ],
+  "languages": "Idiomas",
+  "sameAs": [
+    "https://keybase.io/iskin",
+    "https://bsky.app/profile/sitnik.bsky.social",
+    "https://twitter.com/andrey_sitnik",
+    "https://vk.com/iskin",
+    "https://mastodon.social/@sitnik_ru",
+    "https://mastodon.social/@sitnik",
+    "https://bsky.app/profile/ru.sitnik.es"
+  ]
+}
