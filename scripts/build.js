@@ -111,7 +111,7 @@ async function loadVisited() {
 
 async function copyImages() {
   let images = {}
-  let from = await globby(join(SRC, '**', '*.{webp,avif,ico,png,jpg,svg}'))
+  let from = await globby(join(SRC, '**', '*.{webp,avif,ico,png,jpg,svg,woff2}'))
   await Promise.all(
     from.map(async file => {
       let name = basename(file)
@@ -209,16 +209,25 @@ async function updateCSP(js, css) {
   await writeFile(NGINX, nginx)
 }
 
+function linkFonts(css, images) {
+  return css.replace(/url\(["']?\.\/([^"')]+\.woff2)["']?\)/g, (_, name) => {
+    let file = Object.keys(images).find(i => basename(i) === name)
+    if (!file) throw new MyError(`Unknown font ${name}`)
+    return `url(/${images[file]})`
+  })
+}
+
 async function build() {
   let [visited, feed] = await Promise.all([
     task('Load visited countries', () => loadVisited()),
     task('Load feed', () => loadFeed()),
     task('Clean dist/', () => cleanDist())
   ])
-  let [[css], images] = await Promise.all([
+  let [[rawCss], images] = await Promise.all([
     task('Compile styles', () => compileStyles()),
     task('Copy images', () => copyImages())
   ])
+  let css = linkFonts(rawCss, images)
   let js = await task('Bundle scripts', () => compileScripts(images))
   await Promise.all([
     task('Compile HTML', () =>

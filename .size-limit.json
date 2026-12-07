@@ -13,7 +13,8 @@
       "dist/32.*.png",
       "dist/*.svg",
       "dist/*.avif",
-      "dist/*.webp"
+      "dist/*.webp",
+      "dist/*.woff2"
     ],
     "gzip": true,
     "limit": "1100 KB"

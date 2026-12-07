@@ -1,0 +1,20 @@
+@font-face {
+  font-family: Kurbanistika;
+  font-display: block;
+  src: url('./kurbanistika.woff2') format('woff2');
+}
+
+.card_title {
+  :is(.card:is(.is-projects-logux, .is-projects-linguopunk):is(:hover, .is-brand))
+    & {
+    font-family: Kurbanistika, sans-serif;
+    font-size: calc(var(--font-s) * 1.4);
+    font-weight: normal;
+    line-height: 1;
+    text-transform: lowercase;
+
+    @media (width <= 980px) {
+      font-size: calc(var(--font-m) * 1.4);
+    }
+  }
+}

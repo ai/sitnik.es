@@ -1,4 +1,5 @@
 import './globe/globe.js'
+import './kurbanistika/kurbanistika.js'
 import './martians/martians.js'
 import './nanostores/nanostores.js'
 import './postcss/postcss.js'
