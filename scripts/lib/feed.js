@@ -139,6 +139,9 @@ function check(translations) {
     if (card.accent && !COLOR.test(card.accent)) {
       errors.push(`Accent of ${name} must be like oklch(0.6 0.2 30)`)
     }
+    if (card.background && !COLOR.test(card.background)) {
+      errors.push(`Background of ${name} must be like oklch(0.6 0.2 30)`)
+    }
     colors[name] ??= card.color
     if (colors[name] !== card.color) {
       errors.push(`Different colors for src/feed/art/${card.art ?? card.cover}.*`)
@@ -185,6 +188,9 @@ export function feedStyles() {
       let styles = Object.entries({
         '--card-accent': card.accent,
         '--card-art-position': card.artPosition,
+        '--card-background': card.background,
+        '--card-background-hover':
+          card.background && `oklch(from ${card.background} calc(l - 0.015) calc(c + 0.014) h)`,
         '--card-color': card.color
       })
         .filter(([, value]) => value)

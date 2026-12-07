@@ -11,7 +11,10 @@
   font-size: var(--font-xs);
   color: var(--text);
   text-decoration: none;
-  background: oklch(from var(--card-color) 0.95 min(c, 0.023) h);
+  background: var(
+    --card-background,
+    oklch(from var(--card-color) 0.95 min(c, 0.023) h)
+  );
   border-radius: 8px;
   transition: box-shadow 200ms;
 
@@ -42,7 +45,10 @@
   }
 
   &:hover {
-    background: oklch(from var(--card-color) 0.91 min(c, 0.043) h);
+    background: var(
+      --card-background-hover,
+      oklch(from var(--card-color) 0.91 min(c, 0.043) h)
+    );
   }
 
   &:focus-visible {

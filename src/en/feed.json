@@ -19,7 +19,7 @@
   "Мои соцсети:": "My social networks:",
   "Мой гибкий фреймворк для sync engine, использую во многих проектах": "My flexible sync engine framework, powering many of my production projects",
   "Что такое CRDT, зачем они веб-приложениям и где их пределы": "What CRDTs are, why web apps need them, and their limits",
-  "Несколько моих инструментов для создания сайтов стали индустриальными стандартами. Мои пакеты дают **{npm-share}** всех загрузок npm.": "Several of my tools for building websites have become industry standards. My packages account for **{npm-share}** of all npm downloads.",
+  "Несколько моих инструментов стали стандартами веб-разработки. Мои пакеты — **{npm-share}** всех загрузок npm.": "Several of my tools for building websites have become industry standards. My packages account for **{npm-share}** of all npm downloads.",
   "Освободи ленту": "Free your feed",
   "Первое подробное руководство для создателей сайтов": "The first in-depth guide for website creators",
   "Первый массовый инструмент для дизайнеров и разработчиков": "The first mainstream tool for designers and developers",
@@ -41,5 +41,7 @@
   "Интересуюсь **редкими языками и письменностями** и\u00A0пишу\u00A0ими\u00A0хной\u00A0на\u00A0коже.": "I am into **rare languages and writing systems** and write in them with henna on skin.",
   "Необычные письменности и факты о языках": "Unusual writing systems and facts about languages",
   "Лингвопанк": "Linguopunk",
-  "Инстаграм": "Instagram"
+  "Инстаграм": "Instagram",
+  "Сейчас пытаюсь сделать **ревью работы агентов** более осмысленным.": "Now I am trying to make **reviewing agents’ work** more meaningful.",
+  "Ревью решений, а не кода": "Review decisions, not code"
 }

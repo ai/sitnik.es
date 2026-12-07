@@ -1,9 +1,8 @@
 export default [
   {
     text:
-      'Несколько моих инструментов для создания сайтов стали ' +
-      'индустриальными стандартами. ' +
-      'Мои пакеты дают **{npm-share:ai}** всех загрузок npm.'
+      'Несколько моих инструментов стали стандартами веб-разработки. ' +
+      'Мои пакеты — **{npm-share:ai}** всех загрузок npm.'
   },
   {
     links: [
@@ -110,6 +109,22 @@ export default [
         cover: 'posts/akeero',
         note: 'Пример: совместный редактор схем безопасности AWS для Akeero',
         url: 'https://evilmartians.com/chronicles/collaborative-real-time-security-logux-for-akeero'
+      }
+    ]
+  },
+  { space: true },
+  {
+    text: 'Сейчас пытаюсь сделать **ревью работы агентов** более осмысленным.'
+  },
+  {
+    links: [
+      {
+        art: 'projects/martian-explainer',
+        background: 'oklch(0.932 0.06 326.9)',
+        color: 'oklch(0.932 0.06 326.9)',
+        note: 'Ревью решений, а не кода',
+        title: 'Martian Explainer',
+        url: 'https://github.com/evilmartians/martian-explainer'
       }
     ]
   },

@@ -20,7 +20,7 @@
   "Мои соцсети:": "Mis redes sociales:",
   "Мой гибкий фреймворк для sync engine, использую во многих проектах": "Mi framework flexible para sync engines, en el que funcionan muchos de mis proyectos en producción",
   "Что такое CRDT, зачем они веб-приложениям и где их пределы": "Qué son los CRDT, para qué sirven en la web y sus límites",
-  "Несколько моих инструментов для создания сайтов стали индустриальными стандартами. Мои пакеты дают **{npm-share}** всех загрузок npm.": "Varias de mis herramientas para crear sitios web se han convertido en estándares de la industria. Mis paquetes suman el **{npm-share}** de todas las descargas de npm.",
+  "Несколько моих инструментов стали стандартами веб-разработки. Мои пакеты — **{npm-share}** всех загрузок npm.": "Varias de mis herramientas se han vuelto estándares del desarrollo web. Mis paquetes son el **{npm-share}** de todas las descargas de npm.",
   "Освободи ленту": "Libera tu feed",
   "Первое подробное руководство для создателей сайтов": "La primera guía detallada para creadores de sitios web",
   "Первый массовый инструмент для дизайнеров и разработчиков": "La primera herramienta popular para diseñadores y desarrolladores",
@@ -43,5 +43,7 @@
   "Интересуюсь **редкими языками и письменностями** и\u00A0пишу\u00A0ими\u00A0хной\u00A0на\u00A0коже.": "Me interesan los **idiomas y sistemas de escritura poco comunes**, y escribo con ellos en la piel con henna.",
   "Необычные письменности и факты о языках": "Escrituras insólitas y curiosidades sobre idiomas",
   "Лингвопанк": "Linguopunk",
-  "Инстаграм": "Instagram"
+  "Инстаграм": "Instagram",
+  "Сейчас пытаюсь сделать **ревью работы агентов** более осмысленным.": "Ahora intento que la **revisión del trabajo de los agentes** tenga más sentido.",
+  "Ревью решений, а не кода": "Revisa decisiones, no código"
 }
