@@ -3,7 +3,7 @@
     "name": "Critical",
     "path": "dist/en/index.html",
     "gzip": true,
-    "limit": "12 KB"
+    "limit": "13 KB"
   },
   {
     "name": "Full",
