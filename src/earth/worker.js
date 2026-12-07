@@ -310,7 +310,6 @@ let commands = {
     ratio,
     mapUrl,
     hereUrl,
-    isWebP,
     isDark,
     latitude,
     longitude
@@ -320,11 +319,6 @@ let commands = {
     cameraLat = latitude > 0 ? 20 : -20
     cameraLng = longitude
     commands.resize(width, height)
-
-    if (!isWebP) {
-      mapUrl = mapUrl.replace('webp', 'png')
-      hereUrl = hereUrl.replace('webp', 'png')
-    }
 
     function start() {
       return setup(

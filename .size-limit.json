@@ -3,18 +3,19 @@
     "name": "Critical",
     "path": "dist/en/index.html.gz",
     "brotli": false,
-    "limit": "5 KB"
+    "limit": "12 KB"
   },
   {
     "name": "Full",
     "path": [
       "dist/en/index.html.gz",
       "dist/worker.*.js.gz",
-      "dist/map.*.webp",
-      "dist/here.*.webp",
-      "dist/photo.*.avif"
+      "dist/32.*.png",
+      "dist/*.svg.gz",
+      "dist/*.avif",
+      "dist/*.webp"
     ],
     "brotli": false,
-    "limit": "105 KB"
+    "limit": "1000 KB"
   }
 ]

@@ -21,17 +21,7 @@ function mouseUp() {
   document.removeEventListener('mouseup', mouseUp, false)
 }
 
-function detectAndStartEarth(offscreen) {
-  let webP = new Image()
-  webP.src =
-    'data:image/webp;base64,' +
-    'UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='
-  webP.onload = webP.onerror = () => {
-    startEarth(offscreen, !!webP.height)
-  }
-}
-
-function startEarth(offscreen, isWebP) {
+function startEarth(offscreen) {
   postMessage(
     [
       'init',
@@ -41,7 +31,6 @@ function startEarth(offscreen, isWebP) {
       window.devicePixelRatio,
       query('[as=image][href*=map]').href,
       query('[as=image][href*=here]').href,
-      isWebP,
       window.matchMedia('(prefers-color-scheme: dark)').matches,
       parseFloat(earth.dataset.lat),
       parseFloat(earth.dataset.lng)
@@ -128,14 +117,14 @@ export function showEarth() {
     let worker = new Worker(workerUrl)
     postMessage = (data, transfer) => worker.postMessage(data, transfer)
     worker.onmessage = stopLoading
-    detectAndStartEarth(canvas.transferControlToOffscreen())
+    startEarth(canvas.transferControlToOffscreen())
   } else {
     let script = document.createElement('script')
     script.src = workerUrl
     script.async = true
     script.onload = () => {
       postMessage = window.wS
-      detectAndStartEarth(canvas)
+      startEarth(canvas)
     }
     window.wM = stopLoading
     document.head.appendChild(script)

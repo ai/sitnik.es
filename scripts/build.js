@@ -120,12 +120,7 @@ async function copyImages() {
     from.map(async file => {
       let name = basename(file)
       if (!file.endsWith('favicon.ico') && !file.endsWith('andreysitnik.jpg')) {
-        let hash
-        if (name === 'here.png' || name === 'map.png') {
-          hash = await hashFile(file.replace(/\.png$/, '.webp'))
-        } else {
-          hash = await hashFile(file)
-        }
+        let hash = await hashFile(file)
         let ext = extname(name)
         name = basename(file, ext) + '.' + hash + ext
       }
