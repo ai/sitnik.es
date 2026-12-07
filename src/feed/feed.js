@@ -263,9 +263,8 @@ export default [
     ],
     tiles: true
   },
-  { langs: ['ru', 'es', 'ca'], space: true },
+  { space: true },
   {
-    langs: ['ru', 'es', 'ca'],
     text:
       'Поддерживаю [**секс-позитивизм**](wiki) и **кинки-культуру**. ' +
       'Веду **#sitnikfriday** — эстетичную эротику про мужчин и женщин — ' +
@@ -281,13 +280,13 @@ export default [
       telegram: 'https://t.me/sitnikfriday',
       wiki: {
         ca: 'https://en.wikipedia.org/wiki/Sex-positive_movement',
+        en: 'https://en.wikipedia.org/wiki/Sex-positive_movement',
         es: 'https://es.wikipedia.org/wiki/Movimiento_prosexo',
         ru: 'https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BA%D1%81-%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5'
       }
     }
   },
   {
-    langs: ['ru', 'es', 'ca'],
     links: [
       {
         art: 'projects/sitnikfriday',
@@ -296,6 +295,7 @@ export default [
         title: 'Интервью про идеи, стоящие за #sitnikfriday',
         url: {
           ca: 'https://skillbox-ru.translate.goog/media/code/andrey-sitnik-o-sekspozitivizme-bdsm-i-pyatnichnykh-nyudsakh/?_x_tr_sl=ru&_x_tr_tl=ca&_x_tr_hl=ca',
+          en: 'https://skillbox-ru.translate.goog/media/code/andrey-sitnik-o-sekspozitivizme-bdsm-i-pyatnichnykh-nyudsakh/?_x_tr_sl=ru&_x_tr_tl=en&_x_tr_hl=en',
           es: 'https://skillbox-ru.translate.goog/media/code/andrey-sitnik-o-sekspozitivizme-bdsm-i-pyatnichnykh-nyudsakh/?_x_tr_sl=ru&_x_tr_tl=es&_x_tr_hl=es',
           ru: 'https://skillbox.ru/media/code/andrey-sitnik-o-sekspozitivizme-bdsm-i-pyatnichnykh-nyudsakh/'
         }
@@ -443,6 +443,52 @@ export default [
         langs: ['ru'],
         note: 'Как я 9 дней был матросом на копии парусника 18 века',
         url: 'https://vas3k.club/post/27713/'
+      }
+    ]
+  },
+  { space: true },
+  {
+    text:
+      'С гордостью пользуюсь **Linux и GNOME** ' +
+      'на [ноутбуке Framework](framework).',
+    urls: {
+      framework: {
+        en: 'https://x.com/sitnikcode/status/1750257300000981022',
+        ru: 'https://x.com/andrey_sitnik/status/1750090358514475098'
+      }
+    }
+  },
+  {
+    links: [
+      {
+        color: 'oklch(0.25 0.01 250)',
+        cover: 'posts/framework',
+        note: 'Почему я выбрал Framework 13',
+        url: {
+          en: 'https://x.com/sitnikcode/status/1750257300000981022',
+          ru: 'https://x.com/andrey_sitnik/status/1750090358514475098'
+        }
+      },
+      {
+        color: 'oklch(0.97 0 0)',
+        cover: 'projects/universal-layout',
+        coverRatio: '1584 / 564',
+        note: 'Моя раскладка: знаки препинания не зависят от языка',
+        url: 'https://github.com/ai/universal-layout'
+      },
+      {
+        art: 'projects/fedora',
+        color: 'oklch(0.68 0.11 241)',
+        note: 'Настройка GNOME, терминал, Dev\u00A0Container',
+        title: 'Настройки Линукса',
+        url: 'https://github.com/ai/env/blob/main/Install.md'
+      },
+      {
+        art: 'projects/gnome',
+        color: 'oklch(0.62 0.12 254)',
+        note: '**{gnome:iskin}** установок',
+        title: 'Расширения GNOME',
+        url: 'https://extensions.gnome.org/accounts/profile/iskin'
       }
     ]
   }

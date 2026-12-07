@@ -89,7 +89,7 @@
     }
   }
 
-  :is(.feed_links.is-mixed) &:not(.is-cover) {
+  :is(.feed_links.is-mixed) & {
     align-self: start;
   }
 
@@ -142,6 +142,10 @@
   height: var(--card-art-height);
   object-fit: contain;
 
+  :is(.feed_links:not(.is-logos, .is-tiles)) & {
+    align-self: start;
+  }
+
   :is(.card.is-fill) & {
     grid-row: auto;
     align-self: start;
@@ -181,7 +185,7 @@
 
 .card_cover {
   width: 100%;
-  aspect-ratio: 1200 / 630;
+  aspect-ratio: var(--card-cover-ratio, 1200 / 630);
   object-fit: cover;
 
   :is(.card.is-fill) & {
@@ -228,6 +232,10 @@
 
   :is(.card_title:first-child) + & {
     grid-column: 1 / -1;
+    white-space: normal;
+  }
+
+  :is(.feed_links:not(.is-logos, .is-tiles)) & {
     white-space: normal;
   }
 

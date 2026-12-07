@@ -12,6 +12,7 @@ const SEARCH = 'https://registry.npmjs.org/-/v1/search'
 const PAGE = 250
 const GITHUB = 'https://api.github.com'
 const GITHUB_REPO = /github\.com[/:]([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/#?]|$)/
+const GNOME = 'https://extensions.gnome.org'
 
 let requests = {}
 
@@ -108,6 +109,19 @@ async function npmStars(user) {
   return [...stars.values()].reduce((sum, i) => sum + i, 0)
 }
 
+async function gnomeDownloads(user) {
+  let response = await fetch(`${GNOME}/accounts/profile/${user}`)
+  let html = await response.text()
+  let ids = new Set(
+    [...html.matchAll(/href="\/extension\/(\d+)\//g)].map(i => i[1])
+  )
+  if (ids.size === 0) throw new Error(`No GNOME extensions for ${user}`)
+  let extensions = await Promise.all(
+    [...ids].map(id => get(`${GNOME}/extension-info/?pk=${id}`, 3))
+  )
+  return extensions.reduce((sum, i) => sum + i.downloads, 0)
+}
+
 function yearsSince(date) {
   let from = new Date(date)
   if (Number.isNaN(from.getTime())) {
@@ -124,6 +138,7 @@ function yearsSince(date) {
 
 const SOURCES = {
   'github-followers': user => githubFollowers(user),
+  'gnome': user => gnomeDownloads(user),
   'npm': name => npmDownloads(name),
   'npm-share': async user => (await npmUser(user)) / (await npmDownloads()),
   'npm-stars': user => npmStars(user),

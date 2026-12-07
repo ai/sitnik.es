@@ -23,7 +23,7 @@ include ../nanostores/nanostores.pug
     else if block.links
       ul.feed_links( class=[block.logos && 'is-logos', block.tiles && 'is-tiles', block.mixed && 'is-mixed'] )
         each card in block.links
-          li.feed_item( class=[block.mixed && card.cover && 'is-tall', card.gallery && 'is-gallery'] )
+          li.feed_item( class=[block.mixed && card.cover && !card.coverRatio && 'is-tall', card.gallery && 'is-gallery'] )
             a.card( href=card.url class=[card.name && 'is-' + card.name, card.cover && (card.art ? 'is-fill' : 'is-cover'), card.picture && 'is-picture', card.gallery && 'is-gallery'] target="_blank" rel=card.me && 'me' itemprop=card.me && 'sameAs' )
               if card.cover
                 img.card_cover( src='../feed/art/' + card.cover alt="" loading="lazy" )

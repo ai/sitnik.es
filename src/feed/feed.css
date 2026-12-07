@@ -116,6 +116,10 @@
   &.is-mixed {
     grid-template-rows: auto 1fr;
   }
+
+  &.is-mixed:has(> :nth-child(4)) {
+    grid-template-rows: none;
+  }
 }
 
 .feed_item {
@@ -124,6 +128,10 @@
   list-style: none;
 
   &.is-tall {
+    grid-row: span 2;
+  }
+
+  :is(.is-tall:first-child + *) + &:not(:last-child) {
     grid-row: span 2;
   }
 

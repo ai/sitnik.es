@@ -188,6 +188,7 @@ export function feedStyles() {
       let styles = Object.entries({
         '--card-accent': card.accent,
         '--card-art-position': card.artPosition,
+        '--card-cover-ratio': card.coverRatio,
         '--card-background': card.background,
         '--card-background-hover':
           card.background && `oklch(from ${card.background} calc(l - 0.015) calc(c + 0.014) h)`,

@@ -12,6 +12,7 @@
   "Зависимости → Dev Container → CI → Docker → сервер → браузер": "Dependencies → Dev Container → CI → Docker → server → browser",
   "Занимаюсь **опенсорсом** уже *{years}*. В **Википедии** — *{years}*, был [администратором](wikipedia) русского раздела.": "I have been doing **open source** for *{years}* and editing **Wikipedia** for *{years}*, where I was an [administrator](wikipedia) of the Russian edition.",
   "Интервью для Google о цифровом разнообразии в вебе": "Interview for Google about digital diversity on the web",
+  "Интервью про идеи, стоящие за #sitnikfriday": "Interview about the ideas behind #sitnikfriday",
   "Как месяц без компьютеров изменил меня": "How a month without computers changed me",
   "Как сделать опенсорс-проект популярным": "How to make an open source project popular",
   "Как я защищаю мои проекты": "How I protect my projects",
@@ -24,6 +25,7 @@
   "Первое подробное руководство для создателей сайтов": "The first in-depth guide for website creators",
   "Первый массовый инструмент для дизайнеров и разработчиков": "The first mainstream tool for designers and developers",
   "Пишу **статьи** и треды о разработке, опенсорсе и своих экспериментах.": "I write **articles** and threads about development, open source, and my experiments.",
+  "Поддерживаю [**секс-позитивизм**](wiki) и **кинки-культуру**. Веду **#sitnikfriday** — эстетичную эротику про мужчин и женщин — в [Телеграме](telegram), [Мастодоне](mastodon) и [Блюскае](bluesky).": "I support the [**sex-positive movement**](wiki) and **kink culture**. I run **#sitnikfriday**, aesthetic erotica about men and women, on [Telegram](telegram), [Mastodon](mastodon), and [Bluesky](bluesky).",
   "Подкаст об истории PostCSS, будущем CSS, OKLCH и распределённых приложениях": "Podcast about the history of PostCSS, the future of CSS, OKLCH, and distributed apps",
   "Почему приватность — задача разработчиков и как сделать сайт без GDPR-попапа": "Why privacy is a developer’s job and how to build a website without a GDPR popup",
   "Пример: совместный редактор схем безопасности AWS для Akeero": "Example: a collaborative AWS security diagram editor for Akeero",
@@ -43,5 +45,12 @@
   "Лингвопанк": "Linguopunk",
   "Инстаграм": "Instagram",
   "Сейчас пытаюсь сделать **ревью работы агентов** более осмысленным.": "Now I am trying to make **reviewing agents’ work** more meaningful.",
-  "Ревью решений, а не кода": "Review decisions, not code"
+  "Ревью решений, а не кода": "Review decisions, not code",
+  "С гордостью пользуюсь **Linux и GNOME** на [ноутбуке Framework](framework).": "Proud **Linux & GNOME** user on a [Framework Laptop](framework).",
+  "Моя раскладка: знаки препинания не зависят от языка": "My keyboard layout: punctuation doesn’t depend on the language",
+  "**{gnome}** установок": "**{gnome}** installs",
+  "Расширения GNOME": "GNOME extensions",
+  "Настройка GNOME, терминал, Dev\u00A0Container": "GNOME setup, terminal, Dev\u00A0Container",
+  "Настройки Линукса": "My Linux settings",
+  "Почему я выбрал Framework 13": "Why I chose Framework 13"
 }
