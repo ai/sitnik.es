@@ -58,12 +58,6 @@ async function hashFile(file) {
   return hashCache[file]
 }
 
-async function assetName(file) {
-  let hash = await hashFile(file)
-  let ext = extname(file)
-  return basename(file, ext) + '.' + hash + ext
-}
-
 // Removes comments and unnecessary spaces from shaders marked by /* glsl */
 function minifyShaders() {
   return {
@@ -146,7 +140,6 @@ async function compileScripts(images) {
   let plugins = [minifyShaders(), nodeResolve(), rollupCommonJS(), terser()]
   let mapFile = images[join(SRC, 'earth', 'map.webp')]
   let hereFile = images[join(SRC, 'earth', 'here.webp')]
-  let workerFile = await assetName(join(SRC, 'earth', 'worker.js'))
   let [indexBundle, workerBundle] = await Promise.all([
     rollup({ input: join(SRC, 'index.js'), plugins }),
     rollup({ input: join(SRC, 'earth', 'worker.js'), plugins })
@@ -156,16 +149,18 @@ async function compileScripts(images) {
     workerBundle.generate({ format: 'iife', strict: false })
   ])
 
-  let js = indexOutput.output[0].code.trim()
   let worker = workerOutput.output[0].code.trim()
+  worker = transformSync(worker, { plugins: [stripDebug] }).code
+  worker = (await minify(worker, { sourceMap: false })).code
+  let workerHash = createHash('sha1').update(worker).digest('hex').slice(0, 8)
+  let workerFile = `worker.${workerHash}.js`
 
-  js = js
+  let js = indexOutput.output[0].code
+    .trim()
     .replace(/}\(\);$/, '}()')
     .replace(/\w+\("\[as=script]"\)\.href/, `"/${workerFile}"`)
     .replace(/\w+\("[^"]+\[href\*=map]"\)\.href/, `"/${mapFile}"`)
     .replace(/\w+\("[^"]+\[href\*=here]"\)\.href/, `"/${hereFile}"`)
-  worker = transformSync(worker, { plugins: [stripDebug] }).code
-  worker = (await minify(worker, { sourceMap: false })).code
 
   await writeFile(join(DIST, workerFile), worker)
   return js
