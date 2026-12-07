@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 import feed from '../../src/feed/feed.js'
 import { formatValue, loadData } from './data.js'
-import { ART, SRC } from './dirs.js'
+import { FEED, SRC } from './dirs.js'
 import { LANGS } from './langs.js'
 import { MyError } from './my-error.js'
 
@@ -62,7 +62,7 @@ function nameOf(card) {
 }
 
 function findArt(name) {
-  let format = ART_FORMATS.find(i => existsSync(join(ART, `${name}.${i}`)))
+  let format = ART_FORMATS.find(i => existsSync(join(FEED, `${name}.${i}`)))
   return format && `${name}.${format}`
 }
 
@@ -106,7 +106,7 @@ function check(translations) {
   let colors = {}
   for (let block of feed) {
     if (block.art && !findArt(block.art)) {
-      errors.push(`No image src/feed/art/${block.art}.*`)
+      errors.push(`No image src/feed/${block.art}.*`)
     }
     if (block.text) {
       if (linksOf(block.text) !== sorted(Object.keys(block.urls ?? {}))) {
@@ -115,7 +115,7 @@ function check(translations) {
     }
     for (let [key, icon] of Object.entries(block.icons ?? {})) {
       if (!block.urls?.[key]) errors.push(`No link ${key} for icon ${icon}`)
-      if (!findArt(icon)) errors.push(`No image src/feed/art/${icon}.*`)
+      if (!findArt(icon)) errors.push(`No image src/feed/${icon}.*`)
     }
     if (block.link && !block.title) {
       errors.push(`No title for logo link ${block.link}`)
@@ -123,7 +123,7 @@ function check(translations) {
   }
   for (let card of CARDS) {
     for (let image of [...(card.gallery ?? []), card.icon].filter(Boolean)) {
-      if (!findArt(image)) errors.push(`No image src/feed/art/${image}.*`)
+      if (!findArt(image)) errors.push(`No image src/feed/${image}.*`)
     }
     let name = nameOf(card)
     if (!name) {
@@ -131,7 +131,7 @@ function check(translations) {
       continue
     }
     for (let image of [card.art, card.cover].filter(Boolean)) {
-      if (!findArt(image)) errors.push(`No image src/feed/art/${image}.*`)
+      if (!findArt(image)) errors.push(`No image src/feed/${image}.*`)
     }
     if (!COLOR.test(card.color)) {
       errors.push(`Color of ${name} must be like oklch(0.6 0.2 30)`)
@@ -144,7 +144,7 @@ function check(translations) {
     }
     colors[name] ??= card.color
     if (colors[name] !== card.color) {
-      errors.push(`Different colors for src/feed/art/${card.art ?? card.cover}.*`)
+      errors.push(`Different colors for src/feed/${card.art ?? card.cover}.*`)
     }
   }
   for (let lang of LANGS) {
@@ -224,7 +224,7 @@ export async function loadFeed() {
       .replace(LINK, (_, words, key, tail) => {
         let href = escape(byLang(urls[key], lang)).replaceAll('"', '&quot;')
         let icon = icons[key]
-          ? `<img class="feed_icon" src="../feed/art/${findArt(icons[key])}" alt="">`
+          ? `<img class="feed_icon" src="../feed/${findArt(icons[key])}" alt="">`
           : ''
         let a = `<a class="link" href="${href}" target="_blank">${words}</a>`
         return icon || tail

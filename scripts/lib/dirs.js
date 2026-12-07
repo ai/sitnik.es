@@ -6,7 +6,7 @@ const SCRIPTS = join(ROOT, 'scripts')
 
 export const SRC = join(ROOT, 'src')
 export const DIST = join(ROOT, 'dist')
-export const ART = join(SRC, 'feed', 'art')
+export const FEED = join(SRC, 'feed')
 export const DATA = join(SCRIPTS, 'feed', 'data.json')
 export const NGINX = join(ROOT, 'nginx.conf')
 export const DOTS = join(SRC, 'earth', 'dots.js')

@@ -374,7 +374,10 @@ export default [
           url: 'https://slides.com/ai/privacy'
         },
         note: 'Почему приватность — задача разработчиков и как сделать сайт без\u00A0GDPR-попапа',
-        url: 'https://www.youtube.com/watch?v=jruS1S_63qc'
+        url: {
+          en: 'https://www.youtube.com/watch?v=jruS1S_63qc',
+          ru: 'https://www.youtube.com/live/oQXUtMb-lW0?t=14876s'
+        }
       },
       {
         color: 'oklch(0.96 0 0)',
