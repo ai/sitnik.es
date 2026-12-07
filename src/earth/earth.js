@@ -1,5 +1,7 @@
 import { query } from '../query.js'
 
+const TOUCH_RADIUS = 0.3
+
 let initializing, postMessage, rotateStart
 
 let earth = query('.earth')
@@ -84,14 +86,21 @@ function startEarth(offscreen) {
       { passive: true }
     )
   } else {
+    let dragging = false
     canvas.addEventListener('touchstart', e => {
-      if (e.touches.length === 1) {
-        e.preventDefault()
-        rotateStart = [e.touches[0].pageX, e.touches[0].pageY]
-      }
+      dragging = false
+      if (e.touches.length !== 1) return
+      let touch = e.touches[0]
+      let rect = canvas.getBoundingClientRect()
+      let x = touch.clientX - rect.left - rect.width / 2
+      let y = touch.clientY - rect.top - rect.height / 2
+      if (Math.hypot(x, y) > rect.width * TOUCH_RADIUS) return
+      dragging = true
+      e.preventDefault()
+      rotateStart = [touch.pageX, touch.pageY]
     })
     canvas.addEventListener('touchmove', e => {
-      if (e.touches.length === 1) {
+      if (dragging && e.touches.length === 1) {
         e.preventDefault()
         move(e.touches[0].pageX, e.touches[0].pageY)
       }
