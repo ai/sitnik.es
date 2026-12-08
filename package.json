@@ -40,7 +40,7 @@
     "eslint-plugin-prefer-let": "^4.2.2",
     "globals": "^17.15.0",
     "multiocular": "^0.9.0",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "serve": "^14.2.8",
     "size-limit": "^14.3.0",
@@ -53,5 +53,5 @@
       "version": "26.14.0"
     }
   },
-  "packageManager": "pnpm@12.27.0"
+  "packageManager": "pnpm@12.28.0"
 }
