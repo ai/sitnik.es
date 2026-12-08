@@ -71,7 +71,7 @@
     }
   }
 
-  :is(.feed_links.is-logos) & {
+  :is(.feed_links.is-logos) > :where(:not(:only-child, :has(> .is-picture))) > & {
     @media (width < 670px) {
       grid-template-columns: 1fr;
       align-content: start;
@@ -155,7 +155,7 @@
     margin-right: 4.86cqi;
   }
 
-  :is(.feed_links.is-logos) & {
+  :is(.feed_links.is-logos) > :where(:not(:only-child, :has(> .is-picture))) & {
     @media (width < 670px) {
       grid-row: auto;
       width: 64px;
@@ -296,12 +296,6 @@
     min-height: calc(var(--card-art-height) + 20px);
     padding: 0 10px 0 0;
   }
-
-  @media (width < 670px) {
-    grid-template-columns: 1fr;
-    align-content: start;
-    padding: 0 10px 10px 10px;
-  }
 }
 
 .card.is-picture .card_art,
@@ -315,15 +309,6 @@
 
   @media (width > 980px) {
     width: calc(var(--card-art-height) + 20px);
-  }
-
-  @media (width < 670px) {
-    width: calc(100% + 20px);
-    height: auto;
-    grid-row: auto;
-    aspect-ratio: 2 / 1;
-    margin: 0 -10px 8px -10px;
-    object-position: var(--card-art-position, 50% 20%);
   }
 }
 
@@ -345,15 +330,6 @@
       padding-bottom: 10px;
     }
   }
-
-  @media (width < 670px) {
-    &,
-    &:last-child {
-      grid-row: auto;
-      align-self: start;
-      padding: 0;
-    }
-  }
 }
 
 .card.is-picture .card_note {
@@ -363,10 +339,6 @@
 
   @media (width > 980px) {
     padding-bottom: 10px;
-  }
-
-  @media (width < 670px) {
-    padding-bottom: 0;
   }
 }
 

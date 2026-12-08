@@ -180,7 +180,7 @@
     }
   }
 
-  :is(.feed_links.is-logos:not(.is-tiles)) > &:nth-child(odd):is(:last-child, :has(+ .is-gallery)) {
+  :is(.feed_links.is-logos:not(.is-tiles)) > &:is(:nth-child(odd):is(:last-child, :has(+ .is-gallery)), :has(> .is-picture)) {
     @media (width < 670px) {
       grid-column: 1 / -1;
     }
