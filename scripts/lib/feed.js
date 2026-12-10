@@ -267,6 +267,7 @@ export async function loadFeed() {
               if (block.text) {
                 return {
                   art: block.art && findArt(block.art),
+                  hideInUS: block.hideInUS?.includes(lang),
                   link: block.link,
                   martians: block.martians,
                   me: block.me,

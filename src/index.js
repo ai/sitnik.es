@@ -1,3 +1,4 @@
+import './feed/hide.js'
 import './globe/globe.js'
 import './kurbanistika/kurbanistika.js'
 import './martians/martians.js'

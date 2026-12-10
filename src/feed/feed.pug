@@ -5,7 +5,7 @@ include ../nanostores/nanostores.pug
 
 .feed
   each section in feed
-    section.feed_section
+    section.feed_section( data-hide-in-us=section[0].hideInUS )
       each block in section
         if block.text
           if block.photo

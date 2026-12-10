@@ -277,6 +277,7 @@ export default [
       'Поддерживаю [**секс-позитивизм**](wiki) и **кинки-культуру**. ' +
       'Веду **#sitnikfriday** — эстетичную эротику про мужчин и женщин — ' +
       'в [Телеграме](telegram), [Мастодоне](mastodon) и [Блюскае](bluesky).',
+    hideInUS: ['en'],
     icons: {
       bluesky: 'social/bluesky',
       mastodon: 'social/mastodon',
