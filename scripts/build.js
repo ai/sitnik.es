@@ -121,6 +121,10 @@ async function copyImages() {
   return images
 }
 
+async function copyFunding() {
+  await copyFile(join(SRC, 'funding.json'), join(DIST, 'funding.json'))
+}
+
 async function compileStyles() {
   let from = join(SRC, 'index.css')
   let sss = await readFile(from)
@@ -241,7 +245,8 @@ async function build() {
   ])
   let [[rawCss], images] = await Promise.all([
     task('Compile styles', () => compileStyles()),
-    task('Copy images', () => copyImages())
+    task('Copy images', () => copyImages()),
+    task('Copy funding.json', () => copyFunding())
   ])
   let css = linkFonts(rawCss, images)
   let js = await task('Bundle scripts', () => compileScripts(images))
