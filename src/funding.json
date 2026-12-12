@@ -11,6 +11,28 @@
       "url": "https://sitnik.es/"
     }
   },
+  "projects": [
+    {
+      "guid": "slowreader",
+      "name": "Slow Reader",
+      "description": "A coach to help you read more thoughtful content from your feeds. It combines social networks and RSS in one local-first app and helps to split subscriptions into slow useful content and fast fun.",
+      "webpageUrl": {
+        "url": "https://slowreader.app/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/hplush/slowreader",
+        "wellKnown": "https://github.com/hplush/slowreader/blob/main/.github/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:AGPL-3.0-or-later"],
+      "tags": [
+        "productivity",
+        "information-management",
+        "privacy",
+        "rss",
+        "local-first"
+      ]
+    }
+  ],
   "funding": {
     "channels": [
       {
