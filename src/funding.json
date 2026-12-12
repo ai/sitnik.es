@@ -17,11 +17,12 @@
       "name": "Slow Reader",
       "description": "A coach to help you read more thoughtful content from your feeds. It combines social networks and RSS in one local-first app and helps to split subscriptions into slow useful content and fast fun.",
       "webpageUrl": {
-        "url": "https://slowreader.app/"
+        "url": "https://slowreader.app/",
+        "wellKnown": "https://slowreader.app/.well-known/funding-manifest-urls"
       },
       "repositoryUrl": {
         "url": "https://github.com/hplush/slowreader",
-        "wellKnown": "https://github.com/hplush/slowreader/blob/main/.github/.well-known/funding-manifest-urls"
+        "wellKnown": "https://github.com/hplush/slowreader/blob/main/web/public/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:AGPL-3.0-or-later"],
       "tags": [
