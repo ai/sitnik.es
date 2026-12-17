@@ -377,7 +377,7 @@ export default [
         note: 'Почему приватность — задача разработчиков и как сделать сайт без\u00A0GDPR-попапа',
         url: {
           en: 'https://www.youtube.com/watch?v=jruS1S_63qc',
-          ru: 'https://www.youtube.com/live/oQXUtMb-lW0?t=14876s'
+          ru: 'https://www.youtube.com/watch?v=T87sW_9vqNk'
         }
       },
       {
